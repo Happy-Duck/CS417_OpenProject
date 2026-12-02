@@ -2,6 +2,9 @@
 
 namespace _Sharyq
 {
+    /// <summary>
+    /// Resource Description on fish type, stored on prefab for use on bucket
+    /// </summary>
     public class FishResource : MonoBehaviour
     {
         public FishType FishType;
