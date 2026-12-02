@@ -232,6 +232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodCasting
   hookObject: {fileID: 0}
+  castMultiplier: 10
   rope: {fileID: 8832616808239933070}
   xrOrigin: {fileID: 0}
   castActionRightHandAsset: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
@@ -278,8 +279,8 @@ MonoBehaviour:
       m_Flags: 0
       m_Priority: 0
     m_Reference: {fileID: 0}
-  useDebugVelocity: 1
-  debugVelocity: 5
+  useDebugVelocity: 0
+  debugVelocity: 10
   debugForwardSource: {fileID: 0}
 --- !u!120 &3424908882198755560
 LineRenderer:
@@ -408,9 +409,9 @@ MonoBehaviour:
   hook: {fileID: 0}
   segments: 12
   heldLength: 0.5
-  castLength: 8
-  segmentMass: 0.3
-  damping: 1
+  castLength: 20
+  segmentMass: 0.1
+  damping: 0.05
   solverIterations: 20
   heldLocalDirection: {x: 0, y: -1, z: 0.3}
 --- !u!1 &2124259278038367674
@@ -699,7 +700,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &665361676148319795
 Transform:
   m_ObjectHideFlags: 0
@@ -948,14 +949,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff28e93fca70f83499cada4600a3c2d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Reel
-  rodTip: {fileID: 2091822163937247726}
-  hook: {fileID: 0}
-  lineJoint: {fileID: 0}
-  rope: {fileID: 3424908882198755560}
+  rope: {fileID: 8832616808239933070}
   localAxis: {x: 1, y: 0, z: 0}
   metersPerDegree: 0.004
   reelPositiveDirection: 1
-  minLength: 0.15
   onReeledIn:
     m_PersistentCalls:
       m_Calls: []
