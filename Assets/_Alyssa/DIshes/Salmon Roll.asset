@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dab87987e8d1f34f9232457540593c1, type: 3}
   m_Name: Salmon Roll
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.DishData
-  displayName: Salmon Roll Plate
+  displayName: Salmon Roll Dish
   category: 2
   piecesPerDish: 6
   price: 0

@@ -285,7 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 385de859f86ca7247a8fc5b1f6ab632e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.PlateItem
-  dish: {fileID: 0}
+  dish: {fileID: 11400000, guid: 16cb624fc8808b94babbf18bbbbfa490, type: 2}
   plated: 0
 --- !u!114 &4054767079956490896
 MonoBehaviour:
@@ -299,4 +299,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f3b427390c9abe4caa29af532c099b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RollIngredient
-  ingredient: {fileID: 0}
+  ingredient: {fileID: 11400000, guid: e5228bbc9bde40049a2f48ce50472cb3, type: 2}

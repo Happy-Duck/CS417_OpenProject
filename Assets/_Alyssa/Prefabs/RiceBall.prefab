@@ -623,6 +623,8 @@ MonoBehaviour:
   recipes:
   - {fileID: 11400000, guid: 7968bfbe1bc080f59bad74b63bf2d10b, type: 2}
   - {fileID: 11400000, guid: 6e344144da37d97409c75092482f2d05, type: 2}
+  - {fileID: 11400000, guid: abf9be82c80a53a4e9cd700d6a642c52, type: 2}
+  - {fileID: 11400000, guid: 6434a37d06267af4b8f40dfec5048420, type: 2}
   toppingPoint: {fileID: 240685108412481226}
   rejectCooldown: 1
   onSqueeze:
