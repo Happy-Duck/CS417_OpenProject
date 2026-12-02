@@ -1,4 +1,3 @@
-using System;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -8,95 +7,78 @@ namespace _Sharyq
 {
     public class FishNavigation : MonoBehaviour
     {
-        private float Speed { get; set; }
-        
-        private float hungerLevel;
-        public float Hunger
-        {
-            get => hungerLevel;
-            set
-            {
-                if (value < 0f)
-                {
-                    hungerLevel = 0f;
-                }
-                else if (value > 1f)
-                {
-                    hungerLevel = 1f;
-                }
-                else 
-                {
-                    hungerLevel = value;
-                }
-            }
-        }
-        
-        private float smellRange;
-        public float Smell
-        {
-            get => smellRange;
-            set
-            {
-                if (value < 0f)
-                {
-                    smellRange = 0f;
-                }
-                else if (value > 15f)
-                {
-                    smellRange = 15f;
-                }
-                else 
-                {
-                    smellRange = value;
-                }
-            }
-        }
+        [SerializeField] private float speed = 2f;
+        [SerializeField] private float wanderRadius = 8f;
+        [SerializeField] private float wanderPause = 1f;
+        [SerializeField, Range(0f, 1f)] private float hungerLevel = 0.5f;
+        [SerializeField, Range(0f, 15f)] private float smellRange = 8f;
+
+        public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
+        public float Smell  { get => smellRange;  set => smellRange  = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
 
         private NavMeshAgent navMeshAgent;
         private float baitInterest;
+        private float pauseTimer;
+        private bool chasingBait;
 
         private void Awake()
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
+            navMeshAgent.speed = speed;
         }
 
-        private void Start()
-        {
-            Vector3 pos = HookObj.transform.position;
-            TryGetRandomNavMeshPosition(out pos);
-            navMeshAgent.SetDestination(pos);
-        }
-        
-        private bool TryGetRandomNavMeshPosition(out Vector3 position)
-        {
-            Vector3 center = transform.position;
-            Vector3 randomPoint = center + Random.insideUnitSphere * smellRange;
+        private void Start() => Wander();
 
-            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, smellRange, NavMesh.AllAreas))
+        private bool TryGetRandomNavMeshPosition(float radius, out Vector3 position)
+        {
+            Vector3 randomPoint = transform.position + Random.insideUnitSphere * radius;
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, radius, NavMesh.AllAreas))
             {
                 position = hit.position;
                 return true;
             }
-
-            position = center;
+            position = transform.position;
             return false;
+        }
+
+        private void Wander()
+        {
+            if (TryGetRandomNavMeshPosition(wanderRadius, out Vector3 pos))
+                navMeshAgent.SetDestination(pos);
         }
 
         private void Update()
         {
-            if (Vector3.Distance(HookObj.transform.position, transform.position) < smellRange && !HookObj.Fish)
-                baitInterest += Time.deltaTime * (1 + hungerLevel);
-            else
+            bool hookInRange = HookObj && !HookObj.Fish && HookObj.CanFishAttach &&
+                Vector3.Distance(HookObj.transform.position, transform.position) < smellRange;
+
+            baitInterest += Time.deltaTime * (hookInRange ? (1 + hungerLevel) : -hungerLevel);
+            baitInterest = Mathf.Clamp(baitInterest, 0f, 1f);
+
+            if (baitInterest >= 1f && HookObj)
             {
-                baitInterest -= Time.deltaTime * hungerLevel;
+                chasingBait = true;
+                navMeshAgent.SetDestination(HookObj.transform.position);
+                return;
             }
 
-            if (baitInterest >= 1f)
+            if (chasingBait)
             {
-                navMeshAgent.SetDestination(HookObj.transform.position);
+                chasingBait = false;
+                Wander();
+            }
+
+            // Wander
+            if (!navMeshAgent.pathPending && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance + 0.1f)
+            {
+                pauseTimer += Time.deltaTime;
+                if (pauseTimer >= wanderPause)
+                {
+                    pauseTimer = 0f;
+                    Wander();
+                }
             }
         }
     }
 }
-

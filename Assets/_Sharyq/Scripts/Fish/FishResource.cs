@@ -4,8 +4,8 @@ namespace _Sharyq
 {
     public class FishResource : MonoBehaviour
     {
-        public FishType FishType { get; private set; }
-        public Rarity RareType { get; set; }
+        public FishType FishType;
+        public Rarity RareType;
 
         public string GetResource()
         {

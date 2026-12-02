@@ -119,7 +119,7 @@ namespace _Sharyq
             _handToUse = null;
 
             ReelIn();
-            _rb.velocity = Vector3.zero;
+            _rb.linearVelocity = Vector3.zero;
         }
 
         // Hook this to a button / UnityEvent to reel the hook back in
