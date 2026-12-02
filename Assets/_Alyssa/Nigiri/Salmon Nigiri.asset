@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 904a0ae9d7f9c277792ace3bd025a075, type: 3}
+  m_Name: Salmon Nigiri
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.NigiriData
+  displayName: Salmon Nigiri
+  ingredient: {fileID: 11400000, guid: 5433efb36b4d54c41bca1952eb8558fd, type: 2}
+  nigiriPrefab: {fileID: 404221562300835854, guid: 0ee4359832222637c995f38d15f86236, type: 3}

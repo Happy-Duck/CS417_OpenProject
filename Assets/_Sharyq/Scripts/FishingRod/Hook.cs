@@ -1,21 +1,28 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace _Sharyq
 {
     [RequireComponent(typeof(Rigidbody))]
     public class Hook : MonoBehaviour
     {
+        public FishNavigation Fish;
+        
         [SerializeField] private Transform rodTip;
         [SerializeField] private RopeBuilder rope;
         [SerializeField] private bool inWater;
         [SerializeField] private float waterLevel = -6f;
 
         private Rigidbody rb;
+        private BaitInteractor interactor;
         private float lockedDistance;
+
+        public bool CanFishAttach = false;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
+            interactor = GetComponent<BaitInteractor>();
         }
 
         private void FixedUpdate()
@@ -28,6 +35,10 @@ namespace _Sharyq
             }
 
             LockToSurface();
+            if (interactor.hasSelection)
+            {
+                CanFishAttach = true;
+            }
         }
 
         private void EnterWater()

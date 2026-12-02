@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dab87987e8d1f34f9232457540593c1, type: 3}
   m_Name: Tuna Sashimi
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.DishData
-  displayName: Tuna Sashimi Plate
+  displayName: Tuna Sashimi Dish
+  category: 0
   piecesPerDish: 3
   price: 0
