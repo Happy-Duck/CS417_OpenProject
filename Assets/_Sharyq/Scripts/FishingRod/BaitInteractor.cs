@@ -8,17 +8,22 @@ namespace _Sharyq
     {
         public override bool CanHover(IXRHoverInteractable interactable)
         {
-            return base.CanHover(interactable) && IsBait(interactable.transform);
+            return base.CanHover(interactable) && (IsBait(interactable.transform) || IsFish(interactable.transform));
         }
 
         public override bool CanSelect(IXRSelectInteractable interactable)
         {
-            return base.CanSelect(interactable) && IsBait(interactable.transform);
+            return base.CanSelect(interactable) && (IsBait(interactable.transform) || IsFish(interactable.transform));
         }
 
-        static bool IsBait(Transform t)
+        private static bool IsBait(Transform t)
         {
             return t.GetComponent<Bait>() != null;
+        }
+
+        private static bool IsFish(Transform t)
+        {
+            return t.GetComponent<FishResource>() != null;
         }
     }
 }

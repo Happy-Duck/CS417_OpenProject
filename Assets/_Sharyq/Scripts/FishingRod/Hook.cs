@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace _Sharyq
 {
@@ -44,6 +44,8 @@ namespace _Sharyq
         {
             rb = GetComponent<Rigidbody>();
             interactor = GetComponent<BaitInteractor>();
+            interactor.selectEntered.AddListener(AttachFish);
+            interactor.selectEntered.AddListener(AttachBait);
         }
 
         private void FixedUpdate()
@@ -56,10 +58,6 @@ namespace _Sharyq
             }
 
             LockToSurface();
-            if (interactor != null && interactor.hasSelection)
-            {
-                CanFishAttach = true;
-            }
         }
 
         private void EnterWater()
@@ -145,6 +143,31 @@ namespace _Sharyq
         {
             Vector3 f = Flat(t.forward);
             return f.sqrMagnitude > 0.0001f ? f.normalized : Vector3.forward;
+        }
+
+        private void AttachFish(SelectEnterEventArgs args)
+        {
+            var fishObj = args.interactableObject.transform;
+            if (fishObj.GetComponent<FishResource>() && CanFishAttach)
+                Fish = fishObj.GetComponent<FishNavigation>();
+        }
+
+        private void AttachBait(SelectEnterEventArgs args)
+        {
+            var baitObj = args.interactableObject.transform;
+            if (baitObj.GetComponent<Bait>() && !CanFishAttach)
+            {
+                CanFishAttach = true;
+                Destroy(baitObj);
+            }
+            else
+            {
+                interactor.interactionManager.SelectExit(
+                    interactor,
+                    args.interactableObject
+                );
+            }
+
         }
     }
 }
