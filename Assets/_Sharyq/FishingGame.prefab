@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1852611614288052014}
+  - component: {fileID: 3477712450807915433}
   m_Layer: 0
   m_Name: FishingGame
   m_TagString: Untagged
@@ -37,6 +38,27 @@ Transform:
   - {fileID: 8499026269331146579}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3477712450807915433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5636670087899104530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa6445911d201643a21b4f648254795, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.FishingResources
+  bait: {fileID: 11400000, guid: 759ce25c90e1f9149a6c1236504b33fd, type: 2}
+  salmon: {fileID: 11400000, guid: d54ed22ec0b22c040be254596000d081, type: 2}
+  tuna: {fileID: 11400000, guid: f5cd98ed2033f4e48bf0ebbfa643168f, type: 2}
+  flounder: {fileID: 11400000, guid: bbb6521367d066245811c9bd43809182, type: 2}
+  crab: {fileID: 11400000, guid: 693995b90db100348a7d26bc25e2d072, type: 2}
+  shrimp: {fileID: 11400000, guid: a81b1decb11a0b242ab787dccdd27c0f, type: 2}
+  scallop: {fileID: 11400000, guid: d20fe0ce03074ec45b8cce743fc71cde, type: 2}
+  seaweed: {fileID: 0}
+  secret: {fileID: 11400000, guid: 9a4a1667d02f0034a8d59f7fe5ca9622, type: 2}
 --- !u!1 &6935816205511899786
 GameObject:
   m_ObjectHideFlags: 0
@@ -519,6 +541,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1852611614288052014}
     m_Modifications:
+    - target: {fileID: 719798319660755661, guid: 7c27c3d282dcf1d4e9630f45d717eb15, type: 3}
+      propertyPath: resources
+      value: 
+      objectReference: {fileID: 3477712450807915433}
     - target: {fileID: 1406653646222960472, guid: 7c27c3d282dcf1d4e9630f45d717eb15, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.155
