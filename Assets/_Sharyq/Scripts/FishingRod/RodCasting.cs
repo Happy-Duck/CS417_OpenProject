@@ -40,6 +40,7 @@ namespace _Sharyq
 
         private XRGrabInteractable _grabInteractable;
         private NearFarInteractor _interactor;
+        private Rigidbody _rb;
 
         private InputActionReference _handToUse;
         private InputActionProperty _velocityToUse;
@@ -116,6 +117,9 @@ namespace _Sharyq
             _swingSamples.Clear();
             _interactor = null;
             _handToUse = null;
+
+            ReelIn();
+            _rb.velocity = Vector3.zero;
         }
 
         // Hook this to a button / UnityEvent to reel the hook back in
