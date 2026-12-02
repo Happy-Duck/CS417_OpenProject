@@ -175,6 +175,30 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -9.04
       objectReference: {fileID: 0}
+    - target: {fileID: 5135704804468801317, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5135704804468801317, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.314
+      objectReference: {fileID: 0}
+    - target: {fileID: 5135704804468801317, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.311
+      objectReference: {fileID: 0}
+    - target: {fileID: 6396728779980284050, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_Size.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6396728779980284050, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_Size.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6396728779980284050, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_Size.z
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 6997947133253812169, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 34.916607
@@ -219,13 +243,213 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kitchen
       objectReference: {fileID: 0}
+    - target: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: m_Name
+      value: NigiriShapingZone
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2790518711711860003, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
     - {fileID: 6198297049543778711, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8397193642630646692, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1682490271}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4705436026492190758, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2088776071}
+    - targetCorrespondingSourceObject: {fileID: 4705436026492190758, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2088776070}
+    - targetCorrespondingSourceObject: {fileID: 7687861505913220105, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 557598652}
+    - targetCorrespondingSourceObject: {fileID: 7687861505913220105, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 557598651}
+    - targetCorrespondingSourceObject: {fileID: 7963525208054456987, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 743410012}
+    - targetCorrespondingSourceObject: {fileID: 7963525208054456987, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 743410011}
+    - targetCorrespondingSourceObject: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 233920237}
+    - targetCorrespondingSourceObject: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 233920236}
   m_SourcePrefab: {fileID: 100100000, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+--- !u!4 &233920234 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8397193642630646692, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+  m_PrefabInstance: {fileID: 233920233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &233920235 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+  m_PrefabInstance: {fileID: 233920233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &233920236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233920235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e47000194db0ee9479a436dfb03db982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RiceTarget
+  spreadRicePrefab: {fileID: 6379304463683129662, guid: 9c0d374c965634b94aa6f135328e6991, type: 3}
+  spreadPoint: {fileID: 1682490271}
+  decayOnRice: {fileID: 0}
+  repeatable: 1
+  clearDistance: 0.12
+  onSpread:
+    m_PersistentCalls:
+      m_Calls: []
+  onRejected:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &233920237
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233920235}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.0000005, y: 0.35136703, z: 4.0000005}
+  m_Center: {x: 0.0015748146, y: 0.17545201, z: -0.0023056867}
+--- !u!1 &557598642 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7687861505913220105, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+  m_PrefabInstance: {fileID: 233920233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &557598651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557598642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c2b66781a6ae11980bb2944d4207f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialHint
+  wrongTool:
+    enabled: 1
+    title: Wrong knife
+    message: 'This needs the <b>{tool}</b>.
+
+      Look for the green tag.'
+    maxShows: 0
+  tooSlow:
+    enabled: 1
+    title: Swing faster
+    message: 'Slice through quickly.
+
+      A slow push won''t cut.'
+    maxShows: 3
+  notOnBoard:
+    enabled: 1
+    title: Use the board
+    message: Place it on the cutting board before you cut.
+    maxShows: 3
+  wrongSpot:
+    enabled: 1
+    title: Cut at the ring
+    message: Aim your blade at the glowing ring.
+    maxShows: 3
+  blocked:
+    enabled: 1
+    title: Not yet
+    message: 'Something is in the way.
+
+      Finish the earlier step first.'
+    maxShows: 3
+  offset: {x: 0, y: 0.25, z: 0}
+  showSeconds: 4
+  cooldown: 5
+  characterSize: 0.008
+  tagMatchingKnives: 1
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.45, b: 0.25, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 32
+    nextLabel: Next
+    confirmLabel: Got it
+  tagStyle:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 0.35, g: 0.9, b: 0.5, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 20
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &557598652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557598642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08915210d8a09ba49af3159c392b4a33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.Cuttable
+  hitsRequired: 1
+  minKnifeSpeed: 1
+  hitCooldown: 0.35
+  requiresBoard: 1
+  requireZone: 0
+  blockers: []
+  unblockDelay: 1
+  requiredTool: 0
+  perHitResults: []
+  finalResults: []
+  hideOnHit: []
+  popForce: 0.5
+  onHit:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinalCut:
+    m_PersistentCalls:
+      m_Calls: []
+  onTooSlow:
+    m_PersistentCalls:
+      m_Calls: []
+  onNotOnBoard:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongSpot:
+    m_PersistentCalls:
+      m_Calls: []
+  onBlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongTool:
+    m_PersistentCalls:
+      m_Calls: []
+  boardContacts: 0
 --- !u!1001 &698561740
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -299,6 +523,121 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+--- !u!1 &743410002 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7963525208054456987, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+  m_PrefabInstance: {fileID: 233920233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &743410011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743410002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c2b66781a6ae11980bb2944d4207f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialHint
+  wrongTool:
+    enabled: 1
+    title: Wrong knife
+    message: 'This needs the <b>{tool}</b>.
+
+      Look for the green tag.'
+    maxShows: 0
+  tooSlow:
+    enabled: 1
+    title: Swing faster
+    message: 'Slice through quickly.
+
+      A slow push won''t cut.'
+    maxShows: 3
+  notOnBoard:
+    enabled: 1
+    title: Use the board
+    message: Place it on the cutting board before you cut.
+    maxShows: 3
+  wrongSpot:
+    enabled: 1
+    title: Cut at the ring
+    message: Aim your blade at the glowing ring.
+    maxShows: 3
+  blocked:
+    enabled: 1
+    title: Not yet
+    message: 'Something is in the way.
+
+      Finish the earlier step first.'
+    maxShows: 3
+  offset: {x: 0, y: 0.25, z: 0}
+  showSeconds: 4
+  cooldown: 5
+  characterSize: 0.008
+  tagMatchingKnives: 1
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.45, b: 0.25, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 32
+    nextLabel: Next
+    confirmLabel: Got it
+  tagStyle:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 0.35, g: 0.9, b: 0.5, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 20
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &743410012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743410002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08915210d8a09ba49af3159c392b4a33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.Cuttable
+  hitsRequired: 1
+  minKnifeSpeed: 1
+  hitCooldown: 0.35
+  requiresBoard: 1
+  requireZone: 0
+  blockers: []
+  unblockDelay: 1
+  requiredTool: 0
+  perHitResults: []
+  finalResults: []
+  hideOnHit: []
+  popForce: 0.5
+  onHit:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinalCut:
+    m_PersistentCalls:
+      m_Calls: []
+  onTooSlow:
+    m_PersistentCalls:
+      m_Calls: []
+  onNotOnBoard:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongSpot:
+    m_PersistentCalls:
+      m_Calls: []
+  onBlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongTool:
+    m_PersistentCalls:
+      m_Calls: []
+  boardContacts: 0
 --- !u!1 &751207054
 GameObject:
   m_ObjectHideFlags: 0
@@ -529,6 +868,37 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1682490270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1682490271}
+  m_Layer: 0
+  m_Name: Spread Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1682490271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682490270}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.63, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 233920234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1685874544
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +988,121 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2088776061 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4705436026492190758, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+  m_PrefabInstance: {fileID: 233920233}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2088776070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088776061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c2b66781a6ae11980bb2944d4207f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialHint
+  wrongTool:
+    enabled: 1
+    title: Wrong knife
+    message: 'This needs the <b>{tool}</b>.
+
+      Look for the green tag.'
+    maxShows: 0
+  tooSlow:
+    enabled: 1
+    title: Swing faster
+    message: 'Slice through quickly.
+
+      A slow push won''t cut.'
+    maxShows: 3
+  notOnBoard:
+    enabled: 1
+    title: Use the board
+    message: Place it on the cutting board before you cut.
+    maxShows: 3
+  wrongSpot:
+    enabled: 1
+    title: Cut at the ring
+    message: Aim your blade at the glowing ring.
+    maxShows: 3
+  blocked:
+    enabled: 1
+    title: Not yet
+    message: 'Something is in the way.
+
+      Finish the earlier step first.'
+    maxShows: 3
+  offset: {x: 0, y: 0.25, z: 0}
+  showSeconds: 4
+  cooldown: 5
+  characterSize: 0.008
+  tagMatchingKnives: 1
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.45, b: 0.25, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 32
+    nextLabel: Next
+    confirmLabel: Got it
+  tagStyle:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 0.35, g: 0.9, b: 0.5, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 20
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &2088776071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088776061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08915210d8a09ba49af3159c392b4a33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.Cuttable
+  hitsRequired: 1
+  minKnifeSpeed: 1
+  hitCooldown: 0.35
+  requiresBoard: 1
+  requireZone: 0
+  blockers: []
+  unblockDelay: 1
+  requiredTool: 0
+  perHitResults: []
+  finalResults: []
+  hideOnHit: []
+  popForce: 0.5
+  onHit:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinalCut:
+    m_PersistentCalls:
+      m_Calls: []
+  onTooSlow:
+    m_PersistentCalls:
+      m_Calls: []
+  onNotOnBoard:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongSpot:
+    m_PersistentCalls:
+      m_Calls: []
+  onBlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onWrongTool:
+    m_PersistentCalls:
+      m_Calls: []
+  boardContacts: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

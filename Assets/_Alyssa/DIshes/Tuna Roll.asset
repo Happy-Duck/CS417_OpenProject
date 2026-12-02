@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Tuna Roll
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.DishData
   displayName: Tuna Roll Plate
-  piecesPerDish: 3
+  category: 2
+  piecesPerDish: 6
   price: 0

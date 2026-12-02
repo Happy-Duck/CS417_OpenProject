@@ -6,7 +6,17 @@ namespace Alyssa
 {
     public class Plate : MonoBehaviour
     {
+        [System.Serializable]
+        public class Layout
+        {
+            public DishCategory category;
+            public Transform[] slots;
+        }
+
         public BoxCollider zone;
+        [Tooltip("One entry per dish category, each with its own slot positions")]
+        public Layout[] layouts;
+        [Tooltip("Fallback for any category without a layout above")]
         public Transform[] slots;
         public float rejectCooldown = 1f;
 
@@ -15,6 +25,7 @@ namespace Alyssa
         [SerializeField] private CookingEvents cookingEvents;
 
         PlateItem[] placed;
+        Transform[] activeSlots;
         DishData currentDish;
         bool complete;
         float lastRejectTime = -10f;
@@ -25,7 +36,22 @@ namespace Alyssa
 
         void Awake()
         {
-            placed = new PlateItem[slots.Length];
+            int max = slots != null ? slots.Length : 0;
+            if (layouts != null)
+                foreach (Layout l in layouts)
+                    if (l != null && l.slots != null) max = Mathf.Max(max, l.slots.Length);
+
+            placed = new PlateItem[max];
+        }
+
+        Transform[] SlotsFor(DishCategory category)
+        {
+            if (layouts != null)
+                foreach (Layout l in layouts)
+                    if (l != null && l.category == category && l.slots != null && l.slots.Length > 0)
+                        return l.slots;
+
+            return slots;
         }
 
         void Update()
@@ -47,12 +73,24 @@ namespace Alyssa
                     continue;
                 }
 
+                // First item on an empty plate picks the layout
+                if (currentDish == null)
+                {
+                    Transform[] candidate = SlotsFor(item.dish.category);
+                    if (candidate == null || candidate.Length == 0)
+                    {
+                        Reject();
+                        continue;
+                    }
+                    activeSlots = candidate;
+                }
+
                 int slot = NearestFreeSlot(item.transform.position);
                 if (slot < 0) return;
 
                 currentDish = item.dish;
                 placed[slot] = item;
-                item.Lock(slots[slot]);
+                item.Lock(activeSlots[slot]);
                 onItemPlated.Invoke();
 
                 UpdateComplete();
@@ -74,9 +112,15 @@ namespace Alyssa
             foreach (PlateItem p in placed)
                 if (p != null) filled++;
 
-            if (filled == 0) currentDish = null;
+            if (filled == 0)
+            {
+                currentDish = null;
+                activeSlots = null;
+            }
 
-            int required = currentDish != null ? Mathf.Min(currentDish.piecesPerDish, slots.Length) : 0;
+            int required = (currentDish != null && activeSlots != null)
+                ? Mathf.Min(currentDish.piecesPerDish, activeSlots.Length)
+                : 0;
             bool nowComplete = required > 0 && filled >= required;
 
             if (nowComplete && !complete && cookingEvents != null) cookingEvents.OnCompleted.Invoke();
@@ -85,12 +129,14 @@ namespace Alyssa
 
         int NearestFreeSlot(Vector3 position)
         {
+            if (activeSlots == null) return -1;
+
             int best = -1;
             float bestDistance = float.MaxValue;
-            for (int i = 0; i < slots.Length; i++)
+            for (int i = 0; i < activeSlots.Length; i++)
             {
                 if (placed[i] != null) continue;
-                float d = (slots[i].position - position).sqrMagnitude;
+                float d = (activeSlots[i].position - position).sqrMagnitude;
                 if (d < bestDistance)
                 {
                     bestDistance = d;

@@ -52,10 +52,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2800886925412523722, guid: 2bce187a5dcf6a4e293ee1571fff12bd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2800886925412523722, guid: 2bce187a5dcf6a4e293ee1571fff12bd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2800886925412523722, guid: 2bce187a5dcf6a4e293ee1571fff12bd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 5384413099924338017, guid: 2bce187a5dcf6a4e293ee1571fff12bd, type: 3}
       propertyPath: m_Name
       value: Tuna Roll
       objectReference: {fileID: 0}
+    - target: {fileID: 9010546291612614002, guid: 2bce187a5dcf6a4e293ee1571fff12bd, type: 3}
+      propertyPath: slicePrefab
+      value: 
+      objectReference: {fileID: 6318951193171482409, guid: d576f39f2f5f193d79bec264bfb0b18e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
