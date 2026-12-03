@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// A customer waiting in line. They have no model in the world until the bell calls them in.
 [System.Serializable]
 public class QueuedCustomer
 {
