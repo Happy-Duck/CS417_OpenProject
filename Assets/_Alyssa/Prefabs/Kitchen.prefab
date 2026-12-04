@@ -2701,8 +2701,89 @@ Transform:
   - {fileID: 7051004511599596307}
   - {fileID: 728762087016756007}
   - {fileID: 1748455536665355519}
+  - {fileID: 6159944385889458341}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 86.449, z: 0}
+--- !u!1 &9084873156093769977
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6159944385889458341}
+  - component: {fileID: 8046279038997666702}
+  m_Layer: 0
+  m_Name: ResourceCounter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6159944385889458341
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9084873156093769977}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: -0.7071068, w: 0}
+  m_LocalPosition: {x: -3.435, y: 2.133, z: -24.881}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6997947133253812169}
+  m_LocalEulerAnglesHint: {x: 90, y: 180, z: 0}
+--- !u!114 &8046279038997666702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9084873156093769977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ceda03e6f7856b40a5f4b6b45571454, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ResourceCounter
+  title: Stock
+  lines:
+  - label: Amount of Rice
+    resource: {fileID: 11400000, guid: bc0fc81762aecd14a89bf366b2ce6eec, type: 2}
+    lowAt: 0
+  - label: Amount of Nori/Seaweed
+    resource: {fileID: 11400000, guid: e2ab66f468a5e3947a8a3659f8da1a67, type: 2}
+    lowAt: 0
+  - label: Amount of Bait
+    resource: {fileID: 11400000, guid: 6b9f8b45b82eab64582ec75d92582b19, type: 2}
+    lowAt: 0
+  - label: Amount of Salmon
+    resource: {fileID: 11400000, guid: fbe1bede79b97b84f9d700df291572cb, type: 2}
+    lowAt: 0
+  - label: Amount of Tuna
+    resource: {fileID: 11400000, guid: 91e7230b957c46b41a5fb841324e1639, type: 2}
+    lowAt: 0
+  - label: Amount of Flounder
+    resource: {fileID: 11400000, guid: 62d9cad5123022447b0b156d9d698ce9, type: 2}
+    lowAt: 0
+  - label: Amount of Eel
+    resource: {fileID: 11400000, guid: 989e60e53a787c847a7a2fdc728bbceb, type: 2}
+    lowAt: 0
+  - label: Amount of Dishes Made
+    resource: {fileID: 11400000, guid: 36932bffda430f749bde29f854be221b, type: 2}
+    lowAt: 0
+  characterSize: 0.01
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.82, b: 0.2, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 32
+    nextLabel: Next
+    confirmLabel: Got it
+  lowColor: {r: 1, g: 0.45, b: 0.25, a: 1}
 --- !u!1 &9106690265347993341
 GameObject:
   m_ObjectHideFlags: 0
@@ -3966,7 +4047,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 21070128173007896, guid: c4e2b7207a81e6f4b97c4a0b537701d5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.009999698
+      value: -0.065
       objectReference: {fileID: 0}
     - target: {fileID: 21070128173007896, guid: c4e2b7207a81e6f4b97c4a0b537701d5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6147,7 +6228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 21070128173007896, guid: c4e2b7207a81e6f4b97c4a0b537701d5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.24000001
+      value: -0.065
       objectReference: {fileID: 0}
     - target: {fileID: 21070128173007896, guid: c4e2b7207a81e6f4b97c4a0b537701d5, type: 3}
       propertyPath: m_LocalPosition.z

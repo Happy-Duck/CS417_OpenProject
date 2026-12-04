@@ -275,7 +275,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: NigiriShapingZone
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6965742712127106320, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
     m_RemovedGameObjects:
     - {fileID: 2790518711711860003, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
     - {fileID: 6198297049543778711, guid: 65a99454abe0c1546972817712fb59a6, type: 3}

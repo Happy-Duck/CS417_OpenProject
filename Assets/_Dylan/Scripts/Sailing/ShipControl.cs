@@ -12,6 +12,7 @@ namespace Dylan
 
         private ShipAutopilot autopilot;
         private NavMeshAgent agent;
+        private Vector3 previousPosition;
 
         void Awake()
         {
@@ -19,9 +20,21 @@ namespace Dylan
             agent = GetComponent<NavMeshAgent>();
         }
 
+        void OnEnable() => previousPosition = transform.position;
+
         void LateUpdate()
         {
-            if (autopilot.IsAutopilot) return;
+            if (!autopilot.IsAutopilot) MoveManually();
+
+            Vector3 position = transform.position;
+            Vector3 movement = position - previousPosition;
+            movement.y = 0f;
+            SailingAchievements.RecordDistance(movement.magnitude);
+            previousPosition = position;
+        }
+
+        private void MoveManually()
+        {
             if (helm.CurrentMode is SteeringController.Mode.Steering or SteeringController.Mode.HelmBraking)
                 transform.Rotate(
                     Vector3.up, helm.SteeringInput * turnRate * Time.deltaTime, Space.World

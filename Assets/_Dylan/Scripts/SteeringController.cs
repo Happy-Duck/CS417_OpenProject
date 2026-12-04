@@ -22,6 +22,7 @@ namespace Dylan
         [Header("Player")]
         [SerializeField] private XROrigin xrOrigin;
         [SerializeField] private Transform station;
+        [SerializeField] private Transform mapStation;
         [SerializeField, Min(0f)] private float steeringHeightOffset = 0.7f;
         [SerializeField] private TrackedPoseDriver leftController;
         [SerializeField] private TrackedPoseDriver rightController;
@@ -69,7 +70,11 @@ namespace Dylan
 
         void Update()
         {
-            if (tutorials.UpdateInput(leftRay.castOrigin, rightRay.castOrigin)) return;
+            if (tutorials.UpdateInput(leftRay.castOrigin, rightRay.castOrigin))
+            {
+                xrControls.ConsumeInput();
+                return;
+            }
 
             switch (CurrentMode)
             {
@@ -115,24 +120,14 @@ namespace Dylan
 
         // Press Trigger while pointing the target.
         private bool TriggerHits(Transform target) =>
-            (leftTrigger.triggered && HitsTarget(leftRay, target))
-            || (rightTrigger.triggered && HitsTarget(rightRay, target));
-
-        // Check if the raycast hits the target.
-        private static bool HitsTarget(CurveInteractionCaster caster, Transform target)
-        {
-            if (!caster.isActiveAndEnabled) return false;
-
-            Transform origin = caster.effectiveCastOrigin;
-            return Physics.Raycast(origin.position, origin.forward, out var hit, caster.castDistance,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
-                && hit.collider.transform.IsChildOf(target);
-        }
+            (leftTrigger.triggered && XRControls.HitsTarget(leftRay, target))
+            || (rightTrigger.triggered && XRControls.HitsTarget(rightRay, target));
 
         private void EnterMap()
         {
             if (!xrControls.SwitchActionMap(xrControls.MapActions)) return;
 
+            if (mapStation) EnterStation(mapStation);
             CurrentMode = Mode.Map;
             mapTable.Open();
             sailingEvents.OnStationEntered.Invoke(this, CurrentMode);
@@ -149,10 +144,7 @@ namespace Dylan
         {
             if (!xrControls.SwitchActionMap(xrControls.HelmActions)) return;
 
-            xrOrigin.RotateAroundCameraUsingOriginUp(
-                Mathf.DeltaAngle(xrOrigin.Camera.transform.eulerAngles.y, station.eulerAngles.y)
-            );
-            PlaceAtStation(steeringHeightOffset);
+            EnterStation(station, steeringHeightOffset);
 
             helm.Begin(leftVisual, rightVisual);
             throttle.Begin();
@@ -169,7 +161,7 @@ namespace Dylan
             CurrentMode = DefaultMode;
             SetSteeringView(false);
             helm.End();
-            PlaceAtStation(0f);
+            PlaceAtStation(station, 0f);
             xrControls.Restore();
         }
 
@@ -183,10 +175,17 @@ namespace Dylan
             }
         }
 
-        private void PlaceAtStation(float heightOffset)
+        private void EnterStation(Transform target, float heightOffset = 0f)
+        {
+            xrOrigin.RotateAroundCameraUsingOriginUp(
+                Mathf.DeltaAngle(xrOrigin.Camera.transform.eulerAngles.y, target.eulerAngles.y));
+            PlaceAtStation(target, heightOffset);
+        }
+
+        private void PlaceAtStation(Transform target, float heightOffset)
         {
             float height = xrOrigin.CameraInOriginSpaceHeight + heightOffset;
-            xrOrigin.MoveCameraToWorldLocation(station.position + station.up * height);
+            xrOrigin.MoveCameraToWorldLocation(target.position + target.up * height);
             Physics.SyncTransforms();
         }
     }
