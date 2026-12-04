@@ -9,30 +9,25 @@ namespace _Sharyq
 {
     public class Tacklebox : XRSimpleInteractable
     {
-        [SerializeField] 
-        private XRGrabInteractable baitPrefab;
-        private string baitResource;
-        
-        private ResourceManager rm = ResourceManager.Instance;
-        
+        [SerializeField] private XRGrabInteractable baitPrefab;
+        [SerializeField] private Resource baitResource;
+
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
             StartCoroutine(SpawnAndTransfer(args.interactorObject));
         }
 
-        IEnumerator SpawnAndTransfer(IXRSelectInteractor interactor)
+        private IEnumerator SpawnAndTransfer(IXRSelectInteractor interactor)
         {
-            var spent = rm.TrySpend(baitResource, 1);
-            if (spent)
-            {
-                var clone = Instantiate(baitPrefab, transform.position, transform.rotation);
-            
-                yield return null;
-            
-                interactionManager.SelectExit(interactor, this);
-                interactionManager.SelectEnter(interactor, clone);
-            }
+            if (baitResource == null || !baitResource.TrySpend(1)) yield break;
+
+            var clone = Instantiate(baitPrefab, transform.position, transform.rotation);
+
+            yield return null;
+
+            interactionManager.SelectExit(interactor, this);
+            interactionManager.SelectEnter(interactor, clone);
         }
     }
 }

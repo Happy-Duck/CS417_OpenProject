@@ -1,9 +1,12 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace _Sharyq
 {
-    public class Reel : MonoBehaviour
+    public class Reel : XRSimpleInteractable
     {
         [SerializeField] RopeBuilder rope;
         [SerializeField] Vector3 localAxis = Vector3.right;
@@ -12,23 +15,37 @@ namespace _Sharyq
 
         public UnityEvent onReeledIn;
 
-        Vector3 prevRef;
+        private IXRSelectInteractor holder;
+        private Vector3 prevDir;
 
-        void OnEnable()
+        protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
-            prevRef = GetReference();
+            base.OnSelectEntered(args);
+            holder = args.interactorObject;
+            prevDir = HandDir();
+        }
+
+        protected override void OnSelectExited(SelectExitEventArgs args)
+        {
+            base.OnSelectExited(args);
+            holder = null;
         }
 
         void Update()
         {
-            Vector3 axis = transform.localRotation * localAxis;
-            Vector3 current = GetReference();
-            float delta = Vector3.SignedAngle(prevRef, current, axis);
-            prevRef = current;
+            if (holder == null) return;
+
+            Vector3 axisW = transform.TransformDirection(localAxis);
+            Vector3 cur = HandDir();
+            if (cur.sqrMagnitude < 0.0001f || prevDir.sqrMagnitude < 0.0001f) { prevDir = cur; return; }
+
+            float angle = Vector3.SignedAngle(prevDir, cur, axisW);
+            transform.Rotate(axisW, angle, Space.World);
+            prevDir = cur;
 
             if (rope == null || rope.IsHeld) return;
 
-            if (!reelPositiveDirection) delta = -delta;
+            float delta = reelPositiveDirection ? angle : -angle;
             if (delta <= 0f) return;
 
             rope.ReelTo(rope.CurrentLength - delta * metersPerDegree);
@@ -36,11 +53,11 @@ namespace _Sharyq
             if (rope.IsHeld) onReeledIn?.Invoke();
         }
 
-        Vector3 GetReference()
+        Vector3 HandDir()
         {
-            Vector3 perp = Vector3.Cross(localAxis, Vector3.up);
-            if (perp.sqrMagnitude < 0.01f) perp = Vector3.Cross(localAxis, Vector3.forward);
-            return transform.localRotation * perp.normalized;
+            Vector3 axisW = transform.TransformDirection(localAxis);
+            Vector3 toHand = holder.GetAttachTransform(this).position - transform.position;
+            return Vector3.ProjectOnPlane(toHand, axisW).normalized;
         }
     }
 }

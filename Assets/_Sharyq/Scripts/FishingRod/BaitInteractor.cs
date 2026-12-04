@@ -16,7 +16,7 @@ namespace _Sharyq
             return base.CanSelect(interactable) && IsBait(interactable.transform);
         }
 
-        static bool IsBait(Transform t)
+        private static bool IsBait(Transform t)
         {
             return t.GetComponent<Bait>() != null;
         }
