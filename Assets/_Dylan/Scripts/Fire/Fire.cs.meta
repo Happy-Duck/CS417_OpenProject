@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 8d243590ef9b4eb3bae79732508c90cf
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - burningEvents: {fileID: 11400000, guid: 4c5493099758444d9963367c3fb92448, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData:
+  assetBundleName:
+  assetBundleVariant:

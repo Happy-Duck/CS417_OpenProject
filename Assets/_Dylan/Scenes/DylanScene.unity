@@ -215,7 +215,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 197633062}
-    m_AddedComponents: []
+    - targetCorrespondingSourceObject: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783550031}
+    - targetCorrespondingSourceObject: {fileID: 202364688, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783550013}
+    - targetCorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783550023}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2021291098}
   m_SourcePrefab: {fileID: 100100000, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
 --- !u!4 &171411383 stripped
 Transform:
@@ -358,7 +370,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8629290159301335372, guid: 9f964ded77d500b4fb975188256d2489, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1857385588}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9f964ded77d500b4fb975188256d2489, type: 3}
 --- !u!1 &197633061 stripped
@@ -448,6 +463,10 @@ Transform:
   - {fileID: 2090279807}
   - {fileID: 2143052511}
   - {fileID: 473874859}
+  - {fileID: 473874861}
+  - {fileID: 4357482104127519253}
+  - {fileID: 638428072}
+  - {fileID: 1783550002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &264859841
@@ -481,6 +500,286 @@ Transform:
   m_Children: []
   m_Father: {fileID: 625575205}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &456200000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 456200001}
+  - component: {fileID: 456200002}
+  - component: {fileID: 456200003}
+  - component: {fileID: 456200004}
+  - component: {fileID: 456200005}
+  - component: {fileID: 456200006}
+  - component: {fileID: 456200008}
+  - component: {fileID: 456200007}
+  m_Layer: 0
+  m_Name: Tutorials
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &456200001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 242851315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &456200002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b2070020eb94c908f958cb2913b978a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.TutorialDirector
+  steering: {fileID: 1640146486}
+  map: {fileID: 1810349933}
+  xrControls: {fileID: 2143052512}
+  seagullSpawner: {fileID: 1801110012}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  head: {fileID: 2021291097}
+  approach: {fileID: 456200003}
+  steeringTutorial: {fileID: 456200004}
+  mapTutorial: {fileID: 456200005}
+  seagullTutorial: {fileID: 456200006}
+  notification:
+    diagram: {fileID: 16200001, guid: 35bc9d8c16944e89ae35e9329ea54e62, type: 3}
+    confirmIcon: {fileID: 0}
+    dismissIcon: {fileID: 2800000, guid: 3b50bde412267034f80aa85c4e7e8df8, type: 3}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  aimMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+--- !u!114 &456200003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  id: dylan.tutorial.approach
+  title: On Deck
+  message: Aim either controller at the wheel and squeeze its trigger to take the
+    helm. Use the same gesture on the chart table to open your map.
+  pages: []
+  showDistance: 3
+  requireConfirm: 1
+  pauseGame: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  iconLayout:
+    diagram: {fileID: 16200001, guid: 1c469cb659f340bda4513a98c5e02a67, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  xrControls: {fileID: 2143052512}
+--- !u!114 &456200004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  id: dylan.tutorial.helm
+  title: Steer the Ship
+  message: "Steer like you\u2019re driving a car, raising one controller as you lower
+    the other. Push the left stick forward to speed up, or hold it back to slow down
+    and reverse."
+  pages: []
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  iconLayout:
+    diagram: {fileID: 16200001, guid: c7f363e55a144acf9abc57a494cdc738, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  xrControls: {fileID: 2143052512}
+--- !u!114 &456200005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  id: dylan.tutorial.map
+  title: Map
+  message: Sail near islands to unlock their ports, then use the right stick to highlight
+    one on the map. Press A to sail there, or confirm your current destination again
+    to stop.
+  pages: []
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  iconLayout:
+    diagram: {fileID: 16200001, guid: 960de40cf3ec43b491f94632da450c41, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  xrControls: {fileID: 2143052512}
+--- !u!114 &456200006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  id: dylan.tutorial.seagull
+  title: Protect Your Dish
+  message: Bump the gull before it reaches your dish to scare it off. If it steals
+    the food, hit the fleeing gull three times to get your dish back.
+  pages: []
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  iconLayout:
+    diagram: {fileID: 16200001, guid: 65b0639d9eb64ad889198707a2a224f5, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  xrControls: {fileID: 2143052512}
+--- !u!114 &456200007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4155fc8683034026affb2dd4a8a3d884, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.FireExtinguisherTutorial
+  extinguisher: {fileID: 510678911}
+  director: {fileID: 456200002}
+  tutorial: {fileID: 456200008}
+--- !u!114 &456200008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456200000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
+  id: dylan.tutorial.fire-extinguisher
+  title: Fire Extinguisher
+  message: Aim at the base of the flames. Hold either trigger to spray until the
+    fire goes out.
+  pages: []
+  showDistance: 0
+  requireConfirm: 1
+  pauseGame: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.025, z: 1.24}
+  iconLayout:
+    diagram: {fileID: 16700001, guid: 556e18854c414168a2945facbd426563, type: 3}
+    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  style:
+    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
+    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
+    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
+    maxCharsPerLine: 36
+    nextLabel: Next
+    confirmLabel: Got it
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  xrControls: {fileID: 2143052512}
 --- !u!1001 &473874858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -558,6 +857,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
   m_PrefabInstance: {fileID: 473874858}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &473874860
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 242851315}
+    m_Modifications:
+    - target: {fileID: 4811561157005546344, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_Name
+      value: Intense Burning Barrel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.043222867
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99254614
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.12186935
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2134827546}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+--- !u!4 &473874861 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5300114221756991954, guid: 91b755950dd9e974dab7e61df0f5775b, type: 3}
+  m_PrefabInstance: {fileID: 473874860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &510678910
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -615,6 +991,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e5ca6c45741ac242899b5e7dec598a7, type: 3}
+--- !u!114 &510678911 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6424850936450027603, guid: 1e5ca6c45741ac242899b5e7dec598a7, type: 3}
+  m_PrefabInstance: {fileID: 510678910}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66628de8e8454c84da83f8b2b82ab9fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.FireExtinguisherSpray
 --- !u!1001 &577770143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -642,8 +1029,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a939490053f849f5b873010936b961e4, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.MapPortIcon
 --- !u!1 &625575204
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,6 +1066,53 @@ Transform:
   - {fileID: 1584982626}
   m_Father: {fileID: 1640146485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &638428071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 638428072}
+  - component: {fileID: 638428073}
+  m_Layer: 0
+  m_Name: Island Discovery
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &638428072
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 638428071}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 242851315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &638428073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 638428071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6be2ba5918844873861caebe4cbe761e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.IslandDiscovery
+  mapTable: {fileID: 1810349933}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
+  progress: {fileID: 11400000, guid: 38a2d95bada64405a8b293f8514ca836, type: 2}
 --- !u!1 &737002304
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,6 +1148,158 @@ Transform:
   - {fileID: 1743984884}
   m_Father: {fileID: 242851315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &768660330
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 768660331}
+  - component: {fileID: 768660334}
+  - component: {fileID: 768660333}
+  - component: {fileID: 768660332}
+  m_Layer: 5
+  m_Name: Count
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &768660331
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1857385588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -20, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &768660332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3ce3ecbf6144bcb811597386e2278ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.IslandProgressDisplay
+  progress: {fileID: 11400000, guid: 38a2d95bada64405a8b293f8514ca836, type: 2}
+  label: {fileID: 768660333}
+--- !u!114 &768660333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Islands discovered: 0/4'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 0.95, b: 0.84, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &768660334
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768660330}
+  m_CullTransparentMesh: 1
 --- !u!1 &803531931
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,6 +1334,44 @@ Transform:
   - {fileID: 1111423978}
   m_Father: {fileID: 737002305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &803531933
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803531931}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 3
+  m_Height: 12
+  m_Direction: 1
+  m_Center: {x: 0, y: 3.5, z: 0}
+--- !u!114 &803531934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803531931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  boatHull: {fileID: 915536199}
+  berth: {fileID: 0}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
 --- !u!1 &859734827
 GameObject:
   m_ObjectHideFlags: 0
@@ -782,6 +1406,44 @@ Transform:
   - {fileID: 577770144}
   m_Father: {fileID: 737002305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &859734829
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859734827}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 3
+  m_Height: 12
+  m_Direction: 1
+  m_Center: {x: 0, y: 3.5, z: 0}
+--- !u!114 &859734830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859734827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  boatHull: {fileID: 915536199}
+  berth: {fileID: 0}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
 --- !u!1 &913294890
 GameObject:
   m_ObjectHideFlags: 0
@@ -1053,6 +1715,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
+--- !u!65 &915536199
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915536190}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &915536200
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915536190}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &970929332
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,12 +2120,114 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a939490053f849f5b873010936b961e4, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.MapPortIcon
 --- !u!4 &1139073886 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1139073886, guid: 33ecefe12bf6499ea89e97b1d557d240, type: 3}
   m_PrefabInstance: {fileID: 1801110070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1311480126
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1801110061}
+    m_Modifications:
+    - target: {fileID: 3744793336206911786, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 224
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744793336206911786, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744793336206911786, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3744793336206911786, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591731477880629220, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_text
+      value: Fire
+      objectReference: {fileID: 0}
+    - target: {fileID: 4591731477880629220, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_ActiveFontFeatures.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692540, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_Name
+      value: Fire
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 248
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -76
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4357482104127519254}
+    - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SpawnFire
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Dylan.BoilerFireSpawner, Assembly-CSharp
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+--- !u!224 &1311480127 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5289182684458692541, guid: e5db301629853dd4a99835fa70099d79, type: 3}
+  m_PrefabInstance: {fileID: 1311480126}
   m_PrefabAsset: {fileID: 0}
 --- !u!20 &1341865928 stripped
 Camera:
@@ -1805,6 +2625,44 @@ Transform:
   - {fileID: 1711599804}
   m_Father: {fileID: 737002305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1411804601
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411804599}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 3
+  m_Height: 12
+  m_Direction: 1
+  m_Center: {x: 0, y: 3.5, z: 0}
+--- !u!114 &1411804602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411804599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  boatHull: {fileID: 915536199}
+  berth: {fileID: 0}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
 --- !u!1 &1519112491
 GameObject:
   m_ObjectHideFlags: 0
@@ -1944,8 +2802,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a939490053f849f5b873010936b961e4, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.MapPortIcon
 --- !u!1 &1584982625
 GameObject:
   m_ObjectHideFlags: 0
@@ -2028,13 +2886,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 168f9285c1417954aa8ee20d52294cf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.SteeringController
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   helm: {fileID: 1640146490}
   throttle: {fileID: 1640146491}
   steeringHUD: {fileID: 1392654588}
+  sails: []
   xrControls: {fileID: 2143052512}
   mapTable: {fileID: 1810349933}
   autopilot: {fileID: 915536197}
+  tutorials: {fileID: 456200002}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   xrOrigin: {fileID: 171411387}
   station: {fileID: 2053494319}
   steeringHeightOffset: 0.7
@@ -2042,38 +2902,6 @@ MonoBehaviour:
   rightController: {fileID: 171411385}
   leftVisual: {fileID: 171411384}
   rightVisual: {fileID: 171411383}
-  tutorials: {fileID: 456200002}
---- !u!114 &1640146490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1640146484}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4993ce305a90e4345a6db5775b69c3c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.HelmControl
-  xrControls: {fileID: 2143052512}
-  wheelPivot: {fileID: 625575205}
-  leftGrip: {fileID: 264859842}
-  rightGrip: {fileID: 1584982626}
-  maximumWheelAngle: 60
---- !u!114 &1640146491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1640146484}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c12ebccf021f184e933fdef40d4e1e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.ThrottleControl
-  xrControls: {fileID: 2143052512}
-  shipSpeed: {fileID: 11400000, guid: 99108ae7af627654e93f2dfaf573d04b, type: 2}
 --- !u!64 &1640146487
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2153,6 +2981,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1640146484}
   m_Mesh: {fileID: -1133273598262949773, guid: 5624541c8aeed1943822e5d103b7545d, type: 3}
+--- !u!114 &1640146490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640146484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4993ce305a90e4345a6db5775b69c3c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.HelmControl
+  xrControls: {fileID: 2143052512}
+  wheelPivot: {fileID: 625575205}
+  leftGrip: {fileID: 264859842}
+  rightGrip: {fileID: 1584982626}
+  maximumWheelAngle: 60
+--- !u!114 &1640146491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640146484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c12ebccf021f184e933fdef40d4e1e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.ThrottleControl
+  xrControls: {fileID: 2143052512}
+  shipSpeed: {fileID: 11400000, guid: 99108ae7af627654e93f2dfaf573d04b, type: 2}
 --- !u!1001 &1711599803
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2180,8 +3039,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a939490053f849f5b873010936b961e4, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.MapPortIcon
 --- !u!1 &1743984883
 GameObject:
   m_ObjectHideFlags: 0
@@ -2216,6 +3075,44 @@ Transform:
   - {fileID: 1519808199}
   m_Father: {fileID: 737002305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1743984885
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743984883}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 3
+  m_Height: 12
+  m_Direction: 1
+  m_Center: {x: 0, y: 3.5, z: 0}
+--- !u!114 &1743984886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1743984883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
+  boatHull: {fileID: 915536199}
+  berth: {fileID: 0}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
 --- !u!1 &1761293503
 GameObject:
   m_ObjectHideFlags: 0
@@ -2450,6 +3347,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1801110001}
+  - component: {fileID: 1801110002}
   m_Layer: 0
   m_Name: Test Dish Spawn Point
   m_TagString: Untagged
@@ -2472,6 +3370,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 242851315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1801110002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801110000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff3c13431f2f4ea083d115a2a7821450, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.DishTestButton
+  platePrefab: {fileID: 1972581521034188438, guid: 000762679a5bf064c94ceae079bb4a8a, type: 3}
+  sashimiPrefab: {fileID: 7323785860325644024, guid: 15e9b4f812b63e849a284c955b17df8f, type: 3}
 --- !u!1 &1801110010
 GameObject:
   m_ObjectHideFlags: 0
@@ -2516,8 +3428,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a17cd370681431eb394c7f26d94e650, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.SeagullSpawner
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   cookingEvents: {fileID: 11400000, guid: 5584e3efe6dc423fbed162226b1367cf, type: 2}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   seagullPrefab: {fileID: 7162548294994804298, guid: ce40033bc36fda440963fc1edc527e34, type: 3}
   spawnPoints:
   - {fileID: 1801110021}
@@ -2525,8 +3437,6 @@ MonoBehaviour:
   - {fileID: 1801110041}
   spawnChance: 0.5
   spawnDelay: 3
-  testDishPrefab: {fileID: 1801110000, guid: 429567980c344aa4aadb2a9f4af70038, type: 3}
-  testDishSpawnPoint: {fileID: 1801110001}
 --- !u!1 &1801110020
 GameObject:
   m_ObjectHideFlags: 0
@@ -2730,6 +3640,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1801110065}
+  - {fileID: 1311480127}
   m_Father: {fileID: 242851315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2861,7 +3772,7 @@ PrefabInstance:
     - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1801110012}
+      objectReference: {fileID: 1801110002}
     - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -2872,7 +3783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5289182684458692542, guid: e5db301629853dd4a99835fa70099d79, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Dylan.SeagullSpawner, Assembly-CSharp
+      value: Dylan.DishTestButton, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2971,8 +3882,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c504b3527fef32347926f47324f29668, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.MapTable
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   xrControls: {fileID: 2143052512}
+  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
   autopilot: {fileID: 915536197}
   mapHUD: {fileID: 197633061}
   mapCamera: {fileID: 2090279809}
@@ -2997,6 +3908,82 @@ MonoBehaviour:
   maximumHeight: 45
   zoomSpeed: 14
   panSpeed: 18
+--- !u!1 &1857385587
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1857385588}
+  - component: {fileID: 1857385590}
+  - component: {fileID: 1857385589}
+  m_Layer: 5
+  m_Name: Island Progress
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1857385588
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857385587}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.000059604645}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 768660331}
+  m_Father: {fileID: 197633062}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 335.99994}
+  m_SizeDelta: {x: 396, y: 40}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1857385589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857385587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+  m_Color: {r: 0.11, g: 0.065, b: 0.04, a: 0.97}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1857385590
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1857385587}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1916591533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3102,11 +4089,32 @@ MonoBehaviour:
   steering: {fileID: 1640146486}
   fullSpeedAperture: 0.7
   transitionDuration: 0.3
+--- !u!1 &1966337944 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 171411382}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2021291097 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
   m_PrefabInstance: {fileID: 171411382}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2021291098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966337944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49b4cc203aa6414fae5c798d1d0e7d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.PhysicsRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  m_MaxRayIntersections: 0
 --- !u!1 &2041794310
 GameObject:
   m_ObjectHideFlags: 0
@@ -3369,59 +4377,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 473874859}
     m_Modifications:
-    - target: {fileID: 264128118016003676, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
-      propertyPath: m_Name
-      value: Surface Fire
-      objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.0833335
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalScale.y
       value: 2.0833335
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalScale.z
       value: 2.0833335
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.008239374
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.80340654
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.00065618753
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
@@ -3429,11 +4433,97 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
 --- !u!4 &2134827544 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 264128118016305034, guid: 5b0205dc3dba9f340ab4320a89730f1c, type: 3}
+  m_CorrespondingSourceObject: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
   m_PrefabInstance: {fileID: 2134827543}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2134827545
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 473874861}
+    m_Modifications:
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.0833335
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.0833335
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.0833335
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.008239374
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.80340654
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.00065618753
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281156343943315815, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_Height
+      value: 1.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281156343943315815, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_Center.y
+      value: 0.575
+      objectReference: {fileID: 0}
+    - target: {fileID: 7179035291558560012, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8520123233609379577, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+--- !u!4 &2134827546 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 264128118016305034, guid: 3041975d27ba4211b6eeff931a5a0ec1, type: 3}
+  m_PrefabInstance: {fileID: 2134827545}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2143052510
 GameObject:
@@ -3446,6 +4536,7 @@ GameObject:
   - component: {fileID: 2143052511}
   - component: {fileID: 2143052513}
   - component: {fileID: 2143052512}
+  - component: {fileID: 1783550003}
   m_Layer: 0
   m_Name: XR Controls
   m_TagString: Untagged
@@ -3512,420 +4603,367 @@ MonoBehaviour:
   m_DefaultActionMap: General
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!65 &915536199
-BoxCollider:
+--- !u!1001 &4357482104127519252
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915536190}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &915536200
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 915536190}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
---- !u!136 &1411804601
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1411804599}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 3
-  m_Height: 12
-  m_Direction: 1
-  m_Center: {x: 0, y: 3.5, z: 0}
---- !u!114 &1411804602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1411804599}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  boatHull: {fileID: 915536199}
---- !u!136 &803531933
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 803531931}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 3
-  m_Height: 12
-  m_Direction: 1
-  m_Center: {x: 0, y: 3.5, z: 0}
---- !u!114 &803531934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 803531931}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  boatHull: {fileID: 915536199}
---- !u!136 &859734829
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 859734827}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 3
-  m_Height: 12
-  m_Direction: 1
-  m_Center: {x: 0, y: 3.5, z: 0}
---- !u!114 &859734830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 859734827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  boatHull: {fileID: 915536199}
---- !u!136 &1743984885
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1743984883}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 3
-  m_Height: 12
-  m_Direction: 1
-  m_Center: {x: 0, y: 3.5, z: 0}
---- !u!114 &1743984886
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1743984883}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeb4eba8073647edac4cb4a0a50a06d2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.PortDiscovery
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  boatHull: {fileID: 915536199}
---- !u!1 &456200000
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 456200001}
-  - component: {fileID: 456200002}
-  - component: {fileID: 456200003}
-  - component: {fileID: 456200004}
-  - component: {fileID: 456200005}
-  - component: {fileID: 456200006}
-  m_Layer: 0
-  m_Name: Tutorials
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &456200001
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 242851315}
+    m_Modifications:
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3150130807401878333, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+      propertyPath: m_Name
+      value: Boiler
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+--- !u!4 &4357482104127519253 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 9158116360071048, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+  m_PrefabInstance: {fileID: 4357482104127519252}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456200000}
+--- !u!114 &4357482104127519254 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8548382226484124039, guid: 1f1bbeafae40c354388962c06f5b4291, type: 3}
+  m_PrefabInstance: {fileID: 4357482104127519252}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 134ba1d417741c042bfd216211392e74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.BoilerFireSpawner
+--- !u!1001 &1783550000
+PrefabInstance:
+  m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 242851315}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &456200002
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 242851315}
+    m_Modifications:
+    - target: {fileID: 168002, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_Name
+      value: Flintlock Pistol
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.566
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.70710678
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.70710678
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+--- !u!1 &1783550001 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 168002, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+  m_PrefabInstance: {fileID: 1783550000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1783550002 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 449674, guid: 1843138d5306a9d4c963179833cac96c, type: 3}
+  m_PrefabInstance: {fileID: 1783550000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1783550010 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 202364688, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 171411382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1783550011 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5456733348963664102, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 171411382}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef20135915079454985abea5a2ec8967, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!1001 &1783550012
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1783550010}
+    m_Modifications:
+    - target: {fileID: 117220000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_Name
+      value: Left Flintlock Pistol
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+--- !u!4 &1783550013 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+  m_PrefabInstance: {fileID: 1783550012}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1783550014 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 117220000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+  m_PrefabInstance: {fileID: 1783550012}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1783550015 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 117220003, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+  m_PrefabInstance: {fileID: 1783550012}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1783550020 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1670256625, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 171411382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1783550021 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3074471628601745017, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 171411382}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef20135915079454985abea5a2ec8967, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!1001 &1783550022
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1783550020}
+    m_Modifications:
+    - target: {fileID: 117220000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_Name
+      value: Right Flintlock Pistol
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 117220000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+--- !u!4 &1783550023 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 117220001, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+  m_PrefabInstance: {fileID: 1783550022}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1783550024 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 117220000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+  m_PrefabInstance: {fileID: 1783550022}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1783550025 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 117220003, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
+  m_PrefabInstance: {fileID: 1783550022}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1783550003
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456200000}
+  m_GameObject: {fileID: 2143052510}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b2070020eb94c908f958cb2913b978a, type: 3}
+  m_Script: {fileID: 11500000, guid: 76b9c34ec8254d738d6704b5a86b6fa2, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.TutorialDirector
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  steering: {fileID: 1640146486}
-  map: {fileID: 1810349933}
+  m_EditorClassIdentifier:
   xrControls: {fileID: 2143052512}
-  seagullSpawner: {fileID: 1801110012}
-  head: {fileID: 2021291097}
-  approach: {fileID: 456200003}
-  steeringTutorial: {fileID: 456200004}
-  mapTutorial: {fileID: 456200005}
-  seagullTutorial: {fileID: 456200006}
-  notification:
-    diagram: {fileID: 16200001, guid: 35bc9d8c16944e89ae35e9329ea54e62, type: 3}
-    confirmIcon: {fileID: 0}
-    dismissIcon: {fileID: 2800000, guid: 3b50bde412267034f80aa85c4e7e8df8, type: 3}
-    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
-    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
-    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
-  aimMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
---- !u!114 &456200003
-MonoBehaviour:
+  groundPistol: {fileID: 1783550001}
+  shootingHUD: {fileID: 1783550032}
+  bulletPrefab: {fileID: 11400000, guid: 4b83cdef5dd04802b914f6358228eb23, type: 3}
+  left:
+    ray: {fileID: 1783550011}
+    controllerVisual: {fileID: 171411384}
+    pistol: {fileID: 1783550014}
+    muzzle: {fileID: 1783550015}
+  right:
+    ray: {fileID: 1783550021}
+    controllerVisual: {fileID: 171411383}
+    pistol: {fileID: 1783550024}
+    muzzle: {fileID: 1783550025}
+--- !u!1001 &1783550030
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2021291097}
+    m_Modifications:
+    - target: {fileID: 648245261700216597, guid: 99672e932f65405abc72ffb01157ecc5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -60
+      objectReference: {fileID: 0}
+    - target: {fileID: 648245261700216597, guid: 99672e932f65405abc72ffb01157ecc5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 34
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 99672e932f65405abc72ffb01157ecc5, type: 3}
+--- !u!224 &1783550031 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1793744421386343403, guid: 99672e932f65405abc72ffb01157ecc5, type: 3}
+  m_PrefabInstance: {fileID: 1783550030}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456200000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
-  xrControls: {fileID: 2143052512}
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  title: On Deck
-  message: 'Aim either controller at the wheel and squeeze its trigger to take the helm. Use the same gesture on the chart table to open your map.'
-  pages: []
-  id: dylan.tutorial.approach
-  showDistance: 3
-  requireConfirm: 1
-  pauseGame: 1
-  iconLayout:
-    diagram: {fileID: 16200001, guid: 1c469cb659f340bda4513a98c5e02a67, type: 3}
-    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
-    dismissIcon: {fileID: 0}
-    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
-    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
-    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
-  hideAfterSeconds: 6
-  offset: {x: 0, y: 0.025, z: 1.24}
-  style:
-    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
-    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
-    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    maxCharsPerLine: 36
-    nextLabel: Next
-    confirmLabel: Got it
---- !u!114 &456200004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+--- !u!1 &1783550032 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3142722777850040492, guid: 99672e932f65405abc72ffb01157ecc5, type: 3}
+  m_PrefabInstance: {fileID: 1783550030}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456200000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
-  xrControls: {fileID: 2143052512}
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  title: Steer the Ship
-  message: 'Steer like you’re driving a car, raising one controller as you lower the other. Push the left stick forward to speed up, or hold it back to slow down and reverse.'
-  pages: []
-  id: dylan.tutorial.helm
-  showDistance: 0
-  requireConfirm: 1
-  pauseGame: 1
-  iconLayout:
-    diagram: {fileID: 16200001, guid: c7f363e55a144acf9abc57a494cdc738, type: 3}
-    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
-    dismissIcon: {fileID: 0}
-    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
-    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
-    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
-  hideAfterSeconds: 6
-  offset: {x: 0, y: 0.025, z: 1.24}
-  style:
-    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
-    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
-    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    maxCharsPerLine: 36
-    nextLabel: Next
-    confirmLabel: Got it
---- !u!114 &456200005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456200000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
-  xrControls: {fileID: 2143052512}
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  title: Map
-  message: 'Sail near islands to unlock their ports, then use the right stick to highlight one on the map. Press A to sail there, or confirm your current destination again to stop.'
-  pages: []
-  id: dylan.tutorial.map
-  showDistance: 0
-  requireConfirm: 1
-  pauseGame: 1
-  iconLayout:
-    diagram: {fileID: 16200001, guid: 960de40cf3ec43b491f94632da450c41, type: 3}
-    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
-    dismissIcon: {fileID: 0}
-    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
-    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
-    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
-  hideAfterSeconds: 6
-  offset: {x: 0, y: 0.025, z: 1.24}
-  style:
-    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
-    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
-    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    maxCharsPerLine: 36
-    nextLabel: Next
-    confirmLabel: Got it
---- !u!114 &456200006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 456200000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0a27b4a2d63427c921e59a8cbf28683, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.GraphicalTutorialPopup
-  xrControls: {fileID: 2143052512}
-  sailingEvents: {fileID: 11400000, guid: b24b4d67a9e144f3b7df9e288e7d3574, type: 2}
-  title: Protect Your Dish
-  message: 'Bump the gull before it reaches your dish to scare it off. If it steals the food, hit the fleeing gull three times to get your dish back.'
-  pages: []
-  id: dylan.tutorial.seagull
-  showDistance: 0
-  requireConfirm: 1
-  pauseGame: 1
-  iconLayout:
-    diagram: {fileID: 16200001, guid: 65b0639d9eb64ad889198707a2a224f5, type: 3}
-    confirmIcon: {fileID: 2800000, guid: 8fa2c62c766981542a2f5a9fc9644fb0, type: 3}
-    dismissIcon: {fileID: 0}
-    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
-    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
-    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
-  hideAfterSeconds: 6
-  offset: {x: 0, y: 0.025, z: 1.24}
-  style:
-    background: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    accent: {r: 0.96, g: 0.82, b: 0.52, a: 1}
-    textColor: {r: 0.97, g: 0.98, b: 1, a: 1}
-    buttonTextColor: {r: 0.045, g: 0.075, b: 0.12, a: 1}
-    maxCharsPerLine: 36
-    nextLabel: Next
-    confirmLabel: Got it
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

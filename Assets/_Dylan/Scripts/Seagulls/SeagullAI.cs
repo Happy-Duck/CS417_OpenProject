@@ -1,5 +1,4 @@
 using UnityEngine;
-using Shared;
 
 namespace Dylan {
     public enum SeagullState
@@ -11,11 +10,10 @@ namespace Dylan {
     public class SeagullAI : MonoBehaviour
     {
         public Transform target;
-        public Resource resource;
         public SeagullState currentState = SeagullState.Circling;
 
         [Header("Flight")]
-        public float flySpeed = 5f;
+        public float flySpeed = 3f;
         public float rotationSpeed = 180f;
         private Vector3 FlightForward => -transform.forward;  // The seagull model faces local -Z.
         private float CurrentSpeed => currentState == SeagullState.Escaping
@@ -36,7 +34,7 @@ namespace Dylan {
         [Header("Stat")]
         private int hp = 3;
         public int Hp => hp;
-        private bool hasResource = false;
+        private StealableDish carriedDish;
 
         void Awake()
         {
@@ -82,10 +80,9 @@ namespace Dylan {
             }
         }
 
-        internal void ChaseDish(Transform dish, Resource food)
+        internal void ChaseDish(Transform dish)
         {
             target = dish;
-            resource = food;
             ChangeState(SeagullState.Chasing);
         }
 
@@ -140,30 +137,34 @@ namespace Dylan {
                 Destroy(gameObject);
         }
 
-        void DropResource()
+        void OnTriggerEnter(Collider other)
         {
-            if (resource != null && resource.Prefab != null)
-                Instantiate(resource.Prefab, transform.position, transform.rotation);
-        }
+            var dish = other.GetComponentInParent<StealableDish>();
+            if (dish && (other == dish.Zone || dish == carriedDish)) return;
 
-        void OnTriggerEnter(Collider other) {
-            switch(currentState)
+            switch (currentState)
             {
                 case SeagullState.Circling:
                     ChangeState(SeagullState.Escaping);
                     break;
-                case SeagullState.Chasing: 
-                    if (other.CompareTag("Dish")) {
-                        Destroy(target.gameObject);
-                        hasResource = true;
-                    }
+                case SeagullState.Chasing:
+                    bool steal = dish && dish.transform == target && !dish.IsCarried;
                     ChangeState(SeagullState.Escaping);
+                    if (steal)
+                    {
+                        carriedDish = dish;
+                        dish.Carry(transform);
+                    }
+                    else SailingAchievements.Complete(SailingAchievements.DishDefender);
                     break;
                 case SeagullState.Escaping:
-                    hp -= 1;
-                    if (Hp > 0) break;
-                    if (hasResource) DropResource();
+                    if (hp <= 0) break;
+                    hp--;
+                    if (hp > 0) break;
+                    if (carriedDish) carriedDish.Drop();
                     Destroy(gameObject);
+                    SailingAchievements.Complete(SailingAchievements.GullDown);
+                    if (carriedDish) SailingAchievements.Complete(SailingAchievements.DishDefender);
                     break;
             }
         }

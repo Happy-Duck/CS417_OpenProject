@@ -134,13 +134,15 @@ namespace Alyssa
                 : 0;
             bool nowComplete = required > 0 && filled >= required;
 
-            if (nowComplete && !complete)
+            bool justCompleted = nowComplete && !complete;
+            if (justCompleted)
             {
                 if (cookingEvents != null) cookingEvents.OnCompleted.Invoke();
                 if (dishesResource != null) dishesResource.Add(1f);
                 onComplete.Invoke();
             }
             complete = nowComplete;
+            if (justCompleted && cookingEvents != null) cookingEvents.OnPlateCompleted.Invoke(transform);
         }
 
         int NearestFreeSlot(Vector3 position)

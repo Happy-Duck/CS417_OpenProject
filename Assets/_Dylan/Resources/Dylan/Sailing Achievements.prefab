@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7002458337429946801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3524395520310612096}
+  - component: {fileID: 6418025342344454277}
+  - component: {fileID: 2216778362092285806}
+  m_Layer: 0
+  m_Name: Sailing Achievements
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3524395520310612096
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7002458337429946801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6418025342344454277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7002458337429946801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3d108f2d0cc1e42a56b9847fd596b1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Shared.AchievementsManager
+  achievements:
+  - name: Dish Defender
+    description: Protect a dish from a seagull or recover one it stole.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Gull Down
+    description: Defeat a fleeing seagull.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: First Responder
+    description: Put out a fire.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Fire, Fire, Fire
+    description: Have at least 10 fires burning at once.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Maiden Voyage
+    description: Sail 500 m in one session.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Seasoned Skipper
+    description: Sail 2.5 km in one session.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Master Mariner
+    description: Sail 5 km in one session.
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Island Explorer
+    description: Discover every island.
+    requiredAchievementsNames: []
+    achieved: 0
+  onAchieved:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2216778362092285806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7002458337429946801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1170979aee049aa99abcf98d2edabbf, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.SailingAchievements
+  manager: {fileID: 6418025342344454277}
+  icons:
+    diagram: {fileID: 0}
+    confirmIcon: {fileID: 0}
+    dismissIcon: {fileID: 0}
+    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
+    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
+    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
