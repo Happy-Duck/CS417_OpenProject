@@ -109,6 +109,7 @@ MonoBehaviour:
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
   baitPrefab: {fileID: 379747512724630030, guid: 840aae8fa6415114b90b9c1876af5e21, type: 3}
+  baitResource: {fileID: 11400000, guid: 759ce25c90e1f9149a6c1236504b33fd, type: 2}
 --- !u!65 &572087645737543628
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -19,6 +19,8 @@ namespace _Sharyq
         private int maxFihh = 5;
         [SerializeField]
         private Hook hookObj;
+        [SerializeField]
+        private float spawnThreshold = 2f;
 
         [Header("Debug")] 
         [SerializeField] 
@@ -60,11 +62,16 @@ namespace _Sharyq
         {
             // Spawn Fish
             int randomIndex = Random.Range(0, fihhPrefabs.Length);
-            Vector3 randomPosition = new Vector3(
+            Vector3 randomPosition = Vector3.zero;
+
+            while (Vector3.Distance(randomPosition, Vector3.zero) <= spawnThreshold)
+            {
+                randomPosition = new Vector3(
                 Random.Range(-spawnRange, spawnRange),
                 0,
                 Random.Range(-spawnRange, spawnRange)
             );
+            }
             
             var fihh = Instantiate(fihhPrefabs[randomIndex], transform.position + randomPosition, Quaternion.identity).GetComponent<FishNavigation>();
             Debug.Log("FIHH SPAWNED");
