@@ -2,6 +2,8 @@
 
 namespace _Sharyq
 {
+    public enum CatchRank { Failure, Good, Perfect }
+
     /// <summary>
     /// Resource Description on fish type, stored on prefab for use on bucket
     /// </summary>
@@ -9,6 +11,87 @@ namespace _Sharyq
     {
         public FishType FishType;
         public Rarity RareType;
+
+        [Header("Catch Ranking")]
+        [SerializeField] private bool overrideThresholds;
+        [SerializeField] private float perfectTime = 5f;
+        [SerializeField] private float goodTime = 10f;
+
+        // Easiest -> hardest anchors. eel/secret is random
+        private static readonly Vector2 Easy = new Vector2(6f, 12f); // Salmon
+        private static readonly Vector2 Medium = new Vector2(4f, 8f); // Tuna
+        private static readonly Vector2 Hard = new Vector2(2.5f, 5f); // Flounder
+
+        private float _activePerfect;
+        private float _activeGood;
+        private float _hookedAt;
+        private bool _catching;
+
+        public float LastCatchTime { get; private set; }
+        public CatchRank LastRank { get; private set; }
+
+        /// <summary>
+        /// Only fish that can actually be caught by fishing are ranked.
+        /// Crab, Shrimp, Scallop and Seaweed are not.
+        /// </summary>
+        public bool IsRanked
+        {
+            get
+            {
+                switch (FishType)
+                {
+                    case FishType.Salmon:
+                    case FishType.Tuna:
+                    case FishType.Flounder:
+                    case FishType.Secret:
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+        }
+        
+        private Vector2 GetThresholds()
+        {
+            if (overrideThresholds) return new Vector2(perfectTime, goodTime);
+
+            switch (FishType)
+            {
+                case FishType.Salmon:
+                    return Easy;
+                case FishType.Tuna:
+                    return Medium;
+                case FishType.Flounder:
+                    return Hard;
+                case FishType.Secret:
+                    return Vector2.Lerp(Hard, Easy, Random.value);
+                default:
+                    return Medium;
+            }
+        }
+        
+        public void BeginCatch()
+        {
+            if (!IsRanked) return;
+
+            Vector2 t = GetThresholds();
+            _activePerfect = t.x;
+            _activeGood = t.y;
+            _hookedAt = Time.time;
+            _catching = true;
+        }
+        
+        public CatchRank EndCatch()
+        {
+            if (!_catching) return CatchRank.Good;
+            _catching = false;
+
+            LastCatchTime = Time.time - _hookedAt;
+            LastRank = LastCatchTime <= _activePerfect ? CatchRank.Perfect
+                     : LastCatchTime <= _activeGood    ? CatchRank.Good
+                     : CatchRank.Failure;
+            return LastRank;
+        }
 
         public string GetResource()
         {
@@ -34,7 +117,7 @@ namespace _Sharyq
                     return "Unknown";
             }
         }
-        
+
         public int GetAmount()
         {
             switch (RareType)

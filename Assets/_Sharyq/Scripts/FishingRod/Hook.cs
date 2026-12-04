@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -8,6 +9,9 @@ namespace _Sharyq
     public class Hook : MonoBehaviour
     {
         public FishNavigation Fish;
+
+        /// <summary>Fired when a ranked fish is landed
+        public event Action<FishResource, CatchRank, float> OnCatchRanked;
 
         [Header("References")]
         [SerializeField] private Transform player;
@@ -30,6 +34,7 @@ namespace _Sharyq
         private Rigidbody rb;
         private BaitInteractor interactor;
         private GameObject baitInHook;
+        private FishResource catchResource;
         private float lockedDistance;
 
         private float baseYaw;
@@ -101,9 +106,33 @@ namespace _Sharyq
 
             if (Fish != null)
             {
-                Fish.OnCaught();
+                bool failed = false;
+                GameObject failedFish = null;
+
+                if (catchResource != null)
+                {
+                    CatchRank rank = catchResource.EndCatch();
+                    Debug.Log($"{catchResource.GetResource()}: {rank} in {catchResource.LastCatchTime:F1}s");
+
+                    // Invoke before destroying
+                    OnCatchRanked?.Invoke(catchResource, rank, catchResource.LastCatchTime);
+
+                    if (rank == CatchRank.Failure)
+                    {
+                        failed = true;
+                        failedFish = catchResource.gameObject;
+                    }
+                }
+
+                if (failed)
+                    Destroy(failedFish); 
+                else
+                    Fish.OnCaught();
+
                 Fish = null;
             }
+
+            catchResource = null;
         }
 
         private void LockToSurface()
@@ -177,6 +206,14 @@ namespace _Sharyq
             ConsumeBait();
             Fish = fish;
             fish.OnHooked(transform);
+
+            // Only ranked fish get a timer; everything else is caught unranked
+            catchResource = fish.GetComponentInParent<FishResource>();
+            if (catchResource != null && catchResource.IsRanked)
+                catchResource.BeginCatch();
+            else
+                catchResource = null;
+
             return true;
         }
 
