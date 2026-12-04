@@ -17,6 +17,7 @@ namespace _Sharyq
         [SerializeField] private float segmentMass = 0.03f;
         [SerializeField] private float damping = 0.02f;
         [SerializeField] private int solverIterations = 20;
+        [SerializeField] private float reelInThreshold = 0.3f;
         [SerializeField] private Vector3 heldLocalDirection = new Vector3(0f, -1f, 0.3f);
 
         [Header("Physics")]
@@ -26,6 +27,7 @@ namespace _Sharyq
         [SerializeField] private float settleSlack = 1.03f;
         [SerializeField] private float settleSlackExtra = 0.05f;
         [SerializeField] private float shortenSpeed = 25f;
+        [SerializeField] private float waterLevelEstimate = -6f;
 
         private const float HookOffset = 0.05f;
 
@@ -277,7 +279,15 @@ namespace _Sharyq
             settled = false;
             reelLimit = castLength;
             SetSegmentGravity(true);
-            SetRopeLength(castLength);
+
+            float g = Mathf.Abs(Physics.gravity.y);
+            float h = anchorPoint.position.y - waterLevelEstimate;
+            float vy = velocity.y;
+            float vh = new Vector3(velocity.x, 0f, velocity.z).magnitude;
+            float t = (vy + Mathf.Sqrt(vy * vy + 2f * g * Mathf.Max(h, 0f))) / g;
+            float range = vh * t;
+
+            SetRopeLength(Mathf.Clamp(range * 1.2f + 1f, heldLength, castLength));
             pendingCast = velocity;
         }
 
@@ -287,7 +297,7 @@ namespace _Sharyq
             length = Mathf.Max(heldLength, length);
             reelLimit = Mathf.Min(length, castLength);
             SetRopeLength(length);
-            if (length <= heldLength + 0.001f) SetHeld(true);
+            if (length <= heldLength + reelInThreshold) SetHeld(true);
         }
 
         //retrieve

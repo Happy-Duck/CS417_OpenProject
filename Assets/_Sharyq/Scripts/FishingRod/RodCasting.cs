@@ -11,9 +11,10 @@ namespace _Sharyq
     {
         [Header("Traits")]
         [SerializeField] private GameObject hookObject;
-        [Tooltip("Scales the peak swing speed. Real throws are ~2-6 m/s, so 4-8 is a good start.")]
         [SerializeField] private float castMultiplier = 6f;
         [SerializeField] private float maxCastSpeed = 40f;
+        [SerializeField] private float minSwingSpeed = 0.5f;
+        [SerializeField, Range(0.2f, 0.9f)] private float swingThreshold = 0.5f;
 
         [Header("Rope")]
         [SerializeField] private RopeBuilder rope;
@@ -27,11 +28,6 @@ namespace _Sharyq
         [SerializeField] private InputActionReference castActionLeftHandAsset;
         [SerializeField] private InputActionProperty velocityLeftAction;
 
-        [Header("Swing Tracking")]
-        [Tooltip("Swings with a peak slower than this are ignored.")]
-        [SerializeField] private float minSwingSpeed = 0.5f;
-        [Tooltip("Fraction of peak speed that counts as 'the throw'. Higher = only the hardest part of the flick.")]
-        [SerializeField, Range(0.2f, 0.9f)] private float swingThreshold = 0.5f;
 
         [Header("Debug")]
         [SerializeField] private bool useDebugVelocity = false;
@@ -159,7 +155,7 @@ namespace _Sharyq
             if (rope == null || !rope.IsHeld) return;
 
             if (_velocityToUse.action != null)
-                _swingSamples.Add(ReadWorldVelocity()); // include the release frame
+                _swingSamples.Add(ReadWorldVelocity());
 
             Vector3 worldVel = useDebugVelocity
                 ? GetDebugForward() * debugVelocity

@@ -98,6 +98,12 @@ namespace _Sharyq
         {
             inWater = false;
             rb.useGravity = true;
+
+            if (Fish != null)
+            {
+                Fish.OnCaught();
+                Fish = null;
+            }
         }
 
         private void LockToSurface()

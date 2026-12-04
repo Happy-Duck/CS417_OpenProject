@@ -2,6 +2,7 @@ using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq
 {
@@ -19,10 +20,12 @@ namespace _Sharyq
         public Hook HookObj { get; set; }
 
         private NavMeshAgent navMeshAgent;
+        private XRGrabInteractable grab;
         private float baitInterest;
         private float pauseTimer;
         private bool chasingBait;
         private bool isHooked;
+        private bool isCaught;
 
         private bool HookAvailable => HookObj && HookObj.CanFishAttach && !HookObj.Fish;
 
@@ -30,30 +33,14 @@ namespace _Sharyq
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
             navMeshAgent.speed = speed;
+            grab = GetComponent<XRGrabInteractable>();
+            if (grab != null) grab.enabled = false;
         }
 
         private void Start()
         {
             if (HookObj == null) HookObj = FindFirstObjectByType<Hook>();
             Wander();
-        }
-
-        private bool TryGetRandomNavMeshPosition(float radius, out Vector3 position)
-        {
-            Vector3 randomPoint = transform.position + Random.insideUnitSphere * radius;
-            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, radius, NavMesh.AllAreas))
-            {
-                position = hit.position;
-                return true;
-            }
-            position = transform.position;
-            return false;
-        }
-
-        private void Wander()
-        {
-            if (TryGetRandomNavMeshPosition(wanderRadius, out Vector3 pos))
-                navMeshAgent.SetDestination(pos);
         }
 
         private void Update()
@@ -96,7 +83,39 @@ namespace _Sharyq
             }
         }
 
-        public void OnHooked(Transform hook)
+        private bool TryGetRandomNavMeshPosition(float radius, out Vector3 position)
+        {
+            Vector3 randomPoint = transform.position + Random.insideUnitSphere * radius;
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, radius, NavMesh.AllAreas))
+            {
+                position = hit.position;
+                return true;
+            }
+            position = transform.position;
+            return false;
+        }
+
+        private void Wander()
+        {
+            if (TryGetRandomNavMeshPosition(wanderRadius, out Vector3 pos))
+                navMeshAgent.SetDestination(pos);
+        }
+
+        public void OnCaught()
+        {
+            if (!isHooked || isCaught) return;
+            isCaught = true;
+
+            transform.SetParent(null, true);
+
+            if (TryGetComponent(out Rigidbody fishRb))
+                fishRb.isKinematic = false;
+
+            if (grab != null)
+                grab.enabled = true;
+        }
+
+        public void OnHooked(Transform hook)    
         {
             isHooked = true;
             chasingBait = false;
