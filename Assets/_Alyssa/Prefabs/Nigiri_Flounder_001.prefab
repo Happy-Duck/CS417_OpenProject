@@ -284,5 +284,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 385de859f86ca7247a8fc5b1f6ab632e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.PlateItem
-  dish: {fileID: 0}
+  dish: {fileID: 11400000, guid: e65613506c39fef64a8e941e68532f51, type: 2}
   plated: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dab87987e8d1f34f9232457540593c1, type: 3}
   m_Name: Eel Nigiri Dish
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.DishData
-  displayName: 
+  displayName: Eel Nigiri Dish
   category: 1
   piecesPerDish: 2
   price: 0
