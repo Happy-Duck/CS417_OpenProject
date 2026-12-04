@@ -12845,6 +12845,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 8242869296744846174, guid: 83067a02fa65aca4cbe81c3286d96687, type: 3}
@@ -12857,6 +12861,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 8682961477071636812, guid: f87a030d93b87d14ba589eab5c0ed08c, type: 3}
@@ -12867,8 +12875,12 @@ MonoBehaviour:
       mean: 45
       stdDev: 10
     startingTip:
-      mean: 3
-      stdDev: 3
+      mean: 4
+      stdDev: 1
+    goodChance: 0.8
+    neutralChance: 0.2
+    badChance: 0
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3407677337859611999, guid: f0c2f413da68ead45969614233415410, type: 3}
@@ -12881,6 +12893,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 4947999593417463520, guid: 68e4d957813b3ff4382c729862cf4a93, type: 3}
@@ -12893,6 +12909,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 9048048556852037764, guid: 5774f15b1e908504da80970c541fbef3, type: 3}
@@ -12905,6 +12925,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 6122320788382008614, guid: 64f4f8984d294a44cb2d1c0b1ab0f32d, type: 3}
@@ -12915,8 +12939,12 @@ MonoBehaviour:
       mean: 45
       stdDev: 10
     startingTip:
-      mean: 3
+      mean: 8
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 4524166417531866049, guid: c0d7dd5d90d36e944a85c30e43cf14f2, type: 3}
@@ -12929,6 +12957,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 6499178818846998551, guid: d547382fb3e65404ebf1b63680f6af78, type: 3}
@@ -12939,8 +12971,12 @@ MonoBehaviour:
       mean: 45
       stdDev: 10
     startingTip:
-      mean: 3
+      mean: 9
       stdDev: 3
+    goodChance: 0.5
+    neutralChance: 0.1
+    badChance: 0.4
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 1892033225022876984, guid: 88718ba31e185d841855c6018eabe97e, type: 3}
@@ -12953,6 +12989,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3582993226107501159, guid: 3d102e6564af88b4090ee9f616825bf8, type: 3}
@@ -12965,6 +13005,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 206729393215881434, guid: 9863fa830fcc72e478167c09cf92f307, type: 3}
@@ -12977,6 +13021,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3927017763981992978, guid: 329dd6724164fcd478709ec724743736, type: 3}
@@ -12989,6 +13037,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3496059720455944680, guid: a76b0d5716d5a9842b268904ce30d553, type: 3}
@@ -13001,6 +13053,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 2340587108759245829, guid: 2f39fd0534898bc4a927c9cb1dbb9bbf, type: 3}
@@ -13013,6 +13069,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3684878761278993611, guid: 3ee0ce25ae046f147aa25aa3d86c922c, type: 3}
@@ -13025,6 +13085,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 7743355675179878881, guid: 16b5caf85f176ab40b65fdbe7f5c2be3, type: 3}
@@ -13037,6 +13101,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 7551829396773342878, guid: 4b0f815309dba4d4f8798a77566f4fed, type: 3}
@@ -13049,6 +13117,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3294131011459288518, guid: 1b4952b36eca08e4cac4a3844ab845e3, type: 3}
@@ -13061,6 +13133,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 3272185676153211633, guid: 95bab968c00452b4cbb73eb07d17dacc, type: 3}
@@ -13071,8 +13147,12 @@ MonoBehaviour:
       mean: 45
       stdDev: 10
     startingTip:
-      mean: 3
+      mean: 9
       stdDev: 3
+    goodChance: 0.5
+    neutralChance: 0.1
+    badChance: 0.4
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 387363592680460887, guid: e136c53f4f9f69444859c1bc4b17f398, type: 3}
@@ -13083,8 +13163,12 @@ MonoBehaviour:
       mean: 45
       stdDev: 10
     startingTip:
-      mean: 3
-      stdDev: 3
+      mean: 2
+      stdDev: 1
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 4221172865382712441, guid: c1279cae2eb82e84a8cd8b22de092735, type: 3}
@@ -13097,6 +13181,10 @@ MonoBehaviour:
     startingTip:
       mean: 3
       stdDev: 3
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   - model: {fileID: 4027378135705121346, guid: b2133f400d91a8a43b7493f841e30212, type: 3}
@@ -13107,8 +13195,12 @@ MonoBehaviour:
       mean: 45
       stdDev: 10
     startingTip:
-      mean: 3
-      stdDev: 3
+      mean: 2
+      stdDev: 2
+    goodChance: 0.7
+    neutralChance: 0.2
+    badChance: 0.1
+    orderProbabilities: []
     spawnSound: {fileID: 0}
     leaveLineSound: {fileID: 0}
   spawnPoint: {fileID: 681133714}
