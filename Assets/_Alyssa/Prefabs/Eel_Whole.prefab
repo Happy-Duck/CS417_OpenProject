@@ -474,6 +474,7 @@ GameObject:
   - component: {fileID: -4100182216989122869}
   - component: {fileID: -7231505081929924935}
   - component: {fileID: -2058455426908871356}
+  - component: {fileID: 4487807939119352618}
   m_Layer: 0
   m_Name: Eel_Whole
   m_TagString: Untagged
@@ -863,6 +864,20 @@ MonoBehaviour:
   lifetime: 0.8
   spread: 0.08
   detached: 1
+--- !u!114 &4487807939119352618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7806691109185908323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf296a8dbf4505a4981ea6ab83e29816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.AchievementCounter
+  counterId: fishCuts
+  tiers: []
 --- !u!1 &8609671472891487752
 GameObject:
   m_ObjectHideFlags: 0
