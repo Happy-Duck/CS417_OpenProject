@@ -370,7 +370,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!43 &1321304095
+--- !u!43 &1509652814
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -603,7 +603,7 @@ PrefabInstance:
     - target: {fileID: 3719007733963630755, guid: d3859803b78413e4483511ec75b6554e, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 1321304095}
+      objectReference: {fileID: 1509652814}
     - target: {fileID: 3719007733963630756, guid: d3859803b78413e4483511ec75b6554e, type: 3}
       propertyPath: m_Name
       value: Water
@@ -714,10 +714,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 601079322}
-    - target: {fileID: 787519690492605539, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
-      propertyPath: castLength
-      value: 40
-      objectReference: {fileID: 0}
     - target: {fileID: 1852611614288052014, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: m_LocalPosition.x
       value: 19.67
@@ -758,14 +754,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3807284378158395414, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
-      propertyPath: spawnRange
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 5636670087899104530, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: m_Name
       value: FishingGame
       objectReference: {fileID: 0}
+    - target: {fileID: 7517084648265928072, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
+      propertyPath: xrOrigin
+      value: 
+      objectReference: {fileID: 601079322}
     - target: {fileID: 9128690989752716180, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: xrOrigin
       value: 

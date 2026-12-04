@@ -11,11 +11,10 @@ GameObject:
   - component: {fileID: 2490811876000512905}
   - component: {fileID: 8969944315906344717}
   - component: {fileID: 8224582396259307304}
-  - component: {fileID: 6349041053580804181}
+  - component: {fileID: 8018251201904232895}
   - component: {fileID: 3424908882198755560}
   - component: {fileID: 1067835634848356729}
   - component: {fileID: 8832616808239933070}
-  - component: {fileID: 8509322246618583926}
   - component: {fileID: 7336929339858707264}
   m_Layer: 0
   m_Name: FishingRod
@@ -56,7 +55,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -91,7 +90,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6349041053580804181
+--- !u!114 &8018251201904232895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -104,7 +103,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
-  m_Colliders: []
+  m_Colliders:
+  - {fileID: 8969944315906344717}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -216,7 +216,7 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
-  m_FarAttachMode: 0
+  m_FarAttachMode: 1
   m_LimitLinearVelocity: 0
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
@@ -416,33 +416,19 @@ MonoBehaviour:
   heldLength: 0.5
   castLength: 20
   segmentMass: 0.1
-  damping: 0.05
+  airDamping: 0.6
+  airAngularDamping: 4
+  settledDamping: 6
+  settledAngularDamping: 15
   solverIterations: 20
   reelInThreshold: 0.3
   heldLocalDirection: {x: 0, y: -1, z: 0.3}
   maxSpeed: 50
+  fishLayerName: Fish
   settleSlack: 1.03
   settleSlackExtra: 0.05
   shortenSpeed: 25
-  waterLevelEstimate: -6
---- !u!114 &8509322246618583926
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814007183908482005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5afa508e2e9044eabdbd02892b4a8111, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodReturn
-  home: {fileID: 0}
-  returnDelay: 0.5
-  returnSpeed: 6
-  onReturned:
-    m_PersistentCalls:
-      m_Calls: []
+  waterLevelEstimate: -3
 --- !u!114 &7336929339858707264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -773,7 +759,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1024
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0

@@ -32,10 +32,14 @@ namespace _Sharyq
         [SerializeField] private float maxSteerAngle = 20f;
         [SerializeField] private float steerSmoothing = 6f;
 
+        [Header("Reel")]
+        [SerializeField] private float landDistance = 0.5f;
+
         private Rigidbody rb;
         private BaitInteractor interactor;
         private GameObject baitInHook;
         private FishResource catchResource;
+        private GameObject landedFish;
         private float lockedDistance;
 
         private float baseYaw;
@@ -99,6 +103,7 @@ namespace _Sharyq
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
+            rb.isKinematic = true;
         }
 
         public void LeaveWater()
@@ -115,7 +120,7 @@ namespace _Sharyq
                 {
                     CatchRank rank = catchResource.EndCatch();
                     Debug.Log($"{catchResource.GetResource()}: {rank} in {catchResource.LastCatchTime:F1}s");
-                    
+
                     OnCatchRanked?.Invoke(catchResource, rank, catchResource.LastCatchTime);
 
                     if (rank == CatchRank.Failure)
@@ -126,14 +131,43 @@ namespace _Sharyq
                 }
 
                 if (failed)
+                {
                     Destroy(failedFish);
+                }
                 else
+                {
+                    landedFish = Fish.gameObject;
                     Fish.OnCaught();
+                }
 
                 Fish = null;
             }
 
             catchResource = null;
+        }
+
+        public void DiscardCatch()
+        {
+            if (Fish != null)
+            {
+                GameObject fishObj = Fish.gameObject;
+
+                if (catchResource != null)
+                {
+                    catchResource.EndCatch();
+                    OnCatchRanked?.Invoke(catchResource, CatchRank.Failure, catchResource.LastCatchTime);
+                    fishObj = catchResource.gameObject;
+                }
+
+                Destroy(fishObj);
+                Fish = null;
+                catchResource = null;
+            }
+
+            if (landedFish != null && landedFish.transform.IsChildOf(transform))
+                Destroy(landedFish);
+
+            landedFish = null;
         }
 
         private void LockToSurface()
@@ -142,7 +176,19 @@ namespace _Sharyq
             if (p == null) return;
 
             if (rope != null)
-                lockedDistance = Mathf.Min(lockedDistance, rope.CurrentLength);
+            {
+                float h = Mathf.Max(0f, rope.AnchorPosition.y - waterLevel);
+                float len = rope.CurrentLength;
+                float maxHoriz = Mathf.Sqrt(Mathf.Max(0f, len * len - h * h));
+
+                if (maxHoriz <= landDistance)
+                {
+                    rope.ResetToHeld();
+                    return;
+                }
+
+                lockedDistance = Mathf.Min(lockedDistance, maxHoriz);
+            }
 
             if (TryGetRodYaw(out float rodYaw))
             {
@@ -158,9 +204,14 @@ namespace _Sharyq
             Vector3 pos = p.position + bearing * lockedDistance;
             pos.y = waterLevel;
 
-            rb.position = pos;
-            if (!rb.isKinematic)
-                rb.linearVelocity = Vector3.zero;
+            rb.MovePosition(pos);
+
+            if (rope != null)
+            {
+                Vector3 toRod = rope.AnchorPosition - pos;
+                if (toRod.sqrMagnitude > 0.0001f)
+                    rb.MoveRotation(Quaternion.LookRotation(toRod));
+            }
         }
 
         private bool TryGetRodYaw(out float yaw)
