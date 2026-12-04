@@ -126,6 +126,7 @@ GameObject:
   - component: {fileID: 2001960724922160782}
   - component: {fileID: 1022948214633173331}
   - component: {fileID: 1506071310183437367}
+  - component: {fileID: 5967995159791396361}
   m_Layer: 6
   m_Name: Hook
   m_TagString: Untagged
@@ -210,10 +211,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.Hook
   Fish: {fileID: 0}
+  player: {fileID: 0}
   rodTip: {fileID: 0}
   rope: {fileID: 0}
   inWater: 0
   waterLevel: 0
+  useFixedDistance: 0
+  fixedDistance: 6
+  steerStrength: 0.4
+  maxSteerAngle: 20
+  steerSmoothing: 6
 --- !u!145 &1022948214633173331
 SpringJoint:
   m_ObjectHideFlags: 0
@@ -286,3 +293,24 @@ MonoBehaviour:
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+--- !u!65 &5967995159791396361
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3253479896161688291}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.25, y: 0.25, z: 0.25}
+  m_Center: {x: 0, y: -0.2, z: 0}
