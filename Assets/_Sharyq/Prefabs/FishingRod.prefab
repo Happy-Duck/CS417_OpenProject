@@ -12,9 +12,11 @@ GameObject:
   - component: {fileID: 8969944315906344717}
   - component: {fileID: 8224582396259307304}
   - component: {fileID: 6349041053580804181}
-  - component: {fileID: 1067835634848356729}
   - component: {fileID: 3424908882198755560}
+  - component: {fileID: 1067835634848356729}
   - component: {fileID: 8832616808239933070}
+  - component: {fileID: 8509322246618583926}
+  - component: {fileID: 7336929339858707264}
   m_Layer: 0
   m_Name: FishingRod
   m_TagString: Untagged
@@ -219,72 +221,6 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
---- !u!114 &1067835634848356729
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1814007183908482005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeadf927ee7b2a94eb1298363d875f11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodCasting
-  hookObject: {fileID: 0}
-  castMultiplier: 10
-  maxCastSpeed: 40
-  rope: {fileID: 8832616808239933070}
-  xrOrigin: {fileID: 0}
-  castActionRightHandAsset: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  velocityRightAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Velocity Right
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 6fbc1645-9a97-4ff7-9f1f-78751831b291
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: d6bf6cdf-f51f-4e7a-94fb-9e778432c560
-        m_Path: <XRController>{RightHand}/devicePose/velocity
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Velocity Right
-        m_Flags: 0
-      m_Flags: 0
-      m_Priority: 0
-    m_Reference: {fileID: 0}
-  castActionLeftHandAsset: {fileID: -5982496924579745919, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  velocityLeftAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Velocity Left
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 820a57b1-afe5-4bfc-a1f5-720fcc3d1f96
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 0d9f809b-584d-413d-b4d6-10adf0f0a98b
-        m_Path: <XRController>{LeftHand}/devicePose/velocity
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Velocity Left
-        m_Flags: 0
-      m_Flags: 0
-      m_Priority: 0
-    m_Reference: {fileID: 0}
-  minSwingSpeed: 0.5
-  swingThreshold: 0.5
-  useDebugVelocity: 0
-  debugVelocity: 10
-  debugForwardSource: {fileID: 0}
 --- !u!120 &3424908882198755560
 LineRenderer:
   serializedVersion: 3
@@ -395,6 +331,72 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &1067835634848356729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814007183908482005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeadf927ee7b2a94eb1298363d875f11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodCasting
+  hookObject: {fileID: 0}
+  castMultiplier: 10
+  maxCastSpeed: 40
+  minSwingSpeed: 0.5
+  swingThreshold: 0.5
+  rope: {fileID: 8832616808239933070}
+  xrOrigin: {fileID: 0}
+  castActionRightHandAsset: {fileID: 83097790271614945, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  velocityRightAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Velocity Right
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 6fbc1645-9a97-4ff7-9f1f-78751831b291
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: d6bf6cdf-f51f-4e7a-94fb-9e778432c560
+        m_Path: <XRController>{RightHand}/devicePose/velocity
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Velocity Right
+        m_Flags: 0
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  castActionLeftHandAsset: {fileID: -5982496924579745919, guid: c348712bda248c246b8c49b3db54643f, type: 3}
+  velocityLeftAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Velocity Left
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 820a57b1-afe5-4bfc-a1f5-720fcc3d1f96
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 0d9f809b-584d-413d-b4d6-10adf0f0a98b
+        m_Path: <XRController>{LeftHand}/devicePose/velocity
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Velocity Left
+        m_Flags: 0
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  useDebugVelocity: 0
+  debugVelocity: 10
+  debugForwardSource: {fileID: 0}
 --- !u!114 &8832616808239933070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,11 +418,45 @@ MonoBehaviour:
   segmentMass: 0.1
   damping: 0.05
   solverIterations: 20
+  reelInThreshold: 0.3
   heldLocalDirection: {x: 0, y: -1, z: 0.3}
   maxSpeed: 50
   settleSlack: 1.03
   settleSlackExtra: 0.05
   shortenSpeed: 25
+  waterLevelEstimate: -6
+--- !u!114 &8509322246618583926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814007183908482005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5afa508e2e9044eabdbd02892b4a8111, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodReturn
+  home: {fileID: 0}
+  returnDelay: 0.5
+  returnSpeed: 6
+  onReturned:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &7336929339858707264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814007183908482005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b2930150276425c82ff4a0de7431631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodStats
+  perfectTimeScale: 1
+  failTimeScale: 1
 --- !u!1 &2124259278038367674
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,13 +10,14 @@ namespace _Sharyq
     {
         public FishNavigation Fish;
 
-        /// <summary>Fired when a ranked fish is landed
+        /// <summary>Fired when a ranked fish is landed: (fish, rank, seconds taken)</summary>
         public event Action<FishResource, CatchRank, float> OnCatchRanked;
 
         [Header("References")]
         [SerializeField] private Transform player;
         [SerializeField] private Transform rodTip;
         [SerializeField] private RopeBuilder rope;
+        [SerializeField] private RodStats rodStats;
 
         [Header("Water")]
         [SerializeField] private bool inWater;
@@ -50,6 +51,7 @@ namespace _Sharyq
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
+            if (rodStats == null && rodTip != null) rodStats = rodTip.GetComponentInParent<RodStats>();
             interactor = GetComponent<BaitInteractor>();
             interactor.selectEntered.AddListener(OnSelectEntered);
             interactor.selectExited.AddListener(OnSelectExited);
@@ -113,8 +115,7 @@ namespace _Sharyq
                 {
                     CatchRank rank = catchResource.EndCatch();
                     Debug.Log($"{catchResource.GetResource()}: {rank} in {catchResource.LastCatchTime:F1}s");
-
-                    // Invoke before destroying
+                    
                     OnCatchRanked?.Invoke(catchResource, rank, catchResource.LastCatchTime);
 
                     if (rank == CatchRank.Failure)
@@ -125,7 +126,7 @@ namespace _Sharyq
                 }
 
                 if (failed)
-                    Destroy(failedFish); 
+                    Destroy(failedFish);
                 else
                     Fish.OnCaught();
 
@@ -207,10 +208,14 @@ namespace _Sharyq
             Fish = fish;
             fish.OnHooked(transform);
 
-            // Only ranked fish get a timer; everything else is caught unranked
+            // Only ranked fish get a timer, everything else is caught unranked
             catchResource = fish.GetComponentInParent<FishResource>();
             if (catchResource != null && catchResource.IsRanked)
-                catchResource.BeginCatch();
+            {
+                float perfectScale = rodStats != null ? rodStats.PerfectTimeScale : 1f;
+                float failScale = rodStats != null ? rodStats.FailTimeScale : 1f;
+                catchResource.BeginCatch(perfectScale, failScale);
+            }
             else
                 catchResource = null;
 
