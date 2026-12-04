@@ -4,8 +4,17 @@ using Shared;
 
 namespace Alyssa
 {
+    // A plate that accepts PlateItems dropped in its zone, snaps them into slots,
+    // and counts as "complete" once enough pieces are on it.
+    //
+    // To read what is on a plate from another script:
+    //   plate.PlacedItems  -> list of every PlateItem on the plate
+    //   plate.IsComplete   -> true when the plate is full
+    //   plate.Dish         -> the DishData of a completed plate (null if not complete)
+    //   plate.DishName     -> display name of the completed dish ("" if not complete)
     public class Plate : MonoBehaviour
     {
+        // One slot layout per dish category (sashimi, nigiri, roll)
         [System.Serializable]
         public class Layout
         {
