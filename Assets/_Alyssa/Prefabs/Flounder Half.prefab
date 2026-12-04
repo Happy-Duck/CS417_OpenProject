@@ -47,6 +47,9 @@ GameObject:
   - component: {fileID: 5643284250027843456}
   - component: {fileID: 7286510189387238379}
   - component: {fileID: 5826613680684647774}
+  - component: {fileID: 8074687867122350217}
+  - component: {fileID: -2098465924926546800}
+  - component: {fileID: 8148699501943101560}
   m_Layer: 0
   m_Name: Flounder Half
   m_TagString: Untagged
@@ -290,7 +293,19 @@ MonoBehaviour:
         m_CallState: 2
   onFinalCut:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8074687867122350217}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -305,7 +320,31 @@ MonoBehaviour:
       m_Calls: []
   onWrongTool:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -2098465924926546800}
+        m_TargetAssemblyTypeName: Alyssa.RejectFeedback, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8148699501943101560}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   boardContacts: 0
 --- !u!114 &7286510189387238379
 MonoBehaviour:
@@ -320,7 +359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.SliceStepper
   slicePrefab: {fileID: 7343601520700837345, guid: 148aa3c3521e55c0980a5f25009ae8a8, type: 3}
-  resource: {fileID: 0}
+  resource: {fileID: 11400000, guid: 62d9cad5123022447b0b156d9d698ce9, type: 2}
   slices: 4
   length: 0.6
   axis: 2
@@ -349,6 +388,65 @@ MonoBehaviour:
   scaleWithSpeed: 0
   speedRange: {x: 1, y: 5}
   volumeRange: {x: 0.5, y: 1}
+--- !u!114 &8074687867122350217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728631900463949993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 0.93333334, g: 0.7662678, b: 0.09411764, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
+  detached: 1
+--- !u!114 &-2098465924926546800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728631900463949993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d94e98dc4c149f49bc8b4b9c38e4bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RejectFeedback
+  clip: {fileID: 8300000, guid: ba70fbf90738080489880a8410085c66, type: 3}
+  volume: 0.8
+  pitchRange: {x: 0.8, y: 0.9}
+  burst: {fileID: 2523487043379778212, guid: ef3527443050ab74694bca6b1974665e, type: 3}
+  shakeTarget: {fileID: 0}
+  shakeAmount: 0.02
+  shakeTime: 0.25
+--- !u!114 &8148699501943101560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5728631900463949993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0, b: 0.020870805, a: 1}
+  count: 12
+  speed: 0.8
+  size: 0.02
+  lifetime: 0.8
+  spread: 0.08
+  detached: 1
 --- !u!1 &6085567210901323001
 GameObject:
   m_ObjectHideFlags: 0

@@ -138,6 +138,9 @@ GameObject:
   - component: {fileID: 5919044427920644679}
   - component: {fileID: 9010546291612614002}
   - component: {fileID: 2474842082888251514}
+  - component: {fileID: -6638337250071945675}
+  - component: {fileID: -7361415929442205261}
+  - component: {fileID: 2991687895826114213}
   m_Layer: 0
   m_Name: Salmon Roll
   m_TagString: Untagged
@@ -382,7 +385,19 @@ MonoBehaviour:
       m_Calls: []
   onFinalCut:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -6638337250071945675}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -397,7 +412,31 @@ MonoBehaviour:
       m_Calls: []
   onWrongTool:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -7361415929442205261}
+        m_TargetAssemblyTypeName: Alyssa.RejectFeedback, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2991687895826114213}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   boardContacts: 0
 --- !u!114 &9010546291612614002
 MonoBehaviour:
@@ -454,6 +493,65 @@ MonoBehaviour:
   onConfirmed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-6638337250071945675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384413099924338017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 0.93333334, g: 0.7662678, b: 0.09411764, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
+  detached: 1
+--- !u!114 &-7361415929442205261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384413099924338017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d94e98dc4c149f49bc8b4b9c38e4bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RejectFeedback
+  clip: {fileID: 8300000, guid: ba70fbf90738080489880a8410085c66, type: 3}
+  volume: 0.8
+  pitchRange: {x: 0.8, y: 0.9}
+  burst: {fileID: 2523487043379778212, guid: ef3527443050ab74694bca6b1974665e, type: 3}
+  shakeTarget: {fileID: 0}
+  shakeAmount: 0.02
+  shakeTime: 0.25
+--- !u!114 &2991687895826114213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384413099924338017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 0.085257195, g: 0.4056604, b: 0, a: 1}
+  count: 12
+  speed: 0.8
+  size: 0.02
+  lifetime: 0.8
+  spread: 0.08
+  detached: 1
 --- !u!1 &5551129707606907861
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,8 +4,17 @@ using Shared;
 
 namespace Alyssa
 {
+    // A plate that accepts PlateItems dropped in its zone, snaps them into slots,
+    // and counts as "complete" once enough pieces are on it.
+    //
+    // To read what is on a plate from another script:
+    //   plate.PlacedItems  -> list of every PlateItem on the plate
+    //   plate.IsComplete   -> true when the plate is full
+    //   plate.Dish         -> the DishData of a completed plate (null if not complete)
+    //   plate.DishName     -> display name of the completed dish ("" if not complete)
     public class Plate : MonoBehaviour
     {
+        // One slot layout per dish category (sashimi, nigiri, roll)
         [System.Serializable]
         public class Layout
         {
@@ -19,9 +28,11 @@ namespace Alyssa
         [Tooltip("Fallback for any category without a layout above")]
         public Transform[] slots;
         public float rejectCooldown = 1f;
+        public Resource dishesResource;
 
         public UnityEvent onItemPlated;
         public UnityEvent onWrongItem;
+        public UnityEvent onComplete;
         [SerializeField] private CookingEvents cookingEvents;
 
         PlateItem[] placed;
@@ -123,8 +134,15 @@ namespace Alyssa
                 : 0;
             bool nowComplete = required > 0 && filled >= required;
 
-            if (nowComplete && !complete && cookingEvents != null) cookingEvents.OnCompleted.Invoke();
+            bool justCompleted = nowComplete && !complete;
+            if (justCompleted)
+            {
+                if (cookingEvents != null) cookingEvents.OnCompleted.Invoke();
+                if (dishesResource != null) dishesResource.Add(1f);
+                onComplete.Invoke();
+            }
             complete = nowComplete;
+            if (justCompleted && cookingEvents != null) cookingEvents.OnPlateCompleted.Invoke(transform);
         }
 
         int NearestFreeSlot(Vector3 position)
