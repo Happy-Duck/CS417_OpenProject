@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &680312587178572841
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4319093710185245057}
+  m_Layer: 0
+  m_Name: RodPost
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4319093710185245057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680312587178572841}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.4, y: 0.963, z: -6.81}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1852611614288052014}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5636670087899104530
 GameObject:
   m_ObjectHideFlags: 0
@@ -37,6 +68,8 @@ Transform:
   - {fileID: 8477996530799981760}
   - {fileID: 1810838922148668628}
   - {fileID: 8499026269331146579}
+  - {fileID: 1910722207505521325}
+  - {fileID: 4319093710185245057}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3477712450807915433
@@ -60,6 +93,37 @@ MonoBehaviour:
   scallop: {fileID: 11400000, guid: d20fe0ce03074ec45b8cce743fc71cde, type: 2}
   seaweed: {fileID: 11400000, guid: 5459b09ee7143fb4bb3fc69b6dfff8e5, type: 2}
   secret: {fileID: 11400000, guid: 9a4a1667d02f0034a8d59f7fe5ca9622, type: 2}
+--- !u!1 &6494257919967463440
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1910722207505521325}
+  m_Layer: 0
+  m_Name: RodPost1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1910722207505521325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6494257919967463440}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.974, y: 0.963, z: -6.81}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1852611614288052014}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6935816205511899786
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,6 +546,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 47156058825969749}
     - target: {fileID: 8910025747269586324, guid: d83e6437c7b50ca498614465792977a2, type: 3}
+      propertyPath: spawnRange
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910025747269586324, guid: d83e6437c7b50ca498614465792977a2, type: 3}
       propertyPath: fihhPrefabs.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -594,10 +662,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: UpgradedRod
       objectReference: {fileID: 0}
-    - target: {fileID: 3105345876464740413, guid: 8a937401bc6b779449941c28314bc544, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 4388041682115582609, guid: 8a937401bc6b779449941c28314bc544, type: 3}
+      propertyPath: hookObject
+      value: 
+      objectReference: {fileID: 3911730568064605240}
+    - target: {fileID: 4910028657424011422, guid: 8a937401bc6b779449941c28314bc544, type: 3}
+      propertyPath: home
+      value: 
+      objectReference: {fileID: 4319093710185245057}
+    - target: {fileID: 5235153381952169318, guid: 8a937401bc6b779449941c28314bc544, type: 3}
+      propertyPath: hook
+      value: 
+      objectReference: {fileID: 2678513417116340650}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -694,6 +770,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FishingRod
       objectReference: {fileID: 0}
+    - target: {fileID: 1814007183908482005, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2490811876000512905, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.84
@@ -758,10 +838,18 @@ PrefabInstance:
       propertyPath: m_SmoothRotationAmount
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8509322246618583926, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
+      propertyPath: home
+      value: 
+      objectReference: {fileID: 1910722207505521325}
     - target: {fileID: 8832616808239933070, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
       propertyPath: hook
       value: 
       objectReference: {fileID: 2678513417116340650}
+    - target: {fileID: 8832616808239933070, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
+      propertyPath: castLength
+      value: 40
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

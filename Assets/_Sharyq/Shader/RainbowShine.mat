@@ -57,10 +57,10 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _ShineIntensity: 0
-    - _ShinePower: 0
-    - _ShineSpeed: 0
+    - _ShineIntensity: 0.5
+    - _ShinePower: 1.5
+    - _ShineSpeed: 0.2
     m_Colors:
-    - _BaseColor: {r: 0, g: 0, b: 0, a: 1}
+    - _BaseColor: {r: 0.3018868, g: 0.21502315, b: 0.21502315, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
