@@ -3,15 +3,18 @@ using System.Reflection;
 using UnityEngine;
 
 namespace Alyssa
+
 {
     public class PlateItem : MonoBehaviour
     {
         public DishData dish;
 
+
         [HideInInspector] public bool plated;
 
         Component grab;
         PropertyInfo selected;
+        
 
         void Awake()
         {

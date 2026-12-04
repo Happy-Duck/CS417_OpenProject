@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Anchor
   - Dish
+  - Fire
   layers:
   - Default
   - TransparentFX

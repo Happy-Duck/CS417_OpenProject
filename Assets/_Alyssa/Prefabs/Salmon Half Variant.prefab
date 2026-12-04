@@ -71,5 +71,78 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7406920371170358504, guid: 56fdb2ddb2291254284d326c01657b86, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6619377089523708422}
+    - targetCorrespondingSourceObject: {fileID: 7406920371170358504, guid: 56fdb2ddb2291254284d326c01657b86, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5058102949692183218}
+    - targetCorrespondingSourceObject: {fileID: 7406920371170358504, guid: 56fdb2ddb2291254284d326c01657b86, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1036650010797802192}
   m_SourcePrefab: {fileID: 100100000, guid: 56fdb2ddb2291254284d326c01657b86, type: 3}
+--- !u!1 &8889406670821306254 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7406920371170358504, guid: 56fdb2ddb2291254284d326c01657b86, type: 3}
+  m_PrefabInstance: {fileID: 2132224150456769382}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6619377089523708422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8889406670821306254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
+  detached: 0
+--- !u!114 &-5058102949692183218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8889406670821306254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d94e98dc4c149f49bc8b4b9c38e4bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RejectFeedback
+  clip: {fileID: 0}
+  volume: 0.8
+  pitchRange: {x: 0.8, y: 0.9}
+  burst: {fileID: 0}
+  shakeTarget: {fileID: 0}
+  shakeAmount: 0.02
+  shakeTime: 0.25
+--- !u!114 &-1036650010797802192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8889406670821306254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
+  detached: 0

@@ -104,6 +104,8 @@ GameObject:
   - component: {fileID: 2413363445813267429}
   - component: {fileID: 6511858949839920381}
   - component: {fileID: 1520390281556750303}
+  - component: {fileID: -1574763664822861468}
+  - component: {fileID: 9025900853890753673}
   m_Layer: 0
   m_Name: Unskinned Salmon
   m_TagString: Untagged
@@ -344,10 +346,34 @@ MonoBehaviour:
   popForce: 0.5
   onHit:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1520390281556750303}
+        m_TargetAssemblyTypeName: Alyssa.SoundPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onFinalCut:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: -1574763664822861468}
+        m_TargetAssemblyTypeName: Alyssa.ParticleBurst, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -362,7 +388,19 @@ MonoBehaviour:
       m_Calls: []
   onWrongTool:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 9025900853890753673}
+        m_TargetAssemblyTypeName: Alyssa.RejectFeedback, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   boardContacts: 0
 --- !u!114 &1520390281556750303
 MonoBehaviour:
@@ -385,6 +423,45 @@ MonoBehaviour:
   scaleWithSpeed: 0
   speedRange: {x: 1, y: 5}
   volumeRange: {x: 0.5, y: 1}
+--- !u!114 &-1574763664822861468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934384042104460450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7408d6b86a7fcb14492f362abf80f077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.ParticleBurst
+  at: {fileID: 0}
+  color: {r: 1, g: 0.85, b: 0.3, a: 1}
+  count: 30
+  speed: 1.5
+  size: 0.04
+  lifetime: 0.8
+  spread: 0.08
+  detached: 1
+--- !u!114 &9025900853890753673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934384042104460450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d94e98dc4c149f49bc8b4b9c38e4bf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RejectFeedback
+  clip: {fileID: 0}
+  volume: 0.8
+  pitchRange: {x: 0.8, y: 0.9}
+  burst: {fileID: 0}
+  shakeTarget: {fileID: 0}
+  shakeAmount: 0.02
+  shakeTime: 0.25
 --- !u!1 &8326057391492571060
 GameObject:
   m_ObjectHideFlags: 0
