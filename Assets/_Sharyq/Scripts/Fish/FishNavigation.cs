@@ -10,17 +10,21 @@ namespace _Sharyq
         [SerializeField] private float speed = 2f;
         [SerializeField] private float wanderRadius = 8f;
         [SerializeField] private float wanderPause = 1f;
+        [SerializeField] private float biteDistance = 0.75f;
         [SerializeField, Range(0f, 1f)] private float hungerLevel = 0.5f;
         [SerializeField, Range(0f, 15f)] private float smellRange = 8f;
 
         public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
-        public float Smell  { get => smellRange;  set => smellRange  = Mathf.Clamp(value, 0f, 15f); }
+        public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
 
         private NavMeshAgent navMeshAgent;
         private float baitInterest;
         private float pauseTimer;
         private bool chasingBait;
+        private bool isHooked;
+
+        private bool HookAvailable => HookObj && HookObj.CanFishAttach && !HookObj.Fish;
 
         private void Awake()
         {
@@ -28,7 +32,11 @@ namespace _Sharyq
             navMeshAgent.speed = speed;
         }
 
-        private void Start() => Wander();
+        private void Start()
+        {
+            if (HookObj == null) HookObj = FindFirstObjectByType<Hook>();
+            Wander();
+        }
 
         private bool TryGetRandomNavMeshPosition(float radius, out Vector3 position)
         {
@@ -50,16 +58,24 @@ namespace _Sharyq
 
         private void Update()
         {
-            bool hookInRange = HookObj && !HookObj.Fish && HookObj.CanFishAttach &&
+            if (isHooked) return;
+
+            bool hookInRange = HookAvailable &&
                 Vector3.Distance(HookObj.transform.position, transform.position) < smellRange;
 
             baitInterest += Time.deltaTime * (hookInRange ? (1 + hungerLevel) : -hungerLevel);
             baitInterest = Mathf.Clamp(baitInterest, 0f, 1f);
 
-            if (baitInterest >= 1f && HookObj)
+            if (baitInterest >= 1f && HookAvailable)
             {
                 chasingBait = true;
-                navMeshAgent.SetDestination(HookObj.transform.position);
+                Vector3 target = HookObj.transform.position;
+                navMeshAgent.SetDestination(target);
+
+                Vector3 delta = target - transform.position;
+                delta.y = 0f;
+                if (delta.magnitude <= biteDistance)
+                    HookObj.TryBite(this);
                 return;
             }
 
@@ -69,7 +85,6 @@ namespace _Sharyq
                 Wander();
             }
 
-            // Wander
             if (!navMeshAgent.pathPending && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance + 0.1f)
             {
                 pauseTimer += Time.deltaTime;
@@ -79,6 +94,19 @@ namespace _Sharyq
                     Wander();
                 }
             }
+        }
+
+        public void OnHooked(Transform hook)
+        {
+            isHooked = true;
+            chasingBait = false;
+
+            navMeshAgent.enabled = false;
+            if (TryGetComponent(out Rigidbody fishRb))
+                fishRb.isKinematic = true;
+
+            transform.SetParent(hook, true);
+            transform.position = hook.position;
         }
     }
 }

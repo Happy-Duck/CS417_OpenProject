@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq
 {
@@ -28,13 +29,14 @@ namespace _Sharyq
 
         private Rigidbody rb;
         private BaitInteractor interactor;
+        private GameObject baitInHook;
         private float lockedDistance;
 
         private float baseYaw;
         private float referenceRodYaw;
         private float steerOffset;
 
-        public bool CanFishAttach = false;
+        public bool CanFishAttach => baitInHook != null && inWater;
 
         private Transform Player => player != null
             ? player
@@ -44,8 +46,15 @@ namespace _Sharyq
         {
             rb = GetComponent<Rigidbody>();
             interactor = GetComponent<BaitInteractor>();
-            interactor.selectEntered.AddListener(AttachFish);
-            interactor.selectEntered.AddListener(AttachBait);
+            interactor.selectEntered.AddListener(OnSelectEntered);
+            interactor.selectExited.AddListener(OnSelectExited);
+        }
+
+        private void OnDestroy()
+        {
+            if (interactor == null) return;
+            interactor.selectEntered.RemoveListener(OnSelectEntered);
+            interactor.selectExited.RemoveListener(OnSelectExited);
         }
 
         private void FixedUpdate()
@@ -88,7 +97,6 @@ namespace _Sharyq
         public void LeaveWater()
         {
             inWater = false;
-            CanFishAttach = false;
             rb.useGravity = true;
         }
 
@@ -97,11 +105,9 @@ namespace _Sharyq
             Transform p = Player;
             if (p == null) return;
 
-            // lets reeling shorten the distance
             if (rope != null)
                 lockedDistance = Mathf.Min(lockedDistance, rope.CurrentLength);
 
-            // steering
             if (TryGetRodYaw(out float rodYaw))
             {
                 float delta = Mathf.DeltaAngle(referenceRodYaw, rodYaw);
@@ -113,7 +119,6 @@ namespace _Sharyq
             float yawRad = (baseYaw + steerOffset) * Mathf.Deg2Rad;
             Vector3 bearing = new Vector3(Mathf.Sin(yawRad), 0f, Mathf.Cos(yawRad));
 
-            // distance from the player never changes
             Vector3 pos = p.position + bearing * lockedDistance;
             pos.y = waterLevel;
 
@@ -122,7 +127,6 @@ namespace _Sharyq
                 rb.linearVelocity = Vector3.zero;
         }
 
-        // Rod heading on the horizontal plane. Returns false if the rod points almost straight up/down.
         private bool TryGetRodYaw(out float yaw)
         {
             yaw = 0f;
@@ -145,29 +149,41 @@ namespace _Sharyq
             return f.sqrMagnitude > 0.0001f ? f.normalized : Vector3.forward;
         }
 
-        private void AttachFish(SelectEnterEventArgs args)
+        private void OnSelectEntered(SelectEnterEventArgs args)
         {
-            var fishObj = args.interactableObject.transform;
-            if (fishObj.GetComponent<FishResource>() && CanFishAttach)
-                Fish = fishObj.GetComponent<FishNavigation>();
+            Transform t = args.interactableObject.transform;
+            if (t.GetComponent<Bait>() != null)
+                baitInHook = t.gameObject;
+            else
+                interactor.interactionManager.SelectExit(interactor, args.interactableObject);
         }
 
-        private void AttachBait(SelectEnterEventArgs args)
+        private void OnSelectExited(SelectExitEventArgs args)
         {
-            var baitObj = args.interactableObject.transform;
-            if (baitObj.GetComponent<Bait>() && !CanFishAttach)
-            {
-                CanFishAttach = true;
-                Destroy(baitObj);
-            }
-            else
-            {
-                interactor.interactionManager.SelectExit(
-                    interactor,
-                    args.interactableObject
-                );
-            }
+            if (args.interactableObject.transform.gameObject == baitInHook)
+                baitInHook = null;
+        }
 
+        public bool TryBite(FishNavigation fish)
+        {
+            if (!CanFishAttach || Fish != null) return false;
+
+            ConsumeBait();
+            Fish = fish;
+            fish.OnHooked(transform);
+            return true;
+        }
+
+        private void ConsumeBait()
+        {
+            GameObject bait = baitInHook;
+            baitInHook = null;
+            if (bait == null) return;
+
+            if (bait.TryGetComponent(out IXRSelectInteractable selectable) && interactor.IsSelecting(selectable))
+                interactor.interactionManager.SelectExit(interactor, selectable);
+
+            Destroy(bait);
         }
     }
 }
