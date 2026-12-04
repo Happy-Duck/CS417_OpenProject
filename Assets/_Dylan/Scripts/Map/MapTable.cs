@@ -54,6 +54,7 @@ namespace Dylan
         private bool stickReady;
 
         internal bool CloseRequested => close.triggered;
+        internal int PortCount => portLabels.Length;
 
         void Awake()
         {
@@ -76,7 +77,7 @@ namespace Dylan
         void OnDisable()
         {
             sailingEvents.OnPortDiscovered.RemoveListener(NotifyPortUnlock);
-            Close();
+            if (mapCamera && mapHUD) Close();
         }
 
         private void NotifyPortUnlock(PortDiscovery discovery)

@@ -7,7 +7,9 @@ namespace Shared
     public class CookingEvents : ScriptableObject
     {
         [SerializeField] private UnityEvent dishCompleted = new();
+        [SerializeField] private UnityEvent<Transform> plateCompleted = new();
 
         public UnityEvent OnCompleted => dishCompleted;
+        public UnityEvent<Transform> OnPlateCompleted => plateCompleted;
     }
 }

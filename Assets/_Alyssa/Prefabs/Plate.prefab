@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 8685613302472114423}
   - component: {fileID: 6457320100355959331}
   - component: {fileID: 1972581521034188438}
+  - component: {fileID: 6735991585492370159}
   - component: {fileID: -550548852351554830}
   - component: {fileID: 3047368077483148624}
   - component: {fileID: 5305078443706590243}
@@ -405,6 +406,21 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   cookingEvents: {fileID: 11400000, guid: 5584e3efe6dc423fbed162226b1367cf, type: 2}
+--- !u!114 &6735991585492370159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009095926568406694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da51b9a0b3a947139dd8509ba872e453, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Dylan.StealableDish
+  plate: {fileID: 1972581521034188438}
+  grab: {fileID: 8685613302472114423}
+  body: {fileID: 239665574817647198}
 --- !u!114 &-550548852351554830
 MonoBehaviour:
   m_ObjectHideFlags: 0

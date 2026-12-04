@@ -7,11 +7,8 @@ namespace Dylan
 {
     public sealed class TutorialDirector : MonoBehaviour
     {
-        private enum Lesson { Approach, Steering, Map, Seagull }
-
         private sealed class Session
         {
-            internal readonly Queue<Lesson> Lessons = new();
             internal readonly Queue<string> Unlocks = new();
         }
 
@@ -37,7 +34,7 @@ namespace Dylan
             background = new Color(0.045f, 0.08f, 0.11f)
         };
 
-        private GraphicalTutorialPopup[] lessons;
+        private readonly Queue<GraphicalTutorialPopup> lessons = new();
         private Session session;
         private GraphicalTutorialPopup activeTutorial;
         private GraphicalTutorialPanel activeNotification;
@@ -53,7 +50,6 @@ namespace Dylan
 
         private void Awake()
         {
-            lessons = new[] { approach, steeringTutorial, mapTutorial, seagullTutorial };
             string scene = gameObject.scene.path;
             if (!sessions.TryGetValue(scene, out session))
                 sessions.Add(scene, session = new Session());
@@ -102,13 +98,13 @@ namespace Dylan
         private void StationEntered(SteeringController source, Mode mode)
         {
             if (source != steering) return;
-            if (mode == Mode.Map) QueueLesson(Lesson.Map);
-            else if (mode is Mode.Steering or Mode.HelmBraking) QueueLesson(Lesson.Steering);
+            if (mode == Mode.Map) QueueLesson(mapTutorial);
+            else if (mode is Mode.Steering or Mode.HelmBraking) QueueLesson(steeringTutorial);
         }
 
         private void SeagullStartedChasing(SeagullSpawner source)
         {
-            if (source == seagullSpawner) QueueLesson(Lesson.Seagull);
+            if (source == seagullSpawner) QueueLesson(seagullTutorial);
         }
 
         private void PortUnlocked(MapTable source, string port)
@@ -116,10 +112,10 @@ namespace Dylan
             if (source == map) session.Unlocks.Enqueue(port);
         }
 
-        private void QueueLesson(Lesson lesson)
+        internal void QueueLesson(GraphicalTutorialPopup lesson)
         {
-            if (!lessons[(int)lesson].HasShown && !session.Lessons.Contains(lesson))
-                session.Lessons.Enqueue(lesson);
+            if (!lesson.HasShown && !lessons.Contains(lesson))
+                lessons.Enqueue(lesson);
         }
 
         internal bool UpdateInput(Transform leftAim, Transform rightAim)
@@ -130,6 +126,7 @@ namespace Dylan
             aimLine.enabled = false;
             if (activeTutorial != null)
             {
+                if (xrControls.IsShooting && !GraphicalTutorialPanel.ModalOpen) return false;
                 var panel = activeTutorial.Panel;
                 bool checkAim = xrControls.RigSuspended || leftClick || rightClick;
                 return (checkAim && HandleAim(panel, leftAim, rightAim, leftClick, rightClick))
@@ -141,7 +138,7 @@ namespace Dylan
             Vector3 offset = head.position - center;
             offset.y = 0f;
             if (offset.sqrMagnitude <= approach.ShowDistance * approach.ShowDistance)
-                QueueLesson(Lesson.Approach);
+                QueueLesson(approach);
 
             if (GraphicalTutorialPanel.ModalOpen)
             {
@@ -149,9 +146,8 @@ namespace Dylan
                 return false;
             }
 
-            while (session.Lessons.TryDequeue(out Lesson lesson))
+            while (lessons.TryDequeue(out var popup))
             {
-                var popup = lessons[(int)lesson];
                 if (!popup.TryShow(head, TutorialClosed)) continue;
                 SuspendNotification();
                 activeTutorial = popup;
@@ -182,7 +178,8 @@ namespace Dylan
                     onClosed: NotificationClosed);
             }
 
-            return HandleAim(activeNotification, leftAim, rightAim, leftClick, rightClick);
+            return !xrControls.IsShooting &&
+                HandleAim(activeNotification, leftAim, rightAim, leftClick, rightClick);
         }
 
         private void NotificationClosed(GraphicalTutorialPanel.CloseReason reason)

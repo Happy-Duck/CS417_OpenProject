@@ -1,0 +1,13 @@
+Herring Gull Call.ogg
+
+“Möwengeschrei” by Moehre1992 (11 June 2009)
+https://commons.wikimedia.org/wiki/User:Moehre1992
+
+Original recording on Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:M%C3%B6wengeschrei.ogg
+
+Licensed under Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The original Ogg Vorbis recording is included under a new filename.
+Unity mixes the recording to mono on import for positional playback.

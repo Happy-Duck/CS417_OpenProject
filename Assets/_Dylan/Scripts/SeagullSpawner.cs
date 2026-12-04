@@ -13,47 +13,29 @@ namespace Dylan
         [SerializeField, Range(0f, 1f)] private float spawnChance = 0.5f;
         [SerializeField, Min(0f)] private float spawnDelay = 3f;
 
-        [Header("Dish Test")]
-        [SerializeField] private GameObject testDishPrefab;
-        [SerializeField] private Transform testDishSpawnPoint;
+        private void OnEnable() => cookingEvents.OnPlateCompleted.AddListener(TrySpawn);
 
-        private void OnEnable() => cookingEvents.OnCompleted.AddListener(TrySpawn);
-
-        private void OnDisable() => cookingEvents.OnCompleted.RemoveListener(TrySpawn);
-
-        public void SimulateDishComplete()
+        private void OnDisable()
         {
-            Instantiate(
-                testDishPrefab, testDishSpawnPoint.position, testDishSpawnPoint.rotation, transform.parent);
-            cookingEvents.OnCompleted.Invoke();
+            cookingEvents.OnPlateCompleted.RemoveListener(TrySpawn);
+            StopAllCoroutines();
         }
 
-        public void TrySpawn()
+        private void TrySpawn(Transform plate)
         {
-            if (Random.value >= spawnChance) return;
-
-            var scene = gameObject.scene;
-            GameObject[] dishes = System.Array.FindAll(
-                GameObject.FindGameObjectsWithTag("Dish"), dish => dish.scene == scene);
-            if (dishes.Length == 0) return;
-
-            GameObject target = dishes[Random.Range(0, dishes.Length)];
-            if (!target.TryGetComponent(out ResourceBinding binding)) return;
-
-            StartCoroutine(SpawnAfterDelay(target.transform, binding.Asset));
+            if (plate.gameObject.scene == gameObject.scene && Random.value < spawnChance)
+                StartCoroutine(SpawnAfterDelay(plate));
         }
 
-        private IEnumerator SpawnAfterDelay(Transform dish, Resource resource)
+        private IEnumerator SpawnAfterDelay(Transform plate)
         {
-            for (float remaining = spawnDelay; remaining > 0f; remaining -= Time.deltaTime)
-            {
-                yield return null;
-                if (dish == null) yield break;
-            }
+            if (spawnDelay > 0f) yield return new WaitForSeconds(spawnDelay);
+            if (!plate) yield break;
 
-            Transform spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
-            SeagullAI seagull = Instantiate(seagullPrefab, spawnPoint.position, spawnPoint.rotation, transform.parent);
-            seagull.ChaseDish(dish, resource);
+            Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
+            var gull = Instantiate(seagullPrefab, point.position, point.rotation, transform.parent);
+            gull.GetComponent<AudioSource>().Play();
+            gull.ChaseDish(plate);
             sailingEvents.OnChaseStarted.Invoke(this);
         }
     }

@@ -16,7 +16,6 @@ namespace Dylan
 
         private NavMeshAgent agent;
         private Mode mode;
-        private NavMeshPath route;
         private Vector3 brakingVelocity;
 
         public Transform ActivePort { get; private set; }
@@ -27,7 +26,6 @@ namespace Dylan
         {
             agent = GetComponent<NavMeshAgent>();
             agent.updateRotation = false;
-            route = new NavMeshPath();
         }
 
         internal void SelectPort(PortDiscovery port)
@@ -40,6 +38,7 @@ namespace Dylan
                 return;
             }
 
+            var route = new NavMeshPath();
             if (!agent.isOnNavMesh || !agent.CalculatePath(port.Berth.position, route)
                 || route.status != NavMeshPathStatus.PathComplete || !agent.SetPath(route)) return;
 
