@@ -32,7 +32,9 @@ public class CustomerType
     public float neutralChance = 0.2f;
     public float badChance = 0.1f;
 
-    public float[] orderProbabilities; // left empty for now
+    // chance of ordering each kind of dish (should add up to 1)
+    // index: 0 = nigiri, 1 = sashimi, 2 = rolls
+    public float[] orderProbabilities = { 0.34f, 0.33f, 0.33f };
 
     public AudioClip spawnSound;
     public AudioClip leaveLineSound;

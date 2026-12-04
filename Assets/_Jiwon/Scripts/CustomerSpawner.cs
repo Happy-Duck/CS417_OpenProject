@@ -10,6 +10,12 @@ public class QueuedCustomer
     public float tip;
     public string startingMood;
     public int irritation;
+    public string order;        // e.g. "Salmon Sashimi", empty if they want nothing that's available
+    public int orderKind = -1;  // 0 = nigiri, 1 = sashimi, 2 = roll, -1 = nothing
+    public int orderFish;       // fish index, same as in FoodTracker
+
+    private static string[] fishNames = { "Salmon", "Tuna", "Flounder", "Eel" };
+    private static string[] kindNames = { "Nigiri", "Sashimi", "Roll" };
 
     public QueuedCustomer(CustomerType type)
     {
@@ -37,6 +43,52 @@ public class QueuedCustomer
             irritation = 5;
         }
     }
+
+    public void PickOrder(FoodTracker food)
+    {
+        float[] chances = type.orderProbabilities;
+        float nigiri = food.nigiriTotal > 0 ? chances[0] : 0f;
+        float sashimi = food.sashimiTotal > 0 ? chances[1] : 0f;
+        float rolls = food.rollTotal > 0 ? chances[2] : 0f;
+
+        float total = nigiri + sashimi + rolls;
+        if (total == 0f) return; // nothing they'd order is left
+
+        float pick = Random.value * total;
+        if (pick < nigiri) orderKind = 0;
+        else if (pick < nigiri + sashimi) orderKind = 1;
+        else orderKind = 2;
+
+        int[] counts = Counts(food, orderKind);
+        List<int> available = new List<int>();
+        for (int i = 0; i < counts.Length; i++)
+            if (counts[i] > 0) available.Add(i);
+        orderFish = available[Random.Range(0, available.Count)];
+
+        counts[orderFish]--;
+        AddToTotal(food, orderKind, -1);
+        order = fishNames[orderFish] + " " + kindNames[orderKind];
+    }
+
+    public void ReturnOrder(FoodTracker food)
+    {
+        Counts(food, orderKind)[orderFish]++;
+        AddToTotal(food, orderKind, 1);
+    }
+
+    private static int[] Counts(FoodTracker food, int kind)
+    {
+        if (kind == 0) return food.nigiriTypes;
+        if (kind == 1) return food.sashimiTypes;
+        return food.rollTypes;
+    }
+
+    private static void AddToTotal(FoodTracker food, int kind, int amount)
+    {
+        if (kind == 0) food.nigiriTotal += amount;
+        else if (kind == 1) food.sashimiTotal += amount;
+        else food.rollTotal += amount;
+    }
 }
 
 public class CustomerSpawner : MonoBehaviour
@@ -46,6 +98,7 @@ public class CustomerSpawner : MonoBehaviour
     public CallBell bell;
     public Transform[] routeToKitchen;
     public CustomerSeat[] seats;
+    public FoodTracker food;
     public int maxQueue = 5;
     public float minSpawnInterval = 10f;
     public float maxSpawnInterval = 50f;
@@ -70,6 +123,9 @@ public class CustomerSpawner : MonoBehaviour
 
     private void Update()
     {
+        // no food left: everyone in line leaves
+        if (TotalFood() == 0) queue.Clear();
+
         // patience in line decreases, and if it runs out, the customer leaves
         for (int i = queue.Count - 1; i >= 0; i--)
         {
@@ -81,8 +137,16 @@ public class CustomerSpawner : MonoBehaviour
         }
     }
 
+    private int TotalFood()
+    {
+        return food.sashimiTotal + food.nigiriTotal + food.rollTotal;
+    }
+
     private void AddToQueue()
     {
+        // no food left; don't spawn anyone
+        if (TotalFood() == 0) return;
+
         if (queue.Count >= maxQueue) return;
 
         CustomerType type = customerTypes[Random.Range(0, customerTypes.Length)];
@@ -103,9 +167,16 @@ public class CustomerSpawner : MonoBehaviour
             return;
         }
 
-        // first in queue gets seated
+        // first in queue picks their order now, from what's available
         QueuedCustomer next = queue[0];
         queue.RemoveAt(0);
+        next.PickOrder(food);
+        if (next.orderKind == -1) // nothing they'd order is left, so they leave instead
+        {
+            PlaySound(next.type.leaveLineSound);
+            return;
+        }
+
         seat.isTaken = true;
 
         Vector3 position = spawnPoint.position;
@@ -118,6 +189,7 @@ public class CustomerSpawner : MonoBehaviour
         customer.tip = next.tip;
         customer.mood = next.startingMood;
         customer.irritation = next.irritation;
+        customer.order = next.order;
         customer.GoToSeat(routeToKitchen, seat);
     }
 
