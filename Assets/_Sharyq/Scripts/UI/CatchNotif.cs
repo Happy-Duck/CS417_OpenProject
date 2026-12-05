@@ -7,9 +7,9 @@ namespace _Sharyq
         [SerializeField]
         private TMP_Text _text;
 
-        public void OnCatch(FishResource fish, CatchRank catch, float time)
+        public void OnCatch(FishResource fish, CatchRank c, float time)
         {
-            switch (catch)
+            switch (c)
             {
                 case CatchRank.Perfect:
                     _text.text = "PERFECT";
