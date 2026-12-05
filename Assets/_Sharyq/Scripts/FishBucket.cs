@@ -7,23 +7,25 @@ namespace _Sharyq
     public class FishBucket : MonoBehaviour
     {
         public UnityEvent<float> onDeposit;
-        
-        [SerializeField]
-        private int maxAmount = 10;
-        
+
+        [SerializeField] private FishingResources resources;
+        [SerializeField] private int maxAmount = 10;
+
         private int amountInBucket = 0;
-        
-        void OnTriggerEnter(Collider other)
+
+        private void OnTriggerEnter(Collider other)
         {
-            FishResource fish = other.GetComponent<FishResource>();
-            if (fish == null) return;
-            if (amountInBucket > maxAmount) return;
-            
-            ResourceManager.Instance.Add(fish.GetResource(), fish.GetAmount());
-            amountInBucket += fish.GetAmount();
-            if (amountInBucket > maxAmount)
-                amountInBucket = maxAmount;
-            onDeposit.Invoke(amountInBucket/10);
+            if (!other.TryGetComponent(out FishResource fish)) return;
+            if (amountInBucket >= maxAmount) return;
+            if (!resources.TryGet(fish.GetResource(), out Resource resource)) return;
+
+            // only accept what fits in the bucket
+            int accepted = Mathf.Min(fish.GetAmount(), maxAmount - amountInBucket);
+
+            resource.Add(accepted);
+            amountInBucket += accepted;
+
+            onDeposit.Invoke((float)amountInBucket / maxAmount);
             Destroy(fish.gameObject);
         }
     }

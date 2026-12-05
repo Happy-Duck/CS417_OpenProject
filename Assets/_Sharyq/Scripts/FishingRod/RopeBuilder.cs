@@ -6,28 +6,28 @@ namespace _Sharyq
     public class RopeBuilder : MonoBehaviour
     {
         [Header("Rod Objects")]
-        [SerializeField]
-        private Rigidbody anchor;
-        [SerializeField]
-        private Transform anchorPoint;
-        [SerializeField]
-        private Rigidbody hook;
+        [SerializeField] private Rigidbody anchor;
+        [SerializeField] private Transform anchorPoint;
+        [SerializeField] private Rigidbody hook;
 
         [Header("Rope Settings")]
-        [SerializeField]
-        private int segments = 24;
-        [SerializeField]
-        private float heldLength = 0.5f;
-        [SerializeField]
-        private float castLength = 8f;
-        [SerializeField]
-        private float segmentMass = 0.02f;
-        [SerializeField]
-        private float damping = 0.5f;
-        [SerializeField]
-        private int solverIterations = 20;
-        [SerializeField]
-        private Vector3 heldLocalDirection = new Vector3(0f, -1f, 0.3f);
+        [SerializeField] private int segments = 12;
+        [SerializeField] private float heldLength = 0.5f;
+        [SerializeField] private float castLength = 20f;
+        [SerializeField] private float segmentMass = 0.03f;
+        [SerializeField] private float damping = 0.02f;
+        [SerializeField] private int solverIterations = 20;
+        [SerializeField] private float reelInThreshold = 0.3f;
+        [SerializeField] private Vector3 heldLocalDirection = new Vector3(0f, -1f, 0.3f);
+
+        [Header("Physics")]
+        [SerializeField] private float maxSpeed = 50f;
+
+        [Header("Water Settle")]
+        [SerializeField] private float settleSlack = 1.03f;
+        [SerializeField] private float settleSlackExtra = 0.05f;
+        [SerializeField] private float shortenSpeed = 25f;
+        [SerializeField] private float waterLevelEstimate = -6f;
 
         private const float HookOffset = 0.05f;
 
@@ -37,6 +37,12 @@ namespace _Sharyq
         private LineRenderer lineRenderer;
         private bool isHeld;
         private float currentLength;
+        private Vector3? pendingCast;
+
+        // water settle state
+        private bool settled;
+        private float waterLevel;
+        private float reelLimit;
 
         public bool IsHeld => isHeld;
         public float HeldLength => heldLength;
@@ -48,6 +54,7 @@ namespace _Sharyq
             lineRenderer = GetComponent<LineRenderer>();
             bodies = new Rigidbody[segments];
             joints = new ConfigurableJoint[segments];
+            reelLimit = castLength;
             float segLen = heldLength / segments;
 
             Vector3 dir = anchorPoint.TransformDirection(heldLocalDirection).normalized;
@@ -68,6 +75,7 @@ namespace _Sharyq
                 rb.linearDamping = damping;
                 rb.angularDamping = damping;
                 rb.solverIterations = solverIterations;
+                rb.maxLinearVelocity = maxSpeed;
 
                 var joint = go.AddComponent<ConfigurableJoint>();
                 joint.connectedBody = prev;
@@ -81,6 +89,9 @@ namespace _Sharyq
                 joint.linearLimit = new SoftJointLimit { limit = segLen };
                 joint.angularXMotion = joint.angularYMotion = joint.angularZMotion = ConfigurableJointMotion.Free;
                 joint.enablePreprocessing = false;
+
+                // the rod looks infinitely heavy to the rope
+                if (i == 0) joint.connectedMassScale = 0f;
 
                 joints[i] = joint;
                 bodies[i] = rb;
@@ -98,7 +109,7 @@ namespace _Sharyq
             hj.angularXMotion = hj.angularYMotion = hj.angularZMotion = ConfigurableJointMotion.Free;
             hj.enablePreprocessing = false;
 
-            // hard cap on total line length (hook can never get farther than this from the rod tip)
+            // hard cap on total line len
             AddLengthCap();
 
             // hook wont hit rod
@@ -110,7 +121,7 @@ namespace _Sharyq
 
             lineRenderer.positionCount = segments + 2;
 
-            hook.maxLinearVelocity = 15f;
+            hook.maxLinearVelocity = maxSpeed;
             hook.solverIterations = solverIterations;
             hook.interpolation = RigidbodyInterpolation.Interpolate;
             hook.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
@@ -131,6 +142,9 @@ namespace _Sharyq
             capJoint.xMotion = capJoint.yMotion = capJoint.zMotion = ConfigurableJointMotion.Limited;
             capJoint.angularXMotion = capJoint.angularYMotion = capJoint.angularZMotion = ConfigurableJointMotion.Free;
             capJoint.enablePreprocessing = false;
+
+            // the rod looks infinitely heavy, so the cap can't drag it
+            capJoint.connectedMassScale = 0f;
         }
 
         private void SetRopeLength(float length)
@@ -143,9 +157,69 @@ namespace _Sharyq
             capJoint.linearLimit = new SoftJointLimit { limit = length + HookOffset, bounciness = 0f };
         }
 
+        private void SetSegmentGravity(bool on)
+        {
+            foreach (var b in bodies) b.useGravity = on;
+        }
+
         private void FixedUpdate()
         {
-            if (isHeld) LayoutHeld();
+            if (isHeld)
+            {
+                LayoutHeld();
+                return;
+            }
+
+            // apply the cast velocity at the start of a physics step
+            if (pendingCast is Vector3 v)
+            {
+                for (int i = 0; i < bodies.Length; i++)
+                    bodies[i].linearVelocity = v * ((i + 1f) / (bodies.Length + 1f));
+                hook.linearVelocity = v;
+                pendingCast = null;
+            }
+
+            if (settled) UpdateSettled();
+        }
+
+        // Called by Hook when it lands in the water
+        public void SettleOnWater(float level)
+        {
+            if (isHeld || settled) return;
+            settled = true;
+            waterLevel = level;
+            SetSegmentGravity(false);
+        }
+
+        private void UpdateSettled()
+        {
+            float d = Vector3.Distance(anchorPoint.position, hook.position);
+            float target = Mathf.Clamp(d * settleSlack + settleSlackExtra, heldLength, reelLimit);
+
+            // grow instantly shrink smoothly
+            float next = target > currentLength
+                ? target
+                : Mathf.MoveTowards(currentLength, target, shortenSpeed * Time.fixedDeltaTime);
+
+            if (Mathf.Abs(next - currentLength) > 0.001f)
+                SetRopeLength(next);
+
+            // keep rope segments from ever sinking below the water surface
+            foreach (var b in bodies)
+            {
+                if (b.position.y >= waterLevel) continue;
+
+                Vector3 p = b.position;
+                p.y = waterLevel;
+                b.position = p;
+
+                Vector3 vel = b.linearVelocity;
+                if (vel.y < 0f)
+                {
+                    vel.y = 0f;
+                    b.linearVelocity = vel;
+                }
+            }
         }
 
         // fixed length, while held out
@@ -168,6 +242,9 @@ namespace _Sharyq
 
             if (held)
             {
+                pendingCast = null;
+                settled = false;
+                SetSegmentGravity(true);
                 SetRopeLength(heldLength);
                 if (hook.TryGetComponent(out Hook hookScript)) hookScript.LeaveWater();
             }
@@ -199,19 +276,28 @@ namespace _Sharyq
         {
             if (!isHeld) return;
             SetHeld(false);
-            SetRopeLength(castLength);
+            settled = false;
+            reelLimit = castLength;
+            SetSegmentGravity(true);
 
-            for (int i = 0; i < bodies.Length; i++)
-                bodies[i].linearVelocity = velocity * ((i + 1f) / (bodies.Length + 1f));
-            hook.linearVelocity = velocity;
+            float g = Mathf.Abs(Physics.gravity.y);
+            float h = anchorPoint.position.y - waterLevelEstimate;
+            float vy = velocity.y;
+            float vh = new Vector3(velocity.x, 0f, velocity.z).magnitude;
+            float t = (vy + Mathf.Sqrt(vy * vy + 2f * g * Mathf.Max(h, 0f))) / g;
+            float range = vh * t;
+
+            SetRopeLength(Mathf.Clamp(range * 1.2f + 1f, heldLength, castLength));
+            pendingCast = velocity;
         }
 
         public void ReelTo(float length)
         {
             if (isHeld) return;
             length = Mathf.Max(heldLength, length);
+            reelLimit = Mathf.Min(length, castLength);
             SetRopeLength(length);
-            if (length <= heldLength + 0.001f) SetHeld(true);
+            if (length <= heldLength + reelInThreshold) SetHeld(true);
         }
 
         //retrieve
@@ -221,7 +307,6 @@ namespace _Sharyq
         {
             if (bodies == null) return;
 
-            // use transform.position (not rb.position) so interpolation is respected
             lineRenderer.SetPosition(0, anchorPoint.position);
             for (int i = 0; i < bodies.Length; i++)
                 lineRenderer.SetPosition(i + 1, bodies[i].transform.position);

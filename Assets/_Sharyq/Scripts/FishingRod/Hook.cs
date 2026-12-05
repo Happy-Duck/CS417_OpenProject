@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq
 {
@@ -7,22 +9,57 @@ namespace _Sharyq
     public class Hook : MonoBehaviour
     {
         public FishNavigation Fish;
-        
+
+        /// <summary>Fired when a ranked fish is landed
+        public event Action<FishResource, CatchRank, float> OnCatchRanked;
+
+        [Header("References")]
+        [SerializeField] private Transform player;
         [SerializeField] private Transform rodTip;
         [SerializeField] private RopeBuilder rope;
+
+        [Header("Water")]
         [SerializeField] private bool inWater;
         [SerializeField] private float waterLevel = -6f;
 
+        [Header("Distance From Player")]
+        [SerializeField] private bool useFixedDistance = false;
+        [SerializeField] private float fixedDistance = 6f;
+
+        [Header("Rod Steering")]
+        [SerializeField, Range(0f, 1f)] private float steerStrength = 0.4f;
+        [SerializeField] private float maxSteerAngle = 20f;
+        [SerializeField] private float steerSmoothing = 6f;
+
         private Rigidbody rb;
         private BaitInteractor interactor;
+        private GameObject baitInHook;
+        private FishResource catchResource;
         private float lockedDistance;
 
-        public bool CanFishAttach = false;
+        private float baseYaw;
+        private float referenceRodYaw;
+        private float steerOffset;
+
+        public bool CanFishAttach => baitInHook != null && inWater;
+
+        private Transform Player => player != null
+            ? player
+            : (Camera.main != null ? Camera.main.transform : null);
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
             interactor = GetComponent<BaitInteractor>();
+            interactor.selectEntered.AddListener(OnSelectEntered);
+            interactor.selectExited.AddListener(OnSelectExited);
+        }
+
+        private void OnDestroy()
+        {
+            if (interactor == null) return;
+            interactor.selectEntered.RemoveListener(OnSelectEntered);
+            interactor.selectExited.RemoveListener(OnSelectExited);
         }
 
         private void FixedUpdate()
@@ -35,19 +72,24 @@ namespace _Sharyq
             }
 
             LockToSurface();
-            if (interactor.hasSelection)
-            {
-                CanFishAttach = true;
-            }
         }
 
         private void EnterWater()
         {
             inWater = true;
 
-            lockedDistance = rodTip != null
-                ? Vector3.Distance(rodTip.position, rb.position)
-                : 0f;
+            Transform p = Player;
+            if (p != null)
+            {
+                Vector3 flat = Flat(rb.position - p.position);
+                lockedDistance = useFixedDistance ? fixedDistance : flat.magnitude;
+                baseYaw = flat.sqrMagnitude > 0.0001f
+                    ? YawOf(flat)
+                    : YawOf(SafeForward(p));
+            }
+
+            referenceRodYaw = TryGetRodYaw(out float rodYaw) ? rodYaw : 0f;
+            steerOffset = 0f;
 
             rb.useGravity = false;
             if (!rb.isKinematic)
@@ -61,37 +103,130 @@ namespace _Sharyq
         {
             inWater = false;
             rb.useGravity = true;
+
+            if (Fish != null)
+            {
+                bool failed = false;
+                GameObject failedFish = null;
+
+                if (catchResource != null)
+                {
+                    CatchRank rank = catchResource.EndCatch();
+                    Debug.Log($"{catchResource.GetResource()}: {rank} in {catchResource.LastCatchTime:F1}s");
+
+                    // Invoke before destroying
+                    OnCatchRanked?.Invoke(catchResource, rank, catchResource.LastCatchTime);
+
+                    if (rank == CatchRank.Failure)
+                    {
+                        failed = true;
+                        failedFish = catchResource.gameObject;
+                    }
+                }
+
+                if (failed)
+                    Destroy(failedFish); 
+                else
+                    Fish.OnCaught();
+
+                Fish = null;
+            }
+
+            catchResource = null;
         }
 
         private void LockToSurface()
         {
-            if (rodTip == null) return;
-            
+            Transform p = Player;
+            if (p == null) return;
+
             if (rope != null)
                 lockedDistance = Mathf.Min(lockedDistance, rope.CurrentLength);
 
-            Vector3 tip = rodTip.position;
-            Vector3 pos = rb.position;
-            pos.y = waterLevel;
-
-            Vector3 flat = new Vector3(pos.x - tip.x, 0f, pos.z - tip.z);
-            if (flat.sqrMagnitude < 0.0001f)
+            if (TryGetRodYaw(out float rodYaw))
             {
-                flat = Vector3.ProjectOnPlane(rodTip.forward, Vector3.up);
-                if (flat.sqrMagnitude < 0.0001f) flat = Vector3.forward;
+                float delta = Mathf.DeltaAngle(referenceRodYaw, rodYaw);
+                float target = Mathf.Clamp(delta * steerStrength, -maxSteerAngle, maxSteerAngle);
+                float t = 1f - Mathf.Exp(-steerSmoothing * Time.fixedDeltaTime);
+                steerOffset = Mathf.Lerp(steerOffset, target, t);
             }
-            flat.Normalize();
 
-            float dy = waterLevel - tip.y;
-            float radiusSqr = lockedDistance * lockedDistance - dy * dy;
-            float radius = radiusSqr > 0f ? Mathf.Sqrt(radiusSqr) : 0f;
+            float yawRad = (baseYaw + steerOffset) * Mathf.Deg2Rad;
+            Vector3 bearing = new Vector3(Mathf.Sin(yawRad), 0f, Mathf.Cos(yawRad));
 
-            pos.x = tip.x + flat.x * radius;
-            pos.z = tip.z + flat.z * radius;
+            Vector3 pos = p.position + bearing * lockedDistance;
+            pos.y = waterLevel;
 
             rb.position = pos;
             if (!rb.isKinematic)
                 rb.linearVelocity = Vector3.zero;
+        }
+
+        private bool TryGetRodYaw(out float yaw)
+        {
+            yaw = 0f;
+            if (rodTip == null) return false;
+
+            Vector3 f = Flat(rodTip.forward);
+            if (f.sqrMagnitude < 0.0001f) return false;
+
+            yaw = YawOf(f);
+            return true;
+        }
+
+        private static float YawOf(Vector3 flat) => Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg;
+
+        private static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+
+        private static Vector3 SafeForward(Transform t)
+        {
+            Vector3 f = Flat(t.forward);
+            return f.sqrMagnitude > 0.0001f ? f.normalized : Vector3.forward;
+        }
+
+        private void OnSelectEntered(SelectEnterEventArgs args)
+        {
+            Transform t = args.interactableObject.transform;
+            if (t.GetComponent<Bait>() != null)
+                baitInHook = t.gameObject;
+            else
+                interactor.interactionManager.SelectExit(interactor, args.interactableObject);
+        }
+
+        private void OnSelectExited(SelectExitEventArgs args)
+        {
+            if (args.interactableObject.transform.gameObject == baitInHook)
+                baitInHook = null;
+        }
+
+        public bool TryBite(FishNavigation fish)
+        {
+            if (!CanFishAttach || Fish != null) return false;
+
+            ConsumeBait();
+            Fish = fish;
+            fish.OnHooked(transform);
+
+            // Only ranked fish get a timer; everything else is caught unranked
+            catchResource = fish.GetComponentInParent<FishResource>();
+            if (catchResource != null && catchResource.IsRanked)
+                catchResource.BeginCatch();
+            else
+                catchResource = null;
+
+            return true;
+        }
+
+        private void ConsumeBait()
+        {
+            GameObject bait = baitInHook;
+            baitInHook = null;
+            if (bait == null) return;
+
+            if (bait.TryGetComponent(out IXRSelectInteractable selectable) && interactor.IsSelecting(selectable))
+                interactor.interactionManager.SelectExit(interactor, selectable);
+
+            Destroy(bait);
         }
     }
 }
