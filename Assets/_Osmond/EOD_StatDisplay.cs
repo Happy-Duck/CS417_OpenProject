@@ -4,6 +4,13 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
 
+[System.Serializable]
+public struct StatToDisplay
+{
+    public float targetNum;
+    public Color color;
+}
+
 public class EOD_StatDisplay : MonoBehaviour
 {
     public UnityEvent FinishedTicking;
@@ -21,7 +28,7 @@ public class EOD_StatDisplay : MonoBehaviour
     private float maxTickingDuration = 5f;
 
     private float currentAmount = 0;
-    private float TargetNumber = 0;
+    //private float TargetNumber = 0;
     //private float amountPerTick = 0;
 
     private void Start()
@@ -36,23 +43,26 @@ public class EOD_StatDisplay : MonoBehaviour
         //StartStatTicking(10000);
     }
 
-    public void StartStatTicking(float targetNumber)
+    public void StartStatTicking(StatToDisplay[] stats)
     {
-        TargetNumber = targetNumber;
-        float amountPerTick = TargetNumber / (maxTickingDuration / secondTickDelay);
-        StartCoroutine(TickBoxText(secondTickDelay, amountPerTick));
+        StartCoroutine(TickBoxText(stats));
     }
 
-    private IEnumerator TickBoxText(float secondDelay, float amountPerTick)
+    private IEnumerator TickBoxText(StatToDisplay[] stats)
     {
-        while (currentAmount < TargetNumber)
-        {
-            currentAmount += amountPerTick;
-            TextBox.text = Mathf.Round(currentAmount).ToString();
-            yield return new WaitForSeconds(secondDelay);
-        }
+        string toText = "";
 
-        FinishedTicking.Invoke();
-        yield return null;
+        for (int i = 0; i < stats.Length - 1; i++)
+        {
+            string hexCode = ColorUtility.ToHtmlStringRGB(stats[i].color);
+            float amountPerTick = (stats[i].targetNum / (maxTickingDuration / secondTickDelay)) / stats.Length;
+
+            while (currentAmount < amountPerTick)
+            {
+                currentAmount += amountPerTick;
+                TextBox.text = Mathf.Round(currentAmount).ToString();
+                yield return new WaitForSeconds(secondTickDelay);
+            }
+        }
     }
 }
