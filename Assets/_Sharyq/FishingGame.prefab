@@ -310,10 +310,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1852611614288052014}
     m_Modifications:
-    - target: {fileID: 532453455524853059, guid: 990e033cf5144e440841aea1192de25b, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1648861509722683952, guid: 990e033cf5144e440841aea1192de25b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -366,21 +362,11 @@ PrefabInstance:
       propertyPath: rodStats
       value: 
       objectReference: {fileID: 1561645780929720749}
-    - target: {fileID: 2001960724922160782, guid: 990e033cf5144e440841aea1192de25b, type: 3}
-      propertyPath: waterLevel
-      value: -6
-      objectReference: {fileID: 0}
     - target: {fileID: 3253479896161688291, guid: 990e033cf5144e440841aea1192de25b, type: 3}
       propertyPath: m_Name
       value: Hook
       objectReference: {fileID: 0}
-    - target: {fileID: 3253479896161688291, guid: 990e033cf5144e440841aea1192de25b, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 2396842745893085681, guid: 990e033cf5144e440841aea1192de25b, type: 3}
-    - {fileID: 1022948214633173331, guid: 990e033cf5144e440841aea1192de25b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -662,26 +648,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: UpgradedRod
       objectReference: {fileID: 0}
-    - target: {fileID: 3105345876464740413, guid: 8a937401bc6b779449941c28314bc544, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4388041682115582609, guid: 8a937401bc6b779449941c28314bc544, type: 3}
       propertyPath: hookObject
       value: 
       objectReference: {fileID: 3911730568064605240}
-    - target: {fileID: 4910028657424011422, guid: 8a937401bc6b779449941c28314bc544, type: 3}
-      propertyPath: home
-      value: 
-      objectReference: {fileID: 4319093710185245057}
     - target: {fileID: 5235153381952169318, guid: 8a937401bc6b779449941c28314bc544, type: 3}
       propertyPath: hook
       value: 
       objectReference: {fileID: 2678513417116340650}
-    - target: {fileID: 7649523671164699581, guid: 8a937401bc6b779449941c28314bc544, type: 3}
-      propertyPath: m_FarAttachMode
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -782,10 +756,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FishingRod
       objectReference: {fileID: 0}
-    - target: {fileID: 1814007183908482005, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2490811876000512905, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.84
@@ -826,46 +796,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6349041053580804181, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_MovementType
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349041053580804181, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_FarAttachMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349041053580804181, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_SmoothPosition
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349041053580804181, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_SmoothRotation
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349041053580804181, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_SmoothPositionAmount
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349041053580804181, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: m_SmoothRotationAmount
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509322246618583926, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: home
-      value: 
-      objectReference: {fileID: 1910722207505521325}
     - target: {fileID: 8832616808239933070, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
       propertyPath: hook
       value: 
       objectReference: {fileID: 2678513417116340650}
-    - target: {fileID: 8832616808239933070, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: castLength
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 8832616808239933070, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
-      propertyPath: waterLevelEstimate
-      value: -6
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

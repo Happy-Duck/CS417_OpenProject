@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UpgradedRod
       objectReference: {fileID: 0}
+    - target: {fileID: 1814007183908482005, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2490811876000512905, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.84

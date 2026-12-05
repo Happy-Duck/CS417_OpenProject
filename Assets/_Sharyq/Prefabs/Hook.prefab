@@ -11,8 +11,7 @@ GameObject:
   - component: {fileID: 6839522457832428149}
   - component: {fileID: 4480428549833953900}
   - component: {fileID: 1357357047108967967}
-  - component: {fileID: 2396842745893085681}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -91,27 +90,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &2396842745893085681
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532453455524853059}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3253479896161688291
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,7 +104,7 @@ GameObject:
   - component: {fileID: 2001960724922160782}
   - component: {fileID: 1506071310183437367}
   - component: {fileID: 5967995159791396361}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Hook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -215,7 +193,7 @@ MonoBehaviour:
   rope: {fileID: 0}
   rodStats: {fileID: 0}
   inWater: 0
-  waterLevel: 0
+  waterLevel: -6
   useFixedDistance: 0
   fixedDistance: 6
   steerStrength: 0.4
