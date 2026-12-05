@@ -713,6 +713,7 @@ GameObject:
   - component: {fileID: -7862604769443338267}
   - component: {fileID: 1366526628404509750}
   - component: {fileID: -8342963969626681527}
+  - component: {fileID: -5695565439529976004}
   m_Layer: 0
   m_Name: Salmon_Whole
   m_TagString: Untagged
@@ -964,6 +965,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: -5695565439529976004}
+        m_TargetAssemblyTypeName: Alyssa.AchievementCounter, Assembly-CSharp
+        m_MethodName: Hit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTooSlow:
     m_PersistentCalls:
       m_Calls: []
@@ -1105,6 +1118,22 @@ MonoBehaviour:
   lifetime: 0.8
   spread: 0.08
   detached: 1
+--- !u!114 &-5695565439529976004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3046879192643109350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf296a8dbf4505a4981ea6ab83e29816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.AchievementCounter
+  counterId: fishCuts
+  tiers:
+  - achievementName: First Cut
+    target: 1
 --- !u!1 &3798347440330100197
 GameObject:
   m_ObjectHideFlags: 0

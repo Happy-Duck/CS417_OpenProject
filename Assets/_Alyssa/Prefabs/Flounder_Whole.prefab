@@ -542,6 +542,7 @@ GameObject:
   - component: {fileID: 7513703766195486143}
   - component: {fileID: -6169670655279282986}
   - component: {fileID: 3854182651483560287}
+  - component: {fileID: -9140868988248891442}
   m_Layer: 0
   m_Name: Flounder_Whole
   m_TagString: Untagged
@@ -931,3 +932,17 @@ MonoBehaviour:
   lifetime: 0.8
   spread: 0.08
   detached: 1
+--- !u!114 &-9140868988248891442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8777472330292424598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf296a8dbf4505a4981ea6ab83e29816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.AchievementCounter
+  counterId: fishCuts
+  tiers: []
