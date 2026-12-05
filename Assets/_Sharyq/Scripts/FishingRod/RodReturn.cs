@@ -18,38 +18,43 @@ namespace _Sharyq
         Rigidbody rb;
         Coroutine returning;
 
-        void Awake()
+        private void Awake()
         {
             grab = GetComponent<XRGrabInteractable>();
             rb = GetComponent<Rigidbody>();
         }
 
-        void OnEnable()
+        private void Start()
+        {
+            StartCoroutine(ReturnRoutine());
+        }
+
+        private void OnEnable()
         {
             grab.selectEntered.AddListener(_ => OnGrabbed());
             grab.selectExited.AddListener(_ => OnReleased());
         }
 
-        void OnDisable()
+        private void OnDisable()
         {
             grab.selectEntered.RemoveAllListeners();
             grab.selectExited.RemoveAllListeners();
         }
 
-        void OnGrabbed()
+        private void OnGrabbed()
         {
             if (returning != null) StopCoroutine(returning);
             returning = null;
             rb.isKinematic = false;
         }
 
-        void OnReleased()
+        private void OnReleased()
         {
             if (home == null) return;
             returning = StartCoroutine(ReturnRoutine());
         }
 
-        IEnumerator ReturnRoutine()
+        private IEnumerator ReturnRoutine()
         {
             yield return new WaitForSeconds(returnDelay);
 

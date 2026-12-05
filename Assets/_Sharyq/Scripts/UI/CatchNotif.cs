@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace _Sharyq
@@ -6,23 +7,54 @@ namespace _Sharyq
     {
         [SerializeField]
         private TMP_Text _text;
+        [SerializeField]
+        private FadeInOnEvent _fade;
+        [Tooltip("Hook to listen to. If empty, the first Hook in the scene is used.")]
+        [SerializeField]
+        private Hook _hook;
 
-        public void OnCatch(FishResource fish, CatchRank c, float time)
+        private void Awake()
         {
+            if (_fade == null) _fade = GetComponent<FadeInOnEvent>();
+        }
+
+        private void OnEnable()
+        {
+            if (_hook == null) _hook = FindFirstObjectByType<Hook>();
+
+            if (_hook == null)
+            {
+                Debug.LogWarning($"{nameof(CatchNotif)} on {name} could not find a Hook.", this);
+                return;
+            }
+
+            _hook.OnCatchRanked += OnCatch;
+        }
+
+        private void OnDisable()
+        {
+            if (_hook != null)
+                _hook.OnCatchRanked -= OnCatch;
+        }
+
+        private void OnCatch(FishResource fish, CatchRank c, float time)
+        {
+            string label;
             switch (c)
             {
                 case CatchRank.Perfect:
-                    _text.text = "PERFECT";
+                    label = "PERFECT";
                     break;
                 case CatchRank.Good:
-                    _text.text = "OKAY";
+                    label = "OKAY";
                     break;
                 default:
-                    _text.text = "FAILED";
+                    label = "FAILED";
                     break;
             }
+
+
+            _fade.Enqueue(() => _text.text = label);
         }
     }
 }
-
-

@@ -13,6 +13,8 @@ namespace _Sharyq
         /// <summary>Fired when a ranked fish is landed: (fish, rank, seconds taken)</summary>
         public event Action<FishResource, CatchRank, float> OnCatchRanked;
 
+        public event Action<FishResource> OnCatchStarted;
+
         [Header("References")]
         [SerializeField] private Transform player;
         [SerializeField] private Transform rodTip;
@@ -266,9 +268,12 @@ namespace _Sharyq
                 float perfectScale = rodStats != null ? rodStats.PerfectTimeScale : 1f;
                 float failScale = rodStats != null ? rodStats.FailTimeScale : 1f;
                 catchResource.BeginCatch(perfectScale, failScale);
+                OnCatchStarted?.Invoke(catchResource);
             }
             else
+            {
                 catchResource = null;
+            }
 
             return true;
         }

@@ -28,6 +28,11 @@ namespace _Sharyq
 
         public float LastCatchTime { get; private set; }
         public CatchRank LastRank { get; private set; }
+
+        public bool IsCatching => _catching;
+        public float ActivePerfectTime => _activePerfect;
+        public float ActiveFailTime => _activeGood;
+        public float Elapsed => _catching ? Time.time - _hookedAt : LastCatchTime;
         
         public bool IsRanked
         {
