@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1852611614288052014}
   - component: {fileID: 3477712450807915433}
+  - component: {fileID: 4203620136655762404}
   m_Layer: 0
   m_Name: FishingGame
   m_TagString: Untagged
@@ -93,6 +94,19 @@ MonoBehaviour:
   scallop: {fileID: 11400000, guid: d20fe0ce03074ec45b8cce743fc71cde, type: 2}
   seaweed: {fileID: 11400000, guid: 5459b09ee7143fb4bb3fc69b6dfff8e5, type: 2}
   secret: {fileID: 11400000, guid: 9a4a1667d02f0034a8d59f7fe5ca9622, type: 2}
+--- !u!114 &4203620136655762404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5636670087899104530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a518c815673534d41bc9e3b6674915de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CountCatches
+  hook: {fileID: 47156058825969749}
 --- !u!1 &6494257919967463440
 GameObject:
   m_ObjectHideFlags: 0
