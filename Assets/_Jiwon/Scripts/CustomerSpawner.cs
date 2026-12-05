@@ -8,7 +8,7 @@ public class QueuedCustomer
     public float waitOutside;
     public float waitPostOrder;
     public float tip;
-    public string startingMood;
+    public Mood startingMood;
     public int irritation;
     public string order;        // e.g. "Salmon Sashimi", empty if they want nothing that's available
     public int orderKind = -1;  // 0 = nigiri, 1 = sashimi, 2 = roll, -1 = nothing
@@ -29,17 +29,17 @@ public class QueuedCustomer
         float roll = Random.value;
         if (roll < type.goodChance)
         {
-            startingMood = "good";
+            startingMood = Mood.Good;
             irritation = 0;
         }
         else if (roll < type.goodChance + type.neutralChance)
         {
-            startingMood = "neutral";
+            startingMood = Mood.Neutral;
             irritation = 3;
         }
         else
         {
-            startingMood = "bad";
+            startingMood = Mood.Bad;
             irritation = 5;
         }
     }
@@ -99,11 +99,22 @@ public class CustomerSpawner : MonoBehaviour
     public Transform[] routeToKitchen;
     public CustomerSeat[] seats;
     public FoodTracker food;
+    public Dubloons dubloons;
+    public Coins singleCoin;
+    public Coins coinStack;
+
+    // cost of a plate in dubloons. index: 0 = nigiri, 1 = sashimi, 2 = rolls
+    public int[] prices = { 8, 5, 10 };
+
     public int maxQueue = 5;
     public float minSpawnInterval = 10f;
     public float maxSpawnInterval = 50f;
 
     public List<QueuedCustomer> queue = new List<QueuedCustomer>();
+
+    // for the progress board
+    public int served;
+    public int left;
 
     private void Start()
     {
@@ -124,7 +135,11 @@ public class CustomerSpawner : MonoBehaviour
     private void Update()
     {
         // no food left: everyone in line leaves
-        if (TotalFood() == 0) queue.Clear();
+        if (TotalFood() == 0)
+        {
+            left += queue.Count;
+            queue.Clear();
+        }
 
         // patience in line decreases, and if it runs out, the customer leaves
         for (int i = queue.Count - 1; i >= 0; i--)
@@ -134,6 +149,7 @@ public class CustomerSpawner : MonoBehaviour
 
             PlaySound(queue[i].type.leaveLineSound);
             queue.RemoveAt(i);
+            left++;
         }
     }
 
@@ -174,6 +190,7 @@ public class CustomerSpawner : MonoBehaviour
         if (next.orderKind == -1) // nothing they'd order is left, so they leave instead
         {
             PlaySound(next.type.leaveLineSound);
+            left++;
             return;
         }
 
@@ -190,6 +207,8 @@ public class CustomerSpawner : MonoBehaviour
         customer.mood = next.startingMood;
         customer.irritation = next.irritation;
         customer.order = next.order;
+        customer.price = prices[next.orderKind];
+        customer.spawner = this;
         customer.GoToSeat(routeToKitchen, seat);
     }
 
