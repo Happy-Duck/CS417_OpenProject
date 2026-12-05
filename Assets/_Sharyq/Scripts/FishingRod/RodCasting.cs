@@ -14,7 +14,7 @@ namespace _Sharyq
         [SerializeField] private float castMultiplier = 6f;
         [SerializeField] private float maxCastSpeed = 40f;
         [SerializeField] private float minSwingSpeed = 0.5f;
-        [SerializeField, Range(0.2f, 0.9f)] private float swingThreshold = 0.5f;
+        [SerializeField, Range(0.2f, 0.9f)] private float swingThreshold = 0.5f;      
 
         [Header("Rope")]
         [SerializeField] private RopeBuilder rope;
