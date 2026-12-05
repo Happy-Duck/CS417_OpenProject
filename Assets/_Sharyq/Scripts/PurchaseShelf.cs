@@ -1,5 +1,4 @@
 using Shared;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -7,6 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq {
 	public class PurchaseShelf : MonoBehaviour {
+		// passes the name of the resource that was paid and the amount
 		public UnityEvent<string, int> onPurchase;
 		[SerializeField] private GameObject itemPrefab;
 		[SerializeField] private Transform displayPoint;
@@ -16,16 +16,6 @@ namespace _Sharyq {
 		[SerializeField] private Resource costResource;
 		[SerializeField] private int costAmount = 0;
 
-		// tries these first (like farm eggs), then falls back to costResource
-		[SerializeField] private List<string> altCostResources = new List<string>();
-		[SerializeField] private int altCostAmount = 1;
-
-		// empty = "Not enough money! This costs $N"
-		[SerializeField] private string brokeHint = "";
-
-		[SerializeField] private string bonusResource = "";
-		[SerializeField] private int bonusAmount = 0;
-
 		[SerializeField] AudioClip paySound;
 		[SerializeField] AudioClip failSound;
 
@@ -33,8 +23,6 @@ namespace _Sharyq {
 		[SerializeField] private PriceTag priceTag;
 
 		private XRGrabInteractable stockGrab;
-		private string paidResource;
-		private int paidAmount;
 
 		private void Start() {
 			Restock();
@@ -65,69 +53,26 @@ namespace _Sharyq {
 			if (!TryPay()) {
 				args.manager.CancelInteractableSelection(args.interactableObject);
 				if (failSound != null) AudioSource.PlayClipAtPoint(failSound, transform.position);
-				ShowBrokeHint();
 				return;
 			}
 
 			stockGrab.selectEntered.RemoveListener(OnItemGrabbed);
 			stockGrab = null;
 			if (priceTag != null) priceTag.Hide();
-			if (bonusResource != "") ResourceManager.Instance.Add(bonusResource, bonusAmount);
 			if (paySound != null) AudioSource.PlayClipAtPoint(paySound, transform.position);
 			Invoke(nameof(Restock), restockDelay);
-			FarmAchievements.Count("Bought " + itemPrefab.name);
-			onPurchase.Invoke(paidResource, paidAmount);
+			onPurchase.Invoke(costResource != null ? costResource.name : "", costAmount);
 		}
 
 		private bool TryPay() {
-			paidResource = costResource;
-			paidAmount = costAmount;
-			if (ResourceManager.Instance != null) {
-				foreach (string alt in altCostResources) {
-					if (ResourceManager.Instance.TrySpend(alt, altCostAmount)) {
-						paidResource = alt;
-						paidAmount = altCostAmount;
-						return true;
-					}
-				}
-			}
-
-			if (string.IsNullOrEmpty(costResource) || costAmount <= 0) return true;
-			if (ResourceManager.Instance == null) return false;
-			return ResourceManager.Instance.TrySpend(costResource, costAmount);
+			if (costResource == null || costAmount <= 0) return true;
+			return costResource.TrySpend(costAmount);
 		}
 
 		private string BuildPriceText() {
-			string text;
-			if (string.IsNullOrEmpty(costResource) || costAmount <= 0) {
-				text = "Free";
-			} else if (costResource == "Dollar") {
-				text = "$" + costAmount;
-			} else {
-				text = costAmount + " " + costResource;
-			}
-
-			// alt resources are tried first, so list them as alternatives
-			if (altCostResources.Count > 0) {
-				string alts = "";
-				foreach (string alt in altCostResources) {
-					alts += altCostAmount + " " + alt + " or ";
-				}
-				text = alts + text;
-			}
-			return text;
-		}
-
-		private void ShowBrokeHint() {
-			string message = brokeHint;
-			if (message == "") {
-				if (costResource == "Dollar") {
-					message = "Not enough money! This costs $" + costAmount;
-				} else {
-					message = "Not enough " + costResource + " (costs " + costAmount + ")";
-				}
-			}
-			Popups.Hint("broke" + GetHashCode(), message, Popups.TowardPlayer(transform.position, 0.3f));
+			if (costResource == null || costAmount <= 0) return "Free";
+			if (costResource.name == "Dollar") return "$" + costAmount;
+			return costAmount + " " + costResource.name;
 		}
 
 		private void OnDestroy() {
