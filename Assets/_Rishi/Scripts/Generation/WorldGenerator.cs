@@ -135,8 +135,11 @@ namespace Rishi {
 			return false;
 		}
 
+		// clear of the other islands, of the start, and of where the ship is now (an unlock mid-voyage must not
+		// drop an island on top of it)
 		private bool IsClear(Vector3 p) {
 			if (WrapDelta(p, Center).magnitude < minSpacing * 0.6f) return false;
+			if (home != null && WrapDelta(p, home.position).magnitude < minSpacing * 0.6f) return false;
 			foreach (IslandRoot island in islands) {
 				if (island == null) continue;
 				if (WrapDelta(p, island.Center).magnitude < minSpacing) return false;

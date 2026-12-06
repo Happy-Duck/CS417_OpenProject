@@ -31,11 +31,14 @@ namespace Rishi {
 				if (ship == null) continue;
 				Vector3 shift = ShiftFor(ship.position, world);
 				if (shift == Vector3.zero) continue;
-				bool carry = player != null && Vector3.Distance(player.transform.position, ship.position) < carryRadius;
+				// a rig parented to the ship (riding it, as in MainScene) already moves with it
+				bool carry = player != null && !player.transform.IsChildOf(ship)
+					&& Vector3.Distance(player.transform.position, ship.position) < carryRadius;
 				Move(ship, shift);
 				if (carry) Move(player.transform, shift);
 			}
-			if (wrapPlayerAlone && player != null) {
+			// a rig riding a ship wraps with the ship, never on its own (it would be left a loop away from its deck)
+			if (wrapPlayerAlone && player != null && !Riding(player.transform)) {
 				Vector3 shift = ShiftFor(player.transform.position, world);
 				if (shift != Vector3.zero) Move(player.transform, shift);
 			}
@@ -44,6 +47,13 @@ namespace Rishi {
 				Vector3 shift = ShiftFor(f.transform.position, world);
 				if (shift != Vector3.zero) Move(f.transform, shift);
 			}
+		}
+
+		private bool Riding(Transform t) {
+			foreach (Transform ship in ships) {
+				if (ship != null && t.IsChildOf(ship)) return true;
+			}
+			return false;
 		}
 
 		private static Vector3 ShiftFor(Vector3 position, WorldGenerator world) {

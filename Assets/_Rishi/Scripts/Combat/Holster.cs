@@ -8,6 +8,8 @@ namespace Rishi {
 	// so the pistol never gets lost. Return idea from my ISSI returnToInitialPosition.
 	// Gear can be held back until a threshold unlocks it (the blacklight lantern arrives with the shipwrecks);
 	// it then appears in the holster with a sparkle and a chime.
+	// Runs after Dylan's ShipControl (order 10) moves the ship in LateUpdate, so the belt keeps up with a sailing rig.
+	[DefaultExecutionOrder(20)]
 	public class Holster : MonoBehaviour {
 
 		[SerializeField] GearSocket socket;

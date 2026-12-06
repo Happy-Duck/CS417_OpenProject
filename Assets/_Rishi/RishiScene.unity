@@ -474,6 +474,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 444724571}
+  - {fileID: 1905627736}
   m_Father: {fileID: 1675386986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &268708672
@@ -1246,6 +1247,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
+--- !u!1 &1905627735
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1905627736}
+  m_Layer: 0
+  m_Name: Deck Spot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1905627736
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905627735}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 6.50004, y: 10.449989, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 268708671}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &3975348242693458170
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1496,6 +1528,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: ship
+      value: 
+      objectReference: {fileID: 268708671}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: shipSpeed
+      value: 
+      objectReference: {fileID: 11400000, guid: 99108ae7af627654e93f2dfaf573d04b, type: 2}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: helmStation
+      value: 
+      objectReference: {fileID: 1905627736}
     - target: {fileID: 4362580247029986622, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
       propertyPath: m_Name
       value: Rishi Exploration

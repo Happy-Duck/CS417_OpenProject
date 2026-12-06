@@ -529,6 +529,7 @@ GameObject:
   - component: {fileID: 6097467790617940976}
   - component: {fileID: 6675018857314258429}
   - component: {fileID: 6501915964377918030}
+  - component: {fileID: 4125454364973162002}
   m_Layer: 0
   m_Name: Rishi Exploration
   m_TagString: Untagged
@@ -616,6 +617,23 @@ MonoBehaviour:
   breezeAtSea: 0.1
   breezeAshore: 0.2
   easeSeconds: 1
+--- !u!114 &4125454364973162002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718649241eb3f2c45b043d1a8186ccd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.ShipLink
+  ship: {fileID: 0}
+  helmStation: {fileID: 0}
+  autopilot: {fileID: 0}
+  shipSpeed: {fileID: 0}
+  groundReach: 1.5
 --- !u!1 &4503114122668019491
 GameObject:
   m_ObjectHideFlags: 0

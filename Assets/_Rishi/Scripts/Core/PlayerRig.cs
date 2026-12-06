@@ -35,16 +35,21 @@ namespace Rishi {
 		// so it goes through the body properly)
 		public static bool TeleportTo(IslandRoot island) {
 			if (island == null || island.Landing == null) return false;
+			return TeleportTo(island.Landing.position, island.Landing.rotation);
+		}
+
+		// feet at the spot, facing the way it faces
+		public static bool TeleportTo(Vector3 position, Quaternion rotation) {
 			TeleportationProvider provider = Object.FindAnyObjectByType<TeleportationProvider>();
 			if (provider != null) {
 				return provider.QueueTeleportRequest(new TeleportRequest {
-					destinationPosition = island.Landing.position,
-					destinationRotation = island.Landing.rotation,
+					destinationPosition = position,
+					destinationRotation = rotation,
 					matchOrientation = MatchOrientation.TargetUpAndForward,
 				});
 			}
 			if (Origin == null) return false;
-			origin.transform.SetPositionAndRotation(island.Landing.position, island.Landing.rotation);
+			origin.transform.SetPositionAndRotation(position, rotation);
 			Physics.SyncTransforms();
 			return true;
 		}

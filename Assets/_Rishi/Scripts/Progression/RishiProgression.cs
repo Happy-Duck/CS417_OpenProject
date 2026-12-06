@@ -14,9 +14,9 @@ namespace Rishi {
 		[System.NonSerialized] public bool cleared;
 	}
 
-	// Mastery thresholds for exploration. Thresholds clear in order; the next one's goal (its lure) only
-	// shows up on the end-of-day Exploration Report after the previous one clears. Clearing one shows a
-	// reveal card that introduces the new content, then releases it into the world.
+	// Mastery thresholds for exploration. Thresholds clear in order; the next one's goal (its lure) is
+	// exposed through ExplorationSummary for the end-of-day screen. Clearing one shows a reveal card that
+	// introduces the new content, then releases it into the world.
 	public class RishiProgression : MonoBehaviour {
 
 		public static RishiProgression Instance { get; private set; }
@@ -61,11 +61,16 @@ namespace Rishi {
 			Cleared++;
 			// introduce the content first, then let it appear in the world
 			RevealCard.Show(t.title, t.revealText, RevealCard.Unlock, unlockSound, 7f);
-			Changed?.Invoke();
+			Notify();
 			yield return new WaitForSeconds(revealLead);
 			foreach (string id in t.unlocks) Unlocks.Unlock(id);
 			revealing = false;
+			Notify();
+		}
+
+		private void Notify() {
 			Changed?.Invoke();
+			ExplorationSummary.RaiseChanged();
 		}
 	}
 }
