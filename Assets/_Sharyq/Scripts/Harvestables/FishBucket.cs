@@ -18,7 +18,7 @@ namespace _Sharyq
         [SerializeField] private FishingResources resources;
         [SerializeField] private int maxAmount = 10;
         [SerializeField] private float harvestRate = 2f;
-        [SerializableField] private AudioClip soundEffect;
+        [SerializeField] private AudioClip soundEffect;
 
         [SerializeField] private GameObject fillDisplay;
         [SerializeField] private XRGrabInteractable grab;

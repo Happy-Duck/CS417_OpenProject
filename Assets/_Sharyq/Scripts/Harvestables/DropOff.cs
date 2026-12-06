@@ -3,7 +3,7 @@ using UnityEngine;
 namespace _Sharyq{
     public class DropOff : MonoBehaviour
     {
-        [SerializableField]
+        [SerializeField]
         private AudioClip soundEffect;
         private void OnTriggerEnter(Collider other)
         {

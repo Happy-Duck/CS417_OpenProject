@@ -18,7 +18,7 @@ namespace _Sharyq
         [SerializeField] protected float timeBetweenSpawns = 15f;
         [SerializeField] protected float timeVariance = 3f;
         [SerializeField] protected float minTimeBetweenSpawns = 1f;
-        [SerializableField] private AudioClip soundEffect;
+        [SerializeField] private AudioClip soundEffect;
 
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
