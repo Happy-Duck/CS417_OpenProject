@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7582817440349720921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4042487359933153393}
+  - component: {fileID: 1655185341461092191}
+  m_Layer: 0
+  m_Name: AchievementManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4042487359933153393
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7582817440349720921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 73.32998, y: -91.62732, z: 28.76026}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1655185341461092191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7582817440349720921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f3d108f2d0cc1e42a56b9847fd596b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shared.AchievementsManager
+  achievements:
+  - name: Every good game has a fishing minigame
+    description: catch your first fish
+    requiredAchievementsNames: []
+    achieved: 0
+  - name: Bass Pro Shop
+    description: get a Perfect Catch on a fish
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  - name: Diverse Portfolio
+    description: catch 1 of every fish
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  - name: Mr Krabs
+    description: loot a crabpot for the first time
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  - name: Getting an Upgrade
+    description: upgrade your fishing rod
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  - name: You're My Friend Now
+    description: Place a Bucket Buddy
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  - name: Should I feed this to the customers
+    description: catch the Secret Fish, The Eel!
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  - name: Put down the rod bro
+    description: fill the catches bucket to the max, go empty it
+    requiredAchievementsNames:
+    - Every good game has a fishing minigame
+    achieved: 0
+  onAchieved:
+    m_PersistentCalls:
+      m_Calls: []

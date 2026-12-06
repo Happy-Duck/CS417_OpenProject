@@ -154,8 +154,16 @@ namespace _Sharyq
         protected static string RollWeighted(params (string name, float weight)[] table)
         {
             float total = 0f;
-            foreach (var entry in table) total += entry.weight;
-            if (total <= 0f) return table[0].name;
+            string lastPositive = null;
+
+            foreach (var entry in table)
+            {
+                if (entry.weight <= 0f) continue;
+                total += entry.weight;
+                lastPositive = entry.name;
+            }
+
+            if (lastPositive == null) return table[0].name;
 
             float roll = Random.Range(0f, total);
             float cumulative = 0f;
@@ -165,7 +173,8 @@ namespace _Sharyq
                 cumulative += entry.weight;
                 if (roll < cumulative) return entry.name;
             }
-            return table[0].name;
+
+            return lastPositive;
         }
 
         private bool TryGetFishingResources(out FishingResources result)
