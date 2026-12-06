@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -7,13 +8,16 @@ using Shared;
 
 namespace _Sharyq
 {
-    public class FishBucket : MonoBehaviour
+    public class FishBucket : MonoBehaviour, IHarvestable
+
     {
         public UnityEvent<float> onDeposit;
         public UnityEvent<bool> onHeldChanged;
+        public UnityEvent<float> onFillChanged;
 
         [SerializeField] private FishingResources resources;
         [SerializeField] private int maxAmount = 10;
+        [SerializeField] private float harvestRate = 2f;
 
         [SerializeField] private GameObject fillDisplay;
         [SerializeField] private XRGrabInteractable grab;
@@ -22,6 +26,7 @@ namespace _Sharyq
         private bool isHeld = false;
 
         private Rigidbody body;
+        private Coroutine harvestRoutine;
         private readonly List<Collider> solidColliders = new List<Collider>();
         private readonly List<LayerMask> originalExcludes = new List<LayerMask>();
 
@@ -102,6 +107,26 @@ namespace _Sharyq
 
             onDeposit.Invoke((float)amountInBucket / maxAmount);
             Destroy(fish.gameObject);
+        }
+
+        public void Harvest()
+        {
+            if (harvestRoutine != null || amountInBucket <= 0) return;
+            harvestRoutine = StartCoroutine(HarvestRoutine());
+        }
+
+        private IEnumerator HarvestRoutine()
+        {
+            var wait = new WaitForSeconds(1f / harvestRate);
+
+            while (amountInBucket > 0 && !isHeld)
+            {
+                amountInBucket--;
+                onFillChanged.Invoke((float)amountInBucket / maxAmount);
+                yield return wait;
+            }
+
+            harvestRoutine = null;
         }
 
         private void OnDestroy()

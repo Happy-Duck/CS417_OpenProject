@@ -292,7 +292,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -457,13 +457,32 @@ MonoBehaviour:
   onHeldChanged:
     m_PersistentCalls:
       m_Calls: []
+  onFillChanged:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1652421799567786937}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Image, UnityEngine.UI
+        m_MethodName: set_fillAmount
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   timeBetweenSpawns: 15
   timeVariance: 3
   minTimeBetweenSpawns: 1
   maxLevel: 3
   maxStorableFish: 10
+  harvestRate: 2
   fillDisplay: {fileID: 1940464450788638953}
   grab: {fileID: 5959874308680015482}
+  waterLevel: -6
+  settleSpeed: 1.5
+  horizontalDamping: 6
 --- !u!1 &6300216726519389205
 GameObject:
   m_ObjectHideFlags: 0

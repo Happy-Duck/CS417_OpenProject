@@ -1,17 +1,18 @@
-using System.Collections.Generic;
-using Shared;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using Shared;
 
 namespace _Sharyq
 {
     [RequireComponent(typeof(XRGrabInteractable))]
-    public abstract class PassiveCatcher : MonoBehaviour
+    public abstract class PassiveCatcher : MonoBehaviour, IHarvestable
     {
         public UnityEvent<float> OnFishCaught;
         public UnityEvent<bool> onHeldChanged;
+        public UnityEvent<float> onFillChanged;
 
         [Header("Settings")]
         [SerializeField] protected float timeBetweenSpawns = 15f;
@@ -21,6 +22,7 @@ namespace _Sharyq
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
         [SerializeField] protected int maxStorableFish = 10;
+        [SerializeField] private float harvestRate = 2f;
 
         [Header("References")]
         [SerializeField] protected GameObject fillDisplay;
@@ -28,7 +30,6 @@ namespace _Sharyq
 
         protected int level = 1;
 
-        /// <summary>Level can only go up, and is capped at maxLevel.</summary>
         public int BuddyLevel
         {
             get => level;
@@ -39,7 +40,7 @@ namespace _Sharyq
             }
         }
 
-        protected readonly Dictionary<string, int> resourceAmounts = new Dictionary<string, int>();
+        protected int storedFish;
 
         private FishingResources _fishingResources;
         private float _currentTime;
@@ -48,11 +49,10 @@ namespace _Sharyq
         protected bool isHeld;
         protected bool hasBeenPlaced;
         protected Rigidbody body;
+        private Coroutine harvestRoutine;
 
-        /// <summary>Each subclass decides what it catches.</summary>
         protected abstract string GetRandomFish();
 
-        /// <summary>Override to change rotation locking, etc. Call base.Awake().</summary>
         protected virtual void Awake()
         {
             if (grab == null) grab = GetComponent<XRGrabInteractable>();
@@ -88,6 +88,11 @@ namespace _Sharyq
             if (body != null && !body.isKinematic) body.angularVelocity = Vector3.zero;
         }
 
+        protected virtual void OnDisable()
+        {
+            harvestRoutine = null;
+        }
+
         protected virtual void OnDestroy()
         {
             if (grab == null) return;
@@ -111,34 +116,25 @@ namespace _Sharyq
 
         public void DepositFish()
         {
-            if (_fishingResources == null)
-                _fishingResources = FindFirstObjectByType<FishingResources>();
-
-            if (_fishingResources == null)
-            {
-                Debug.LogWarning($"{name}: No FishingResources found in the scene.", this);
-                return;
-            }
-
-            foreach (var pair in resourceAmounts)
-            {
-                if (_fishingResources.TryGet(pair.Key, out Resource resource))
-                    resource.Value += pair.Value;
-                else
-                    Debug.LogWarning($"{name}: No resource named '{pair.Key}'.", this);
-            }
-
-            resourceAmounts.Clear();
+            storedFish = 0;
             OnFishCaught?.Invoke(0f);
         }
 
         protected virtual void CatchFish()
         {
-            string fish = GetRandomFish();
-            resourceAmounts.TryGetValue(fish, out int current);
-            resourceAmounts[fish] = current + 1;
+            if (!TryGetFishingResources(out FishingResources fishingResources)) return;
 
-            OnFishCaught?.Invoke(GetTotalFish() / (float)maxStorableFish);
+            string fish = GetRandomFish();
+            if (!fishingResources.TryGet(fish, out Resource resource))
+            {
+                Debug.LogWarning($"{name}: No resource named '{fish}'.", this);
+                return;
+            }
+
+            resource.Value += 1;
+            storedFish++;
+
+            OnFishCaught?.Invoke(storedFish / (float)maxStorableFish);
         }
 
         protected virtual bool CanCatchFish()
@@ -150,14 +146,8 @@ namespace _Sharyq
             _currentTimeMax = Mathf.Max(minTimeBetweenSpawns, timeBetweenSpawns + variance);
         }
 
-        protected int GetTotalFish()
-        {
-            int total = 0;
-            foreach (var amount in resourceAmounts.Values) total += amount;
-            return total;
-        }
+        protected int GetTotalFish() => storedFish;
 
-        /// <summary>Weighted pick helper so subclasses only define their tables.</summary>
         protected static string RollWeighted(params (string name, float weight)[] table)
         {
             float total = 0f;
@@ -173,6 +163,37 @@ namespace _Sharyq
                 if (roll < cumulative) return entry.name;
             }
             return table[0].name;
+        }
+
+        private bool TryGetFishingResources(out FishingResources result)
+        {
+            if (_fishingResources == null)
+                _fishingResources = FindFirstObjectByType<FishingResources>();
+
+            result = _fishingResources;
+            if (result == null)
+                Debug.LogWarning($"{name}: No FishingResources found in the scene.", this);
+            return result != null;
+        }
+
+        public void Harvest()
+        {
+            if (harvestRoutine != null || storedFish <= 0) return;
+            harvestRoutine = StartCoroutine(HarvestRoutine());
+        }
+
+        private IEnumerator HarvestRoutine()
+        {
+            var wait = new WaitForSeconds(1f / harvestRate);
+
+            while (!isHeld && storedFish > 0)
+            {
+                storedFish--;
+                onFillChanged?.Invoke(storedFish / (float)maxStorableFish);
+                yield return wait;
+            }
+
+            harvestRoutine = null;
         }
     }
 }
