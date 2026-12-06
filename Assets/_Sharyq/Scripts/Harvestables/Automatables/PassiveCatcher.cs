@@ -18,6 +18,7 @@ namespace _Sharyq
         [SerializeField] protected float timeBetweenSpawns = 15f;
         [SerializeField] protected float timeVariance = 3f;
         [SerializeField] protected float minTimeBetweenSpawns = 1f;
+        [SerializableField] private AudioClip soundEffect;
 
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
@@ -133,6 +134,8 @@ namespace _Sharyq
 
             resource.Value += 1;
             storedFish++;
+            if (soundEffect)
+                AudioSource.PlayClipAtPoint(soundEffect, transform.position);
 
             OnFishCaught?.Invoke(storedFish / (float)maxStorableFish);
         }

@@ -18,6 +18,7 @@ namespace _Sharyq
         [SerializeField] private FishingResources resources;
         [SerializeField] private int maxAmount = 10;
         [SerializeField] private float harvestRate = 2f;
+        [SerializableField] private AudioClip soundEffect;
 
         [SerializeField] private GameObject fillDisplay;
         [SerializeField] private XRGrabInteractable grab;
@@ -104,6 +105,8 @@ namespace _Sharyq
 
             resource.Add(accepted);
             amountInBucket += accepted;
+            if (soundEffect)
+                AudioSource.PlayClipAtPoint(soundEffect, transform.position);
 
             onDeposit.Invoke((float)amountInBucket / maxAmount);
             Destroy(fish.gameObject);
