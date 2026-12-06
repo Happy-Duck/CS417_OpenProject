@@ -1,0 +1,451 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7105336523553852545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8349063284809195891}
+  - component: {fileID: 4116849229181141614}
+  - component: {fileID: 5064551343834317406}
+  - component: {fileID: 399559408060406343}
+  - component: {fileID: 3019221371943755911}
+  - component: {fileID: 397122603832780594}
+  - component: {fileID: 8046090334570351725}
+  - component: {fileID: 7868776693234510485}
+  - component: {fileID: 7328732622656650690}
+  - component: {fileID: 4761218699723435259}
+  - component: {fileID: 3178350925502957375}
+  - component: {fileID: 7319182387158371431}
+  - component: {fileID: 6988819170299052432}
+  m_Layer: 0
+  m_Name: Villager Chest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8349063284809195891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8766211387937727466}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4116849229181141614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2df3ebcddb904b9419370c10f90538da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.PropTag
+  kind: 8
+--- !u!114 &5064551343834317406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e972f371857e2d45bf193ac4f67fccc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.InstanceStats
+  statList:
+  - statName: Durability
+    value: 40
+    rate: 0
+    min: 0
+    max: 40
+--- !u!114 &399559408060406343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7dbdbadcee2854eb743ea728c9ed7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialPopup
+  title: "Villager Chest"
+  message: "Shoot the lock open."
+  id: rishi_Villager Chest
+  triggerMode: 0
+  showDistance: 3.5
+  requireConfirm: 0
+  hideAfterSeconds: 8
+  offset: {x: 0, y: 1.2, z: 0}
+  characterSize: 0.01
+  onlyWhenPlaced: 0
+--- !u!65 &3019221371943755911
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9, y: 0.81000006, z: 0.9}
+  m_Center: {x: 0, y: 0.40500003, z: 0}
+--- !u!114 &397122603832780594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16a0744ac7b128c40bd71587bad5a744, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.Hittable
+  stats: {fileID: 5064551343834317406}
+  statName: Durability
+  damageMultiplier: 1
+  hitSound: {fileID: 8300000, guid: 00e49e13e6eeab44f889dfbc3905171b, type: 3}
+  hitEffect: {fileID: 5861749732327543982, guid: 5c39176a7195f3d4c8ca6389efb5e9cf, type: 3}
+  onHit:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8046090334570351725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
+  m_InteractionManager: {fileID: 0}
+  m_Colliders: []
+  m_InteractionLayers:
+    m_Bits: 1
+  m_DistanceCalculationMode: 1
+  m_SelectMode: 0
+  m_FocusMode: 1
+  m_CustomReticle: {fileID: 0}
+  m_AllowGazeInteraction: 0
+  m_AllowGazeSelect: 0
+  m_OverrideGazeTimeToSelect: 0
+  m_GazeTimeToSelect: 0.5
+  m_OverrideTimeToAutoDeselectGaze: 0
+  m_TimeToAutoDeselectGaze: 3
+  m_AllowGazeAssistance: 0
+  m_FirstHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FirstFocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_LastFocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FocusExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Activated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Deactivated:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_StartingInteractionStrengthFilters: []
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+--- !u!114 &7868776693234510485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f078528d11b77b044892b290263bd228, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.GrabCheck
+  stats: {fileID: 5064551343834317406}
+  statName: Durability
+  minValue: 99999
+  resetStatOnPass: 0
+  failMessage: "Locked!\nShoot the lock."
+  hintHeight: 1.1
+  onPassed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &7328732622656650690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de64ec8fd35b5ef45bcf36ba13af0adc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.LootDropper
+  guaranteed:
+  - prefab: {fileID: 3598977662591983862, guid: 943a2b74937799e47b63bab2125ad4c0, type: 3}
+    weight: 1
+    minCount: 3
+    maxCount: 6
+  - prefab: {fileID: 8178458955625946579, guid: 6efcf18c3fbec9a45b860544890eaaaa, type: 3}
+    weight: 1
+    minCount: 1
+    maxCount: 1
+  weighted:
+  - prefab: {fileID: 2166237639714966942, guid: 1c2acd42b58385d4abbf057d6534c6ff, type: 3}
+    weight: 1
+    minCount: 1
+    maxCount: 1
+  - prefab: {fileID: 2797773867609862695, guid: 472a8d1b432bc5c4f91106e9d187799a, type: 3}
+    weight: 1
+    minCount: 1
+    maxCount: 1
+  - prefab: {fileID: 3598977662591983862, guid: 943a2b74937799e47b63bab2125ad4c0, type: 3}
+    weight: 2
+    minCount: 1
+    maxCount: 2
+  rolls: 1
+  spawnOffset: {x: 0, y: 0.4, z: 0}
+  scatterRadius: 0.4
+  popSpeed: 2.5
+  markStolen: 1
+  floatLoot: 0
+  spillSound: {fileID: 8300000, guid: e51dda99bc0e2ac41b30375c9ccc7687, type: 3}
+--- !u!114 &4761218699723435259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dee99d084db0f142906f782c55b1947, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.Shatter
+  brokenPrefab: {fileID: 0}
+  burstEffect: {fileID: 6740738362298948346, guid: af9e7adeb73d8a845b522918c3b65f80, type: 3}
+  breakSound: {fileID: 8300000, guid: a01c1d590a8c1aa49aec13805dbd9638, type: 3}
+  brokenLifetime: 20
+  onBroken:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6988819170299052432}
+        m_TargetAssemblyTypeName: Rishi.TreasureMapDropper, Assembly-CSharp
+        m_MethodName: TryDrop
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3178350925502957375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51828e2b27c0d8e41a550a548984ba70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.StatReaction
+  stats: {fileID: 5064551343834317406}
+  statName: Durability
+  when: 0
+  threshold: 0
+  onlyOnce: 0
+  resetAfter: 0
+  resetValue: 0
+  onTriggered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4761218699723435259}
+        m_TargetAssemblyTypeName: Rishi.Shatter, Assembly-CSharp
+        m_MethodName: Break
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7319182387158371431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a399e9794a8d1b4bb100b00f18cf05d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.StatBars
+  stats: {fileID: 5064551343834317406}
+  onlyShow:
+  - Durability
+  heightAbove: 0.3
+  showDistance: 3.5
+  showAfterChange: 3
+  canvasScale: 0.0025
+--- !u!114 &6988819170299052432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7105336523553852545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e8df221f25da44089cd877922f0046, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.TreasureMapDropper
+  unlockId: treasure_maps
+  mapPrefab: {fileID: 3646803572256058108, guid: 28977bb07299f8a4d9bfad16aab5e702, type: 3}
+  moundPrefab: {fileID: 3483840992047763134, guid: c98e653175b5bfc479f0ee4fe7c64d90, type: 3}
+  burialRange: {x: 30, y: 90}
+  maxBurialDistance: 150
+--- !u!1001 &9092046035756139521
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8349063284809195891}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7058824
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.7058824
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.7058824
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+      propertyPath: m_Name
+      value: chest
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+--- !u!4 &8766211387937727466 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 964f3282777cb1c45bf3a41938b8c4f6, type: 3}
+  m_PrefabInstance: {fileID: 9092046035756139521}
+  m_PrefabAsset: {fileID: 0}
