@@ -14,9 +14,9 @@ namespace _Sharyq
 
         public UnityEvent onReturned;
 
-        XRGrabInteractable grab;
-        Rigidbody rb;
-        Coroutine returning;
+        private XRGrabInteractable grab;
+        private Rigidbody rb;
+        private Coroutine returning;
 
         private void Awake()
         {

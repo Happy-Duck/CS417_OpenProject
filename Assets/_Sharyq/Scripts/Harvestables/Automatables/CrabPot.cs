@@ -1,0 +1,90 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace _Sharyq
+{
+    public class CrabPot : PassiveCatcher
+    {
+        [Header("Water")]
+        [SerializeField] private float waterLevel = -6f;
+        [SerializeField] private float settleSpeed = 1.5f;
+        [SerializeField] private float horizontalDamping = 6f;
+        private readonly List<Collider> nonSpawnableAreas = new List<Collider>();
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            var objs = GameObject.FindGameObjectsWithTag("CrabPotNonSpawnable");
+            foreach (var item in objs)
+            {
+                nonSpawnableAreas.AddRange(item.GetComponents<BoxCollider>());
+            }
+
+            if (nonSpawnableAreas.Count == 0)
+                Debug.LogWarning($"{name}: no objects tagged 'CrabPotNonSpawnable' with a BoxCollider found.", this);
+        }
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            if (!hasBeenPlaced || isHeld || grab.isSelected) return;
+
+            MoveTowardsWaterLevel();
+        }
+
+        protected override string GetRandomFish()
+        {
+            switch (level)
+            {
+                case 1:
+                    return RollWeighted(("Crab", .80f), ("Shrimp", .20f));
+                case 2:
+                    return RollWeighted(("Crab", .60f), ("Scallop", .40f));
+                default:
+                    return RollWeighted(("Crab", .40f), ("Shrimp", .50f), ("Scallop", .10f));
+            }
+        }
+
+        protected override void SetHeld(bool held)
+        {
+            if (!held && IsInNonSpawnableArea())
+                return;
+
+            base.SetHeld(held);
+        }
+
+        private bool IsInNonSpawnableArea()
+        {
+            foreach (var area in nonSpawnableAreas)
+            {
+                if (area != null && area.enabled && IsInside(area, transform.position))
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool IsInside(Collider collider, Vector3 point)
+        {
+            Vector3 closest = collider.ClosestPoint(point);
+            return Vector3.Distance(point, closest) < Mathf.Epsilon;
+        }
+
+        private void MoveTowardsWaterLevel()
+        {
+            if (body != null && !body.isKinematic)
+            {
+                Vector3 v = body.linearVelocity;
+                v.y = 0f;
+                v = Vector3.MoveTowards(v, new Vector3(0f, 0f, 0f), horizontalDamping * Time.deltaTime);
+                body.linearVelocity = v;
+                body.angularVelocity = Vector3.zero;
+            }
+
+            Vector3 pos = transform.position;
+            if (Mathf.Approximately(pos.y, waterLevel)) return;
+
+            pos.y = Mathf.MoveTowards(pos.y, waterLevel, settleSpeed * Time.deltaTime);
+            transform.position = pos;
+        }
+    }
+}
