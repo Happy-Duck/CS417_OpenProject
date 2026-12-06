@@ -1,0 +1,1385 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2591604056546007717
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8766013170404721394}
+  - component: {fileID: 2621879395133364400}
+  m_Layer: 0
+  m_Name: Lantern Holster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8766013170404721394
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2591604056546007717}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2214688934018989605}
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2621879395133364400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2591604056546007717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328250e08b8482c4ea7fab64250ed582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.Holster
+  socket: {fileID: 3397689123952350742}
+  gear: {fileID: 8206272247818339313}
+  hipOffset: {x: -0.24, y: -0.6, z: 0.05}
+  returnDelay: 2.5
+  unlockId: wreck_isles
+  arriveEffect: {fileID: 4864509182062898425, guid: eafd976b323afb1468177ce7d28f73ee, type: 3}
+  arriveSound: {fileID: 8300000, guid: 06aff1b0b197035408a7ffe70de3b082, type: 3}
+  returnSound: {fileID: 8300000, guid: 3c5be720aa623f547ab9311e8a8353d7, type: 3}
+--- !u!1 &2728056262886781706
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5739620353937043572}
+  - component: {fileID: 1376020914236463089}
+  - component: {fileID: 5949735027996059914}
+  m_Layer: 0
+  m_Name: Player Nav Obstacle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5739620353937043572
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2728056262886781706}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!208 &1376020914236463089
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2728056262886781706}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.5, y: 0.5, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
+--- !u!114 &5949735027996059914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2728056262886781706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 826dd5b357ab4aa4a8a71883701b826d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.PlayerNavObstacle
+  headHeight: 1.6
+--- !u!1 &3099016952128154795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4580496129400115956}
+  m_Layer: 0
+  m_Name: Attach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4580496129400115956
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3099016952128154795}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2214688934018989605}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3137982437101653448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3241264506063653436}
+  - component: {fileID: 8797704151395372631}
+  m_Layer: 0
+  m_Name: Spyglass Holster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3241264506063653436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3137982437101653448}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3483970666402101430}
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8797704151395372631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3137982437101653448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328250e08b8482c4ea7fab64250ed582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.Holster
+  socket: {fileID: 15532959741687069}
+  gear: {fileID: 8405741508682860666}
+  hipOffset: {x: -0.15, y: -0.38, z: 0.18}
+  returnDelay: 2.5
+  unlockId: 
+  arriveEffect: {fileID: 0}
+  arriveSound: {fileID: 0}
+  returnSound: {fileID: 8300000, guid: 3c5be720aa623f547ab9311e8a8353d7, type: 3}
+--- !u!1 &3907483191997627941
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1405082347123010015}
+  m_Layer: 0
+  m_Name: Holster Attach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1405082347123010015
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3907483191997627941}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4140043079724333051}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3973969254976331619
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5835847406158695899}
+  - component: {fileID: 5955176287874178936}
+  - component: {fileID: 1519584174914942253}
+  - component: {fileID: 8217242137008339209}
+  m_Layer: 0
+  m_Name: Progression
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5835847406158695899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3973969254976331619}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5955176287874178936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3973969254976331619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecd6e8d104813e45a4d8d0a58c8efc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.ExplorationTracker
+  islandsExplored: {fileID: 11400000, guid: 7747e99701bdf074da3fbbbe08bf4fb9, type: 2}
+  villagersKilled: {fileID: 11400000, guid: f895514438759e24eb888b7d8b6be92b, type: 2}
+  animalsKilled: {fileID: 11400000, guid: d54edee17f02c7a4284f84ec4cfab86b, type: 2}
+  barrelsBroken: {fileID: 11400000, guid: b5ce1a8373b9b0c4bbf08c7cb3401b8f, type: 2}
+  wrecksLooted: {fileID: 11400000, guid: e4dc373805806164db08a30e9df50464, type: 2}
+  coconutsCollected: {fileID: 11400000, guid: 953ac5cc0ecfcba4e8b631654ba700ce, type: 2}
+  eggsCollected: {fileID: 11400000, guid: 1ca905f862968444c874d1b5720bc1b1, type: 2}
+  stallsRobbed: {fileID: 11400000, guid: 3fc52830c9430ef45a7c8dead4765081, type: 2}
+  treasuresFound: {fileID: 11400000, guid: 337b41db1cad486489f461ff862bf294, type: 2}
+  cleanDepartures: {fileID: 11400000, guid: 3b9f9dafe140e964797dfbf18ddc1735, type: 2}
+  ingredientsDiscovered: {fileID: 11400000, guid: 4673cc2ff88debe4b938a80941bd0545, type: 2}
+  longestShot: {fileID: 11400000, guid: 2eaddc25b04572e42a2b2e961a14e498, type: 2}
+  ingredients:
+  - {fileID: 11400000, guid: bc0fc81762aecd14a89bf366b2ce6eec, type: 2}
+  - {fileID: 11400000, guid: 4b56126cd0e8a0247959b7d4c6ce5971, type: 2}
+  - {fileID: 11400000, guid: e13db0e124abcd248852066a661c8f76, type: 2}
+  - {fileID: 11400000, guid: 2ece26d30fad9a5478e2e2c5d430ebb4, type: 2}
+  - {fileID: 11400000, guid: 4efee4903e8428340ab85ac59cac70fe, type: 2}
+  - {fileID: 11400000, guid: f40c4fd661d0b0443a973033b8ed3afc, type: 2}
+  - {fileID: 11400000, guid: 595dd3e2732423444a4dd19ed0ae6c4c, type: 2}
+  - {fileID: 11400000, guid: b797a5bdff0c74c42ab6d6e552064cb3, type: 2}
+  - {fileID: 11400000, guid: 35edba930deae944d96e84d65d0c6cfb, type: 2}
+  - {fileID: 11400000, guid: de07b7f2cd46f4b4b9c27a4319b6e501, type: 2}
+  - {fileID: 11400000, guid: 1ddc24e216b62be4b9cd91894cf6eed0, type: 2}
+  - {fileID: 11400000, guid: 0aeb2a265377e2741b8ae28fed89ba96, type: 2}
+  - {fileID: 11400000, guid: 7f4deb81c3774104e8b2e2251e67be58, type: 2}
+  - {fileID: 11400000, guid: 67e0a5b6d59589b4cb1cd38798925b27, type: 2}
+  - {fileID: 11400000, guid: b8ea1fc9e131c2948bf91d0e2583b6a1, type: 2}
+  - {fileID: 11400000, guid: 23bd9a0112ecf554fbae2146420a013a, type: 2}
+  - {fileID: 11400000, guid: c787532bb7453aa4fb1a637377fd2c2e, type: 2}
+  - {fileID: 11400000, guid: e2ab66f468a5e3947a8a3659f8da1a67, type: 2}
+  coconut: {fileID: 11400000, guid: f40c4fd661d0b0443a973033b8ed3afc, type: 2}
+  egg: {fileID: 11400000, guid: 1ddc24e216b62be4b9cd91894cf6eed0, type: 2}
+  edamame: {fileID: 11400000, guid: 0aeb2a265377e2741b8ae28fed89ba96, type: 2}
+  soySauce: {fileID: 11400000, guid: 4efee4903e8428340ab85ac59cac70fe, type: 2}
+--- !u!114 &1519584174914942253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3973969254976331619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04b05a4c94ed3924ea19ef95af0976f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.RishiProgression
+  thresholds:
+  - title: "A farming island! Pull crops by hand."
+    goal:
+      label: Explore islands
+      stat: {fileID: 11400000, guid: 7747e99701bdf074da3fbbbe08bf4fb9, type: 2}
+      resource: {fileID: 0}
+      target: 2
+    unlocks:
+    - farm_isles
+    revealText: 
+  - title: "Cows and pigs! Shoot them for meat."
+    goal:
+      label: Hunt animals
+      stat: {fileID: 11400000, guid: d54edee17f02c7a4284f84ec4cfab86b, type: 2}
+      resource: {fileID: 0}
+      target: 3
+    unlocks:
+    - livestock
+    revealText: 
+  - title: "A shipwreck! Shine your blacklight on it."
+    goal:
+      label: Smash rum barrels
+      stat: {fileID: 11400000, guid: b5ce1a8373b9b0c4bbf08c7cb3401b8f, type: 2}
+      resource: {fileID: 0}
+      target: 5
+    unlocks:
+    - wreck_isles
+    revealText: 
+  - title: "A village! Grab goods from the stalls."
+    goal:
+      label: Hoard doubloons
+      stat: {fileID: 0}
+      resource: {fileID: 11400000, guid: 7470456368aa34445a15d21f073d00cc, type: 2}
+      target: 30
+    unlocks:
+    - village_isles
+    revealText: 
+  - title: "A treasure map! Tilt it to see the X."
+    goal:
+      label: Explore islands
+      stat: {fileID: 11400000, guid: 7747e99701bdf074da3fbbbe08bf4fb9, type: 2}
+      resource: {fileID: 0}
+      target: 5
+    unlocks:
+    - treasure_maps
+    revealText: 
+  - title: "A terrace island! Pick its crops."
+    goal:
+      label: Finish days of service
+      stat: {fileID: 11400000, guid: 87140ee41c4d87549b9bd333e43cff03, type: 2}
+      resource: {fileID: 0}
+      target: 2
+    unlocks:
+    - terrace_isles
+    revealText: 
+  - title: "Rare goods! Grab them from the stalls."
+    goal:
+      label: Serve customers
+      stat: {fileID: 11400000, guid: dd3383c21c8cdcd4e90530f0ec792066, type: 2}
+      resource: {fileID: 0}
+      target: 15
+    unlocks:
+    - rare_goods
+    revealText: 
+  - title: "The far waters! Sail past the horizon."
+    goal:
+      label: Buy ship upgrades
+      stat: {fileID: 11400000, guid: e0bc8ee5babc7d24da4aa66ff7fbd6b8, type: 2}
+      resource: {fileID: 0}
+      target: 1
+    unlocks:
+    - far_waters
+    revealText: 
+  unlockSound: {fileID: 8300000, guid: 06aff1b0b197035408a7ffe70de3b082, type: 3}
+  revealLead: 2.5
+--- !u!114 &8217242137008339209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3973969254976331619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1724ce1d3701058439494d5f8a622bbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.RishiAchievements
+  achievements:
+  - name: Island Hopper
+    description: Explore 10 islands.
+    goal:
+      label: Islands
+      stat: {fileID: 11400000, guid: 7747e99701bdf074da3fbbbe08bf4fb9, type: 2}
+      resource: {fileID: 0}
+      target: 10
+    special: 
+  - name: X Marks the Spot
+    description: Dig up buried treasure.
+    goal:
+      label: Treasure
+      stat: {fileID: 11400000, guid: 337b41db1cad486489f461ff862bf294, type: 2}
+      resource: {fileID: 0}
+      target: 1
+    special: 
+  - name: Dread Pirate
+    description: Defeat 10 villagers.
+    goal:
+      label: Villagers
+      stat: {fileID: 11400000, guid: f895514438759e24eb888b7d8b6be92b, type: 2}
+      resource: {fileID: 0}
+      target: 10
+    special: 
+  - name: Butcher
+    description: Hunt 25 animals.
+    goal:
+      label: Animals
+      stat: {fileID: 11400000, guid: d54edee17f02c7a4284f84ec4cfab86b, type: 2}
+      resource: {fileID: 0}
+      target: 25
+    special: 
+  - name: Full Pantry
+    description: "Collect every island ingredient."
+    goal:
+      label: Ingredients
+      stat: {fileID: 11400000, guid: 4673cc2ff88debe4b938a80941bd0545, type: 2}
+      resource: {fileID: 0}
+      target: 18
+    special: 
+  - name: Rum Runner
+    description: Break 10 rum barrels.
+    goal:
+      label: Barrels
+      stat: {fileID: 11400000, guid: b5ce1a8373b9b0c4bbf08c7cb3401b8f, type: 2}
+      resource: {fileID: 0}
+      target: 10
+    special: 
+  - name: Honest Sailor
+    description: "Leave a village without stealing."
+    goal:
+      label: Clean departures
+      stat: {fileID: 11400000, guid: 3b9f9dafe140e964797dfbf18ddc1735, type: 2}
+      resource: {fileID: 0}
+      target: 1
+    special: 
+  - name: Bean Counter
+    description: "Collect edamame and soy sauce on one island."
+    goal:
+      label: Goal
+      stat: {fileID: 0}
+      resource: {fileID: 0}
+      target: 1
+    special: BeanCounter
+  - name: Wreck Diver
+    description: Plunder 3 shipwrecks.
+    goal:
+      label: Wrecks
+      stat: {fileID: 11400000, guid: e4dc373805806164db08a30e9df50464, type: 2}
+      resource: {fileID: 0}
+      target: 3
+    special: 
+  - name: Coconut Bonker
+    description: Collect 20 coconuts.
+    goal:
+      label: Coconuts
+      stat: {fileID: 11400000, guid: 953ac5cc0ecfcba4e8b631654ba700ce, type: 2}
+      resource: {fileID: 0}
+      target: 20
+    special: 
+  - name: Egg Hunter
+    description: Collect 10 eggs.
+    goal:
+      label: Eggs
+      stat: {fileID: 11400000, guid: 1ca905f862968444c874d1b5720bc1b1, type: 2}
+      resource: {fileID: 0}
+      target: 10
+    special: 
+  - name: Sticky Fingers
+    description: Rob 5 market stalls.
+    goal:
+      label: Stalls
+      stat: {fileID: 11400000, guid: 3fc52830c9430ef45a7c8dead4765081, type: 2}
+      resource: {fileID: 0}
+      target: 5
+    special: 
+  - name: Long Shot
+    description: "Hit something 30 m away."
+    goal:
+      label: Distance
+      stat: {fileID: 11400000, guid: 2eaddc25b04572e42a2b2e961a14e498, type: 2}
+      resource: {fileID: 0}
+      target: 30
+    special: 
+  sound: {fileID: 8300000, guid: 0b4bcb14477ad2c4cb4dad7b16fd8a55, type: 3}
+  checkInterval: 0.5
+--- !u!1 &4362580247029986622
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3616192434731941326}
+  - component: {fileID: 6097467790617940976}
+  - component: {fileID: 6675018857314258429}
+  - component: {fileID: 6501915964377918030}
+  - component: {fileID: 4125454364973162002}
+  m_Layer: 0
+  m_Name: Rishi Exploration
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3616192434731941326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -555.9, y: 0, z: -416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3586531199358416996}
+  - {fileID: 5835847406158695899}
+  - {fileID: 2747883806877605055}
+  - {fileID: 5030271530973251480}
+  - {fileID: 8766013170404721394}
+  - {fileID: 3241264506063653436}
+  - {fileID: 8648030463173800334}
+  - {fileID: 1751650607608197141}
+  - {fileID: 7290103434233444270}
+  - {fileID: 5739620353937043572}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6097467790617940976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dbdd16b167d39e4dae3d9992551e815, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.ShoreLimit
+  maxWadeDepth: 1.8
+  supportReach: 0.3
+  dropGrace: 0.5
+  rescueDepth: 6
+  maxStepBack: 30
+  teleportJump: 5
+--- !u!114 &6675018857314258429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e45d45bc104af84098a75a8340ff2a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.AmmoScrounge
+  ammo: {fileID: 11400000, guid: fab26d7434b836b43abef1f79aa33dbb, type: 2}
+  floor: 3
+  message: Scrounged a few musket balls.
+  sound: {fileID: 8300000, guid: 1f84a5d74521a8144be80ea4b1c649a5, type: 3}
+  messageSeconds: 3
+--- !u!114 &6501915964377918030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52da471c58118904a96a1d5f216225fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.Ambience
+  waves: {fileID: 8300000, guid: 6f6969115f505554cbe22eb3ca307e85, type: 3}
+  breeze: {fileID: 8300000, guid: c587ae4d9e9d10c42853221fb240b8cc, type: 3}
+  wavesAtSea: 0.6
+  wavesInland: 0.15
+  inlandFade: 60
+  breezeAtSea: 0.1
+  breezeAshore: 0.2
+  easeSeconds: 1
+--- !u!114 &4125454364973162002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718649241eb3f2c45b043d1a8186ccd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.ShipLink
+  ship: {fileID: 0}
+  helmStation: {fileID: 0}
+  autopilot: {fileID: 0}
+  shipSpeed: {fileID: 0}
+  groundReach: 1.5
+--- !u!1 &4503114122668019491
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5030271530973251480}
+  - component: {fileID: 246217095241498493}
+  m_Layer: 0
+  m_Name: Holster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5030271530973251480
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4503114122668019491}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4140043079724333051}
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &246217095241498493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4503114122668019491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328250e08b8482c4ea7fab64250ed582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.Holster
+  socket: {fileID: 4080392013996210602}
+  gear: {fileID: 7293450423682544202}
+  hipOffset: {x: 0.22, y: -0.6, z: 0.05}
+  returnDelay: 2.5
+  unlockId: 
+  arriveEffect: {fileID: 0}
+  arriveSound: {fileID: 0}
+  returnSound: {fileID: 8300000, guid: 3c5be720aa623f547ab9311e8a8353d7, type: 3}
+--- !u!1 &5200625190324889181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3483970666402101430}
+  - component: {fileID: 1182633358156653339}
+  - component: {fileID: 15532959741687069}
+  m_Layer: 0
+  m_Name: Socket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3483970666402101430
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5200625190324889181}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4121243823417969930}
+  m_Father: {fileID: 3241264506063653436}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1182633358156653339
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5200625190324889181}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.15
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &15532959741687069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5200625190324889181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eceed14534ca8545acb6dac5c7c3f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.GearSocket
+  m_InteractionManager: {fileID: 0}
+  m_InteractionLayers:
+    m_Bits: 4294967295
+  m_Handedness: 0
+  m_AttachTransform: {fileID: 4121243823417969930}
+  m_KeepSelectedTargetValid: 1
+  m_DisableVisualsWhenBlockedInGroup: 1
+  m_StartingSelectedInteractable: {fileID: 0}
+  m_StartingTargetFilter: {fileID: 0}
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_ShowInteractableHoverMeshes: 0
+  m_InteractableHoverMeshMaterial: {fileID: 0}
+  m_InteractableCantHoverMeshMaterial: {fileID: 0}
+  m_SocketActive: 1
+  m_InteractableHoverScale: 1
+  m_RecycleDelayTime: 1
+  m_HoverSocketSnapping: 0
+  m_SocketSnappingRadius: 0.1
+  m_SocketScaleMode: 0
+  m_FixedScale: {x: 1, y: 1, z: 1}
+  m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+  gearName: Spyglass
+--- !u!1 &5493125646630268503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3586531199358416996}
+  - component: {fileID: 3581428387495134419}
+  m_Layer: 0
+  m_Name: World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3586531199358416996
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5493125646630268503}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3581428387495134419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5493125646630268503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8581024b83fc5044fa2450d18d77312f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.WorldGenerator
+  seed: 0
+  home: {fileID: 0}
+  islandTypes:
+  - {fileID: 11400000, guid: 853d4e297ee68814ba7eb1e8b868229b, type: 2}
+  - {fileID: 11400000, guid: ff6d3bf6c9431774db1e6c7dbcdef5e8, type: 2}
+  - {fileID: 11400000, guid: f2c23cf161d10f2438cac5f41813fb69, type: 2}
+  - {fileID: 11400000, guid: fa2be6863db250f40aea50f40db3073c, type: 2}
+  - {fileID: 11400000, guid: e768bbbaedbd9534eafe25839c776668, type: 2}
+  rings:
+  - name: Near
+    innerRadius: 420
+    outerRadius: 1500
+    islandCount: 5
+    unlockId: 
+  - name: Far
+    innerRadius: 1700
+    outerRadius: 2700
+    islandCount: 8
+    unlockId: far_waters
+  minSpacing: 640
+  wrapSize: {x: 6600, y: 6600}
+  islandsParent: {fileID: 0}
+  decor: {fileID: 11400000, guid: 701c088d919b1f64b8d4dc19649d2764, type: 2}
+--- !u!1 &6878417236529692742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4121243823417969930}
+  m_Layer: 0
+  m_Name: Attach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4121243823417969930
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6878417236529692742}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5372996, y: 0, z: 0, w: 0.8433915}
+  m_LocalPosition: {x: 0, y: 0.0582993, z: 0.0051178}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3483970666402101430}
+  m_LocalEulerAnglesHint: {x: -65, y: 0, z: 0}
+--- !u!1 &7360233641410534052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2214688934018989605}
+  - component: {fileID: 4627513962112121719}
+  - component: {fileID: 3397689123952350742}
+  m_Layer: 0
+  m_Name: Socket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2214688934018989605
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7360233641410534052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4580496129400115956}
+  m_Father: {fileID: 8766013170404721394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &4627513962112121719
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7360233641410534052}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.15
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3397689123952350742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7360233641410534052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eceed14534ca8545acb6dac5c7c3f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.GearSocket
+  m_InteractionManager: {fileID: 0}
+  m_InteractionLayers:
+    m_Bits: 4294967295
+  m_Handedness: 0
+  m_AttachTransform: {fileID: 4580496129400115956}
+  m_KeepSelectedTargetValid: 1
+  m_DisableVisualsWhenBlockedInGroup: 1
+  m_StartingSelectedInteractable: {fileID: 0}
+  m_StartingTargetFilter: {fileID: 0}
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_ShowInteractableHoverMeshes: 0
+  m_InteractableHoverMeshMaterial: {fileID: 0}
+  m_InteractableCantHoverMeshMaterial: {fileID: 0}
+  m_SocketActive: 1
+  m_InteractableHoverScale: 1
+  m_RecycleDelayTime: 1
+  m_HoverSocketSnapping: 0
+  m_SocketSnappingRadius: 0.1
+  m_SocketScaleMode: 0
+  m_FixedScale: {x: 1, y: 1, z: 1}
+  m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+  gearName: Lantern
+--- !u!1 &8203436865609826326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2747883806877605055}
+  - component: {fileID: 4802005313590663697}
+  - component: {fileID: 5405938553073628291}
+  m_Layer: 0
+  m_Name: Sea Systems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2747883806877605055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8203436865609826326}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 555.9, y: 0, z: 416.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3616192434731941326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4802005313590663697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8203436865609826326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95637b1a6455b4946a633bfb3ab4a652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.DriftwoodSpawner
+  prefabs:
+  - {fileID: 8792556342424053895, guid: 847ec336e05ecba42994938235cd9b84, type: 3}
+  interval: {x: 15, y: 40}
+  distance: {x: 18, y: 45}
+  maxAlive: 4
+  driftSpeed: 0.5
+--- !u!114 &5405938553073628291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8203436865609826326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20e7e217b5158b04db4a058e3db36e58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.WorldWrap
+  ships:
+  - {fileID: 0}
+  carryRadius: 40
+  wrapPlayerAlone: 1
+--- !u!1 &9144329457771835506
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4140043079724333051}
+  - component: {fileID: 5048902780519416836}
+  - component: {fileID: 4080392013996210602}
+  m_Layer: 0
+  m_Name: Hip Socket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4140043079724333051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9144329457771835506}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1405082347123010015}
+  m_Father: {fileID: 5030271530973251480}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &5048902780519416836
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9144329457771835506}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.15
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4080392013996210602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9144329457771835506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eceed14534ca8545acb6dac5c7c3f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.GearSocket
+  m_InteractionManager: {fileID: 0}
+  m_InteractionLayers:
+    m_Bits: 4294967295
+  m_Handedness: 0
+  m_AttachTransform: {fileID: 1405082347123010015}
+  m_KeepSelectedTargetValid: 1
+  m_DisableVisualsWhenBlockedInGroup: 1
+  m_StartingSelectedInteractable: {fileID: 0}
+  m_StartingTargetFilter: {fileID: 0}
+  m_AutoFindParentInteractableInHierarchy: 0
+  m_ParentInteractableObject: {fileID: 0}
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_ShowInteractableHoverMeshes: 0
+  m_InteractableHoverMeshMaterial: {fileID: 0}
+  m_InteractableCantHoverMeshMaterial: {fileID: 0}
+  m_SocketActive: 1
+  m_InteractableHoverScale: 1
+  m_RecycleDelayTime: 1
+  m_HoverSocketSnapping: 0
+  m_SocketSnappingRadius: 0.1
+  m_SocketScaleMode: 0
+  m_FixedScale: {x: 1, y: 1, z: 1}
+  m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+  gearName: Pistol
+--- !u!1001 &1983177350576258056
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3616192434731941326}
+    m_Modifications:
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 555.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 416.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3387627064629104793, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+      propertyPath: m_Name
+      value: Blacklight Lantern
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+--- !u!4 &1751650607608197141 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 273230535439404061, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+  m_PrefabInstance: {fileID: 1983177350576258056}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8206272247818339313 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7667132532255195129, guid: 37ab2ffc1e69f934496dfd6cdcfea14c, type: 3}
+  m_PrefabInstance: {fileID: 1983177350576258056}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
+--- !u!1001 &6395127943585424810
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3616192434731941326}
+    m_Modifications:
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 555.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 416.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4491825736743919522, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+      propertyPath: m_Name
+      value: Spyglass
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+--- !u!4 &7290103434233444270 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4461845165421859332, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+  m_PrefabInstance: {fileID: 6395127943585424810}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8405741508682860666 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3199596044620475856, guid: 00e5300238bec8c458b20ee531d637ed, type: 3}
+  m_PrefabInstance: {fileID: 6395127943585424810}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
+--- !u!1001 &8427901344826316782
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3616192434731941326}
+    m_Modifications:
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 555.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 416.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6531154036355590557, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+      propertyPath: m_Name
+      value: Flintlock Pistol
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+--- !u!114 &7293450423682544202 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1279692010016335268, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+  m_PrefabInstance: {fileID: 8427901344826316782}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
+--- !u!4 &8648030463173800334 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 933954304301327968, guid: a02fd138ee27a7146937d6cfceefc85c, type: 3}
+  m_PrefabInstance: {fileID: 8427901344826316782}
+  m_PrefabAsset: {fileID: 0}

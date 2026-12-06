@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 912da2a2d2095944fa4d12139f901576, type: 3}
+  m_Name: Beach Isle
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.IslandTypeSO
+  displayName: Beach Isle
+  unlockId: 
+  weight: 1
+  islands:
+  - {fileID: 8763598388048857420, guid: 4f5f5a00f977f0a4f8eef0faa8efdc8e, type: 3}
+  - {fileID: 6102265192188628850, guid: a48e7cf360157024294bdfe2951b6f8a, type: 3}
+  - {fileID: 5468556377281571945, guid: 3d06109b74c3f744d96f35fab4115706, type: 3}
+  - {fileID: 2691719223336108538, guid: 1a641dbb94749a140ae29c9d2bc578b8, type: 3}
+  - {fileID: 5868175372295246350, guid: bda533d2c8b9ac74f95aba86f3e201a7, type: 3}
+  - {fileID: 7053552015540851459, guid: 3517d00531bc79e4792a3c19743faf53, type: 3}
+  - {fileID: 2170196687232469141, guid: a5e9aba1bf40e9b4aaaed7948ce6a310, type: 3}
+  patches:
+  - patchPrefab: {fileID: 1063800715216731179, guid: d4dfaeeadeea3104d9c65c5ba51cf3f0, type: 3}
+    weight: 3
+    required: 1
+    maxPerIsland: 6
+    unlockId: 
+  - patchPrefab: {fileID: 3221908456531153199, guid: 186af26d92651b64a8629c24ff2438d9, type: 3}
+    weight: 2
+    required: 0
+    maxPerIsland: 3
+    unlockId: 
+  - patchPrefab: {fileID: 3761504697089873174, guid: 2e8d2b4c287b6524c8d20ed2c1899759, type: 3}
+    weight: 2
+    required: 0
+    maxPerIsland: 3
+    unlockId: 
+  - patchPrefab: {fileID: 1814077062330985497, guid: 2fff7937abfe4e346886e62b6589b97e, type: 3}
+    weight: 0.5
+    required: 0
+    maxPerIsland: 1
+    unlockId: 
+  - patchPrefab: {fileID: 6762564286882867955, guid: efdd7e231f3a41a43b8daf0fa9b6187e, type: 3}
+    weight: 0.6
+    required: 0
+    maxPerIsland: 2
+    unlockId: 
+  minPatches: 7
+  maxPatches: 11
+  islandsAddedOnUnlock: 3
+  decorTrees: 1.35
+  decorPlants: 1.1
+  description: Palms, rum barrels and seaweed. Always around.
