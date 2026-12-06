@@ -98,7 +98,7 @@ namespace _Sharyq
         private void OnGrabbed(SelectEnterEventArgs args) => SetHeld(true);
         private void OnReleased(SelectExitEventArgs args) => SetHeld(grab.isSelected);
 
-        private void SetHeld(bool held)
+        protected virtual void SetHeld(bool held)
         {
             if (isHeld == held) return;
             isHeld = held;
