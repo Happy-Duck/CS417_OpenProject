@@ -44,9 +44,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0454485eb81f9ae44b5c7fc179caac9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.FishSpawner
-  fihhPrefabs: []
+  fihhPrefabs:
+  - {fileID: 8719575264018545102, guid: 3898f3c4187bef74cabcefe3721fd1bd, type: 3}
+  - {fileID: 9047647018622809869, guid: baa2677509cac24458293bff98e88bcd, type: 3}
+  - {fileID: 5652594895639669747, guid: 29548bbd77aa52440af4f1534eb1876d, type: 3}
+  - {fileID: 2728110988080456815, guid: 7a843ebacd49bc241b1f6b1cf9bcda86, type: 3}
   spawnRange: 10
   timeBetweenSpawns: 10
   timeVariance: 3
   maxFihh: 5
+  hookObj: {fileID: 0}
+  spawnThreshold: 2
   spawnEnabled: 1

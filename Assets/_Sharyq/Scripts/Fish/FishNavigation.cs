@@ -17,6 +17,9 @@ namespace _Sharyq
         [SerializeField, Range(0f, 1f)] private float hungerLevel = 0.5f;
         [SerializeField, Range(0f, 15f)] private float smellRange = 8f;
 
+        [Header("Effects")]
+        [SerializeField] private ParticleSystem catchTrail;
+
         public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
         public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
@@ -44,6 +47,9 @@ namespace _Sharyq
                 grab.selectEntered.AddListener(OnGrabbed);
                 grab.selectExited.AddListener(OnReleased);
             }
+
+            if (catchTrail != null)
+                catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         private void OnDestroy()
@@ -122,6 +128,9 @@ namespace _Sharyq
             if (!isHooked || isCaught) return;
             isCaught = true;
 
+            if (catchTrail != null)
+                catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+
             if (fishRb != null)
                 fishRb.isKinematic = true;
 
@@ -157,6 +166,9 @@ namespace _Sharyq
 
             transform.SetParent(hook, true);
             transform.position = hook.position;
+
+            if (catchTrail != null)
+                catchTrail.Play(true);
         }
     }
 }

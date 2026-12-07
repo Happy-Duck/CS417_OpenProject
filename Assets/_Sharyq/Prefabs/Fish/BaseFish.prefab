@@ -99,6 +99,7 @@ MonoBehaviour:
   biteDistance: 0.75
   hungerLevel: 0.5
   smellRange: 8
+  catchTrail: {fileID: 4856567009875099955, guid: 2acb18e5b18dbb34999643c69f4222f9, type: 3}
 --- !u!114 &6013300332815548852
 MonoBehaviour:
   m_ObjectHideFlags: 0
