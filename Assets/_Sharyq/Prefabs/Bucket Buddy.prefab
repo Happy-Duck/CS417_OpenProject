@@ -814,7 +814,12 @@ MonoBehaviour:
   timeBetweenSpawns: 15
   timeVariance: 3
   minTimeBetweenSpawns: 1
-  soundEffect: {fileID: 0}
+  soundEffect: {fileID: 8300000, guid: fe41e15534b29c749a07be5fdcf93651, type: 3}
+  catchVolume: 0.4
+  fullSoundEffect: {fileID: 8300000, guid: 3a11011dd66f03148b1e4909cf94a7b0, type: 3}
+  fullVolume: 0.5
+  levelUpSoundEffect: {fileID: 8300000, guid: 131fed9977041c646958b8d663b9a107, type: 3}
+  levelUpVolume: 0.6
   maxLevel: 5
   maxStorableFish: 10
   harvestRate: 2

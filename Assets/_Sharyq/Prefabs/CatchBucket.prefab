@@ -235,6 +235,10 @@ MonoBehaviour:
   resources: {fileID: 0}
   maxAmount: 10
   harvestRate: 2
+  soundEffect: {fileID: 8300000, guid: 8c045afdc64c429458f8654a9027c4ce, type: 3}
+  depositVolume: 0.4
+  fullSoundEffect: {fileID: 8300000, guid: 3a11011dd66f03148b1e4909cf94a7b0, type: 3}
+  fullVolume: 0.5
   fillDisplay: {fileID: 8452245622050992500}
   grab: {fileID: 6757614543739029180}
 --- !u!65 &2123745952924435323

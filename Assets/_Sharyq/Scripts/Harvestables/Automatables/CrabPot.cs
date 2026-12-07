@@ -13,6 +13,11 @@ namespace _Sharyq
         [Header("Effects")]
         [SerializeField] private ParticleSystem splashPrefab;
 
+        [Header("Audio")]
+        [SerializeField] private AudioClip splashClip;
+        [SerializeField, Range(0f, 1f)] private float splashVolume = 0.6f;
+        [SerializeField] private float splashPitchVariance = 0.08f;
+
         private readonly List<Collider> nonSpawnableAreas = new List<Collider>();
         private bool hasSplashed;
 
@@ -99,7 +104,25 @@ namespace _Sharyq
             {
                 hasSplashed = true;
                 SpawnSplash();
+                PlaySplashSound();
             }
+        }
+
+        private void PlaySplashSound()
+        {
+            if (splashClip == null) return;
+
+            GameObject sfx = new GameObject("SplashSfx");
+            sfx.transform.position = new Vector3(transform.position.x, waterLevel, transform.position.z);
+
+            AudioSource src = sfx.AddComponent<AudioSource>();
+            src.clip = splashClip;
+            src.volume = splashVolume;
+            src.pitch = 1f + Random.Range(-splashPitchVariance, splashPitchVariance);
+            src.spatialBlend = 1f;
+            src.Play();
+
+            Destroy(sfx, splashClip.length / Mathf.Max(0.01f, src.pitch) + 0.1f);
         }
 
         private void SpawnSplash()

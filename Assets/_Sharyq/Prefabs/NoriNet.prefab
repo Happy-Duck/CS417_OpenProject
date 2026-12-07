@@ -354,17 +354,25 @@ MonoBehaviour:
   timeBetweenSpawns: 10
   timeVariance: 1
   minTimeBetweenSpawns: 1
-  soundEffect: {fileID: 0}
+  soundEffect: {fileID: 8300000, guid: fe41e15534b29c749a07be5fdcf93651, type: 3}
+  catchVolume: 0.4
+  fullSoundEffect: {fileID: 8300000, guid: 3a11011dd66f03148b1e4909cf94a7b0, type: 3}
+  fullVolume: 0.5
+  levelUpSoundEffect: {fileID: 0}
+  levelUpVolume: 0.6
   maxLevel: 1
   maxStorableFish: 20
   harvestRate: 2
-  fishToLevelUp: 140000003200000064000000c8000000
+  fishToLevelUp: 
   fillDisplay: {fileID: 3617499898748705560}
   grab: {fileID: 7938663828259853887}
   waterLevel: -6
   settleSpeed: 1.5
   horizontalDamping: 6
   splashPrefab: {fileID: 4856567009875099955, guid: b38c08b0be6ab1f448a1639946ad4ebc, type: 3}
+  splashClip: {fileID: 8300000, guid: a9ae5a86cdcf4a548b82cfcf5a73e59d, type: 3}
+  splashVolume: 0.6
+  splashPitchVariance: 0.08
 --- !u!1 &3617499898748705560
 GameObject:
   m_ObjectHideFlags: 0

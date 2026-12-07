@@ -205,11 +205,11 @@ MonoBehaviour:
   bitePrefab: {fileID: 4856567009875099955, guid: 291a1c10b1bff044abdbb1ef4857cc90, type: 3}
   sfxSource: {fileID: 3186119908366876770}
   uiSource: {fileID: 3186119908366876770}
-  splashClip: {fileID: 0}
-  baitAttachClip: {fileID: 0}
-  biteClip: {fileID: 0}
-  successClip: {fileID: 0}
-  failClip: {fileID: 0}
+  splashClip: {fileID: 8300000, guid: a9ae5a86cdcf4a548b82cfcf5a73e59d, type: 3}
+  baitAttachClip: {fileID: 8300000, guid: 452e76762e6313b469193a264ea4e41c, type: 3}
+  biteClip: {fileID: 8300000, guid: f06cfd9f01238d04694d0a977592d9be, type: 3}
+  successClip: {fileID: 8300000, guid: 752d09c00846adf458fb34847d3b508e, type: 3}
+  failClip: {fileID: 8300000, guid: b7c2230fa1c7494498488a084d3ef012, type: 3}
 --- !u!114 &1506071310183437367
 MonoBehaviour:
   m_ObjectHideFlags: 0

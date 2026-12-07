@@ -318,7 +318,10 @@ namespace _Sharyq
         {
             Transform t = args.interactableObject.transform;
             if (t.GetComponent<Bait>() != null)
+            {
                 baitInHook = t.gameObject;
+                PlaySfx(baitAttachClip);
+            }
             else
                 interactor.interactionManager.SelectExit(interactor, args.interactableObject);
         }

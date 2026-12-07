@@ -25,6 +25,8 @@ namespace _Sharyq
         [SerializeField, Range(0f, 1f)] private float catchVolume = 0.4f;
         [SerializeField] private AudioClip fullSoundEffect;
         [SerializeField, Range(0f, 1f)] private float fullVolume = 0.5f;
+        [SerializeField] private AudioClip levelUpSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float levelUpVolume = 0.6f;
 
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
@@ -180,6 +182,8 @@ namespace _Sharyq
             {
                 _caughtThisLevel = 0;
                 BuddyLevel = level + 1;
+                if (levelUpSoundEffect != null)
+                    AudioSource.PlayClipAtPoint(levelUpSoundEffect, transform.position, levelUpVolume);
                 OnLevelUp?.Invoke(level);
             }
         }

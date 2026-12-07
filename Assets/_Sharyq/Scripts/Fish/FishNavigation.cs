@@ -20,6 +20,11 @@ namespace _Sharyq
         [Header("Effects")]
         [SerializeField] private ParticleSystem catchTrail;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource swimSource;
+        [SerializeField] private AudioClip swimClip;
+        [SerializeField, Range(0f, 1f)] private float swimVolume = 0.6f;
+
         public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
         public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
@@ -50,6 +55,8 @@ namespace _Sharyq
 
             if (catchTrail != null)
                 catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            if (swimSource == null) swimSource = GetComponent<AudioSource>();
         }
 
         private void OnDestroy()
@@ -131,6 +138,8 @@ namespace _Sharyq
             if (catchTrail != null)
                 catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
+            StopSwimSound();
+
             if (fishRb != null)
                 fishRb.isKinematic = true;
 
@@ -169,6 +178,25 @@ namespace _Sharyq
 
             if (catchTrail != null)
                 catchTrail.Play(true);
+
+            PlaySwimSound();
+        }
+
+        private void PlaySwimSound()
+        {
+            if (swimSource == null || swimClip == null) return;
+
+            swimSource.clip = swimClip;
+            swimSource.loop = true;
+            swimSource.volume = swimVolume;
+            swimSource.pitch = 1f + Random.Range(-0.05f, 0.05f);
+            swimSource.Play();
+        }
+
+        private void StopSwimSound()
+        {
+            if (swimSource != null && swimSource.isPlaying)
+                swimSource.Stop();
         }
     }
 }
