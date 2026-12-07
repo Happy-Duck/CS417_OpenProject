@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
+using System.Collections.Generic;
 
 namespace Osmond
 {
@@ -43,17 +44,24 @@ public class EOD_StatDisplay : MonoBehaviour
         //StartStatTicking(10000);
     }
 
-    public void StartStatTicking(Osmond.StatToDisplay[] stats)
+    public void StartStatTicking(List<Osmond.StatToDisplay> stats)
     {
         StartCoroutine(TickBoxText(stats));
     }
 
-    private IEnumerator TickBoxText(Osmond.StatToDisplay[] stats)
+    private IEnumerator TickBoxText(List<Osmond.StatToDisplay> stats)
     {
-        string completedText = "";
-        float durationPerStat = maxTickingDuration / stats.Length;
+        if (stats == null || stats.Count == 0)
+        {
+            TextBox.text = "";
+            FinishedTicking.Invoke();
+            yield break;
+        }
 
-        for (int i = 0; i < stats.Length; i++)
+        string completedText = "";
+        float durationPerStat = maxTickingDuration / stats.Count;
+
+        for (int i = 0; i < stats.Count; i++)
         {
             float currentAmount = 0f;
             string hexCode = ColorUtility.ToHtmlStringRGB(stats[i].color);
@@ -70,7 +78,7 @@ public class EOD_StatDisplay : MonoBehaviour
 
             completedText += $"<color=#{hexCode}>{Mathf.Round(stats[i].targetNum)}</color>";
 
-            if (i < stats.Length - 1)
+            if (i < stats.Count - 1)
             {
                 completedText += " / ";
             }

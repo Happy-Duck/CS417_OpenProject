@@ -63,11 +63,13 @@ public class Customer : MonoBehaviour
         spawner.served++;
 
         // leave the payment where the food was: one coin if it's 5 or less, otherwise a stack
-        int payment = price + Mathf.Max(0, (int)tip - irritation);
+        int current_tip = Mathf.Max(0, (int)tip - irritation);
+        int payment = price + current_tip;
         Coins prefab = payment <= 5 ? spawner.singleCoin : spawner.coinStack;
         Transform spot = seat.socket.attachTransform;
         Coins coins = Instantiate(prefab, spot.position, spot.rotation, spot);
         coins.value = payment;
+        coins.tips = current_tip;
         coins.dubloons = spawner.dubloons;
 
         Destroy(gameObject);
