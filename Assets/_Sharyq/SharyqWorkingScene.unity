@@ -667,35 +667,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[0].description
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[1].description
-      value: get a Perfect Catch on a fish; Unlocked Crabpots
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[2].description
-      value: catch 1 of every fish; Unlocked Bucket Buddy
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[6].description
-      value: catch the Secret Fish, The Eel! Unlocked Better Rod
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[7].description
-      value: fill the catches bucket to the max, go empty it; Unlocked Ability to
-        buy more buckets
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[1].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: 'achievements.Array.data[1].requiredAchievementsNames.Array.data[0]'
-      value: Every good game has a fishing minigame
-      objectReference: {fileID: 0}
     - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 79.29571
