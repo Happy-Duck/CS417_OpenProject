@@ -530,6 +530,8 @@ GameObject:
   - component: {fileID: 6675018857314258429}
   - component: {fileID: 6501915964377918030}
   - component: {fileID: 4125454364973162002}
+  - component: {fileID: 5101900879896216882}
+  - component: {fileID: 7091696355090284609}
   m_Layer: 0
   m_Name: Rishi Exploration
   m_TagString: Untagged
@@ -634,6 +636,45 @@ MonoBehaviour:
   autopilot: {fileID: 0}
   shipSpeed: {fileID: 0}
   groundReach: 1.5
+--- !u!114 &5101900879896216882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c9f61f2922faa747b2bb34815b7f026, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.SailingSea
+  ship: {fileID: 0}
+  replaces: {fileID: 0}
+  radius: 30
+  height: 40
+  draft: 2.5
+  minRegionArea: 2500
+  margin: 100
+  rebuildDelay: 0.3
+--- !u!114 &7091696355090284609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4362580247029986622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de680cdc5fc95124fa2bed897c0a2a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.IslandPorts
+  ports: []
+  showPiers: 1
+  deckHeight: 1.5
+  postHeight: 2.4
+  pierOffset: 20
+  pierOverlap: 3
+  berthReach: 300
 --- !u!1 &4503114122668019491
 GameObject:
   m_ObjectHideFlags: 0
