@@ -560,16 +560,56 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bdc4aa6b9236fb40a840702572252cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EOD_StatsController
-  StatDisplays:
-  - {fileID: 3321412323084197094}
-  - {fileID: 8401384171824055020}
-  - {fileID: 2680169665018028275}
-  - {fileID: 4260027548336670846}
-  - {fileID: 5420842799001094833}
-  - {fileID: 4271867885120433718}
-  - {fileID: 2886416002534932969}
-  DisplayTargetNumbers:
-  - 7941
+  gradeBox: {fileID: 6101852256957314991}
+  rowsToFill:
+  - statDisplay: {fileID: 3321412323084197094}
+    stats: []
+    type: 0
+  - statDisplay: {fileID: 8401384171824055020}
+    stats: []
+    type: 1
+  - statDisplay: {fileID: 2680169665018028275}
+    stats: []
+    type: 2
+  - statDisplay: {fileID: 4260027548336670846}
+    stats: []
+    type: 3
+  - statDisplay: {fileID: 5420842799001094833}
+    stats: []
+    type: 4
+  - statDisplay: {fileID: 4271867885120433718}
+    stats: []
+    type: 5
+  dayNightManager: {fileID: 0}
+  dubloons: {fileID: 0}
+  countCatches: {fileID: 0}
+  customerSpawner: {fileID: 0}
+  targetDoubloons: 100
+  targetFish: 10
+  targetDishes: 5
+  targetTips: 20
+  dubloonWeight: 25
+  fishWeight: 15
+  catchRankWeight: 20
+  dishWeight: 15
+  customersWeight: 15
+  tipsWeight: 10
+  gradeDistribution:
+  - minScore: 90
+    letter: S
+    color: {r: 0.98, g: 0.8, b: 0.082, a: 1}
+  - minScore: 75
+    letter: A
+    color: {r: 0.98, g: 0.8, b: 0.082, a: 1}
+  - minScore: 55
+    letter: B
+    color: {r: 0.231, g: 0.51, b: 0.965, a: 1}
+  - minScore: 40
+    letter: C
+    color: {r: 0.231, g: 0.51, b: 0.965, a: 1}
+  - minScore: 20
+    letter: D
+    color: {r: 0.278, g: 0.333, b: 0.412, a: 1}
 --- !u!1 &2020564098887227152
 GameObject:
   m_ObjectHideFlags: 0
