@@ -28,6 +28,10 @@ namespace _Sharyq
         [SerializeField] private InputActionReference castActionLeftHandAsset;
         [SerializeField] private InputActionProperty velocityLeftAction;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip castClip;
+        [SerializeField] private Vector2 castPitchRange = new Vector2(0.9f, 1.3f);
 
         [Header("Debug")]
         [SerializeField] private bool useDebugVelocity = false;
@@ -164,6 +168,15 @@ namespace _Sharyq
             worldVel = Vector3.ClampMagnitude(worldVel * castMultiplier, maxCastSpeed);
 
             Debug.Log($"Casted with Speed: {worldVel.magnitude:F2} u/s ({_swingSamples.Count} samples)");
+
+            float speed = worldVel.magnitude;
+            if (audioSource != null && castClip != null && speed > 0.01f)
+            {
+                float t = Mathf.Clamp01(speed / maxCastSpeed);
+                audioSource.pitch = Mathf.Lerp(castPitchRange.x, castPitchRange.y, t);
+                audioSource.PlayOneShot(castClip, Mathf.Lerp(0.5f, 1f, t));
+            }
+
             rope.Cast(worldVel);
             _swingSamples.Clear();
         }

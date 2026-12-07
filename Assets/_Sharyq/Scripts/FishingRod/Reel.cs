@@ -13,16 +13,23 @@ namespace _Sharyq
         [SerializeField] float metersPerDegree = 0.004f;
         [SerializeField] bool reelPositiveDirection = true;
 
+        [Header("Audio")]
+        [SerializeField] AudioSource audioSource;
+        [SerializeField] AudioClip clickClip;
+        [SerializeField] float degreesPerClick = 20f;
+
         public UnityEvent onReeledIn;
 
         private IXRSelectInteractor holder;
         private Vector3 prevDir;
+        private float clickAccum;
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
             holder = args.interactorObject;
             prevDir = HandDir();
+            clickAccum = 0f;
         }
 
         protected override void OnSelectExited(SelectExitEventArgs args)
@@ -49,6 +56,14 @@ namespace _Sharyq
             if (delta <= 0f) return;
 
             rope.ReelTo(rope.CurrentLength - delta * metersPerDegree);
+
+            clickAccum += delta;
+            if (clickClip != null && audioSource != null && clickAccum >= degreesPerClick)
+            {
+                clickAccum %= degreesPerClick;
+                audioSource.pitch = Random.Range(0.95f, 1.05f);
+                audioSource.PlayOneShot(clickClip, 0.7f);
+            }
 
             if (rope.IsHeld) onReeledIn?.Invoke();
         }

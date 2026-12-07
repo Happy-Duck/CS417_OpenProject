@@ -18,7 +18,12 @@ namespace _Sharyq
         [SerializeField] private FishingResources resources;
         [SerializeField] private int maxAmount = 10;
         [SerializeField] private float harvestRate = 2f;
+
+        [Header("Audio")]
         [SerializeField] private AudioClip soundEffect;
+        [SerializeField, Range(0f, 1f)] private float depositVolume = 0.4f;
+        [SerializeField] private AudioClip fullSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float fullVolume = 0.5f;
 
         [SerializeField] private GameObject fillDisplay;
         [SerializeField] private XRGrabInteractable grab;
@@ -114,11 +119,21 @@ namespace _Sharyq
                 filledBucketFirstTime = false;
                 am.CompleteAchievement("Put down the rod bro");
             }
-            if (soundEffect)
-                AudioSource.PlayClipAtPoint(soundEffect, transform.position);
+
+            PlayDepositSound();
 
             onDeposit.Invoke((float)amountInBucket / maxAmount);
             Destroy(fish.gameObject);
+        }
+
+        private void PlayDepositSound()
+        {
+            bool nowFull = amountInBucket >= maxAmount && fullSoundEffect != null;
+            AudioClip clip = nowFull ? fullSoundEffect : soundEffect;
+            float volume = nowFull ? fullVolume : depositVolume;
+
+            if (clip != null)
+                AudioSource.PlayClipAtPoint(clip, transform.position, volume);
         }
 
         public void Harvest()

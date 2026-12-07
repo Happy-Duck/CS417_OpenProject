@@ -19,7 +19,12 @@ namespace _Sharyq
         [SerializeField] protected float timeBetweenSpawns = 15f;
         [SerializeField] protected float timeVariance = 3f;
         [SerializeField] protected float minTimeBetweenSpawns = 1f;
+
+        [Header("Audio")]
         [SerializeField] private AudioClip soundEffect;
+        [SerializeField, Range(0f, 1f)] private float catchVolume = 0.4f;
+        [SerializeField] private AudioClip fullSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float fullVolume = 0.5f;
 
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
@@ -145,10 +150,19 @@ namespace _Sharyq
             resource.Value += 1;
             storedFish++;
             RegisterCatch();
-            if (soundEffect)
-                AudioSource.PlayClipAtPoint(soundEffect, transform.position);
+            PlayCatchSound();
 
             OnFishCaught?.Invoke(storedFish / (float)maxStorableFish);
+        }
+
+        private void PlayCatchSound()
+        {
+            bool nowFull = storedFish >= maxStorableFish && fullSoundEffect != null;
+            AudioClip clip = nowFull ? fullSoundEffect : soundEffect;
+            float volume = nowFull ? fullVolume : catchVolume;
+
+            if (clip != null)
+                AudioSource.PlayClipAtPoint(clip, transform.position, volume);
         }
 
         private void RegisterCatch()

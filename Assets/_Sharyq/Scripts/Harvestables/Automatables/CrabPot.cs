@@ -9,7 +9,12 @@ namespace _Sharyq
         [SerializeField] private float waterLevel = -6f;
         [SerializeField] private float settleSpeed = 1.5f;
         [SerializeField] private float horizontalDamping = 6f;
+
+        [Header("Effects")]
+        [SerializeField] private ParticleSystem splashPrefab;
+
         private readonly List<Collider> nonSpawnableAreas = new List<Collider>();
+        private bool hasSplashed;
 
         protected override void Awake()
         {
@@ -51,6 +56,9 @@ namespace _Sharyq
             if (!held && IsInNonSpawnableArea())
                 return;
 
+            if (held)
+                hasSplashed = false;
+
             base.SetHeld(held);
         }
 
@@ -86,6 +94,24 @@ namespace _Sharyq
 
             pos.y = Mathf.MoveTowards(pos.y, waterLevel, settleSpeed * Time.deltaTime);
             transform.position = pos;
+
+            if (!hasSplashed && Mathf.Approximately(pos.y, waterLevel))
+            {
+                hasSplashed = true;
+                SpawnSplash();
+            }
+        }
+
+        private void SpawnSplash()
+        {
+            if (splashPrefab == null) return;
+
+            Vector3 pos = new Vector3(transform.position.x, waterLevel, transform.position.z);
+            ParticleSystem fx = Instantiate(splashPrefab, pos, Quaternion.identity);
+            fx.Play();
+
+            var main = fx.main;
+            Destroy(fx.gameObject, main.duration + main.startLifetime.constantMax);
         }
     }
 }

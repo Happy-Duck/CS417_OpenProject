@@ -364,6 +364,7 @@ MonoBehaviour:
   waterLevel: -6
   settleSpeed: 1.5
   horizontalDamping: 6
+  splashPrefab: {fileID: 4856567009875099955, guid: b38c08b0be6ab1f448a1639946ad4ebc, type: 3}
 --- !u!1 &3617499898748705560
 GameObject:
   m_ObjectHideFlags: 0
