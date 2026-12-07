@@ -30,6 +30,8 @@ namespace _Sharyq
         private Coroutine harvestRoutine;
         private readonly List<Collider> solidColliders = new List<Collider>();
         private readonly List<LayerMask> originalExcludes = new List<LayerMask>();
+        private AchievementsManager am = AchievementsManager.Instance;
+        private bool filledBucketFirstTime = true;
 
         private void Awake()
         {
@@ -105,6 +107,11 @@ namespace _Sharyq
 
             resource.Add(accepted);
             amountInBucket += accepted;
+            if (amountInBucket == maxAmount && filledBucketFirstTime)
+            {
+                filledBucketFirstTime = false;
+                am.CompleteAchievement("Put down the rod bro");
+            }
             if (soundEffect)
                 AudioSource.PlayClipAtPoint(soundEffect, transform.position);
 

@@ -34,6 +34,7 @@ namespace _Sharyq
 
         protected override string GetRandomFish()
         {
+            // Case is Determined by Level of the item, Upgrading Not Implemented yet
             switch (level)
             {
                 case 1:

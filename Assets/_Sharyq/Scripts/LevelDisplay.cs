@@ -4,8 +4,8 @@ using TMPro;
 namespace _Sharyq {
     public class LevelDisplay : MonoBehaviour
     {
-        [SerializeField]
-        private TMP_Text text;
+        [SerializeField] private TMP_Text text;
+        [SerializeField] private AudioClip levelUpSound;
 
         private void Awake()
         {
@@ -16,6 +16,9 @@ namespace _Sharyq {
         {
             if (!text.enabled) text.enabled = true;
             text.text = "Level " + level;
+
+            if (levelUpSound)
+                AudioSource.PlayClipAtPoint(levelUpSound, transform.position);
         }
     }
 }

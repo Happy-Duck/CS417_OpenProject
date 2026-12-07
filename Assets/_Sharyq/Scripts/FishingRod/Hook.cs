@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using Shared;
 
 namespace _Sharyq
 {
@@ -47,6 +48,12 @@ namespace _Sharyq
         private float baseYaw;
         private float referenceRodYaw;
         private float steerOffset;
+        private AchievementsManager am = AchievementsManager.Instance;
+
+        //achievements
+        private bool firstCatch = true;
+        private bool firstPerfectCatch = true;
+        private bool firstSecretCatch = true;
 
         public bool CanFishAttach => baitInHook != null && inWater;
 
@@ -130,6 +137,17 @@ namespace _Sharyq
                         failed = true;
                         failedFish = catchResource.gameObject;
                     }
+                    else if (rank == CatchRank.Perfect && firstPerfectCatch)
+                    {
+                        firstPerfectCatch = false;
+                        am.CompleteAchievement("Bass Pro Shop");
+                    }
+
+                    if (firstSecretCatch && rank != CatchRank.Failure && catchResource.GetResource() == "Secret")
+                    {
+                        firstSecretCatch = false;
+                        am.CompleteAchievement("Should I feed this to the customers");
+                    }
                 }
 
                 if (failed)
@@ -140,6 +158,12 @@ namespace _Sharyq
                 {
                     landedFish = Fish.gameObject;
                     Fish.OnCaught();
+                    if (firstCatch)
+                    {
+                        firstCatch = false;
+                        am.CompleteAchievement("Every good game has a fishing minigame");
+                    }
+                        
                 }
 
                 Fish = null;
