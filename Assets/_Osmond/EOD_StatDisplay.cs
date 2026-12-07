@@ -4,6 +4,17 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
 
+namespace Osmond
+{
+    [System.Serializable]
+    public struct StatToDisplay
+    {
+        public float targetNum;
+        public Color color;
+    }
+}
+
+
 public class EOD_StatDisplay : MonoBehaviour
 {
     public UnityEvent FinishedTicking;
@@ -20,10 +31,6 @@ public class EOD_StatDisplay : MonoBehaviour
     [SerializeField]
     private float maxTickingDuration = 5f;
 
-    private float currentAmount = 0;
-    private float TargetNumber = 0;
-    //private float amountPerTick = 0;
-
     private void Start()
     {
         // Goal: Display 10k Doubloons in 2.5 seconds
@@ -36,23 +43,41 @@ public class EOD_StatDisplay : MonoBehaviour
         //StartStatTicking(10000);
     }
 
-    public void StartStatTicking(float targetNumber)
+    public void StartStatTicking(Osmond.StatToDisplay[] stats)
     {
-        TargetNumber = targetNumber;
-        float amountPerTick = TargetNumber / (maxTickingDuration / secondTickDelay);
-        StartCoroutine(TickBoxText(secondTickDelay, amountPerTick));
+        StartCoroutine(TickBoxText(stats));
     }
 
-    private IEnumerator TickBoxText(float secondDelay, float amountPerTick)
+    private IEnumerator TickBoxText(Osmond.StatToDisplay[] stats)
     {
-        while (currentAmount < TargetNumber)
+        string completedText = "";
+        float durationPerStat = maxTickingDuration / stats.Length;
+
+        for (int i = 0; i < stats.Length; i++)
         {
-            currentAmount += amountPerTick;
-            TextBox.text = Mathf.Round(currentAmount).ToString();
-            yield return new WaitForSeconds(secondDelay);
+            float currentAmount = 0f;
+            string hexCode = ColorUtility.ToHtmlStringRGB(stats[i].color);
+            float amountPerTick = (stats[i].targetNum / (durationPerStat / secondTickDelay));
+
+            do
+            {
+                currentAmount += amountPerTick;
+                currentAmount = Mathf.Clamp(currentAmount, 0f, stats[i].targetNum);
+                TextBox.text = $"{completedText}<color=#{hexCode}>{Mathf.Round(currentAmount)}</color>";
+                yield return new WaitForSeconds(secondTickDelay);
+            }
+            while (currentAmount < stats[i].targetNum);
+
+            completedText += $"<color=#{hexCode}>{Mathf.Round(stats[i].targetNum)}</color>";
+
+            if (i < stats.Length - 1)
+            {
+                completedText += " / ";
+            }
+
+            TextBox.text = completedText;
         }
 
         FinishedTicking.Invoke();
-        yield return null;
     }
 }
