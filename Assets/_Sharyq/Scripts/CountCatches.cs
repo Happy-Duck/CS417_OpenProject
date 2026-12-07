@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Osmond;
 
 namespace _Sharyq {
     public class CountCatches : MonoBehaviour
@@ -7,7 +8,7 @@ namespace _Sharyq {
         [SerializeField]
         private Hook hook;
 
-        private Dictionary<string, int> caughtFish = new Dictionary<string, int>();
+        private Dictionary<FishType, Osmond.FishStats> caughtFish = new Dictionary<FishType, Osmond.FishStats>();
 
         private void OnEnable()
         {
@@ -25,24 +26,61 @@ namespace _Sharyq {
 
         private void ChangeFishCaught(FishResource fihh, CatchRank catchRank, float time)
         {
-            string key = fihh.GetResource();
-            caughtFish.TryGetValue(key, out int count);
-            caughtFish[key] = count + 1;
+            if (!caughtFish.TryGetValue(fihh.FishType, out Osmond.FishStats stats))
+            {
+                stats = new Osmond.FishStats();
+                caughtFish[fihh.FishType] = stats;
+            }
+            stats.AddCount(catchRank);
         }
 
-        private int GetFishAmount(string fishType) => caughtFish.TryGetValue(fishType, out int n) ? n : 0;
+        private int GetFishAmount(FishType fishType)
+        {
+            if (!caughtFish.TryGetValue(fishType, out Osmond.FishStats stats)) return 0;
+            return stats.perfectCount + stats.goodCount;
+        }
 
-        private int GetTotalFish()
+        public int GetTotalFish()
         {
             int total = 0;
-            foreach (var fish in caughtFish)
-                total += fish.Value;
+            foreach (var pair in caughtFish)
+                total += (pair.Value.perfectCount + pair.Value.goodCount);
             return total;
         }
 
-        private void ResetCounts()
+        public Dictionary<CatchRank, int> GetCatchRanks(FishType fihhType)
         {
-            caughtFish = new Dictionary<string, int>(); 
+            Osmond.FishStats stats = caughtFish.GetValueOrDefault<FishType, Osmond.FishStats>(fihhType, new Osmond.FishStats());
+            
+            return new Dictionary<CatchRank, int>
+            {
+                { CatchRank.Perfect, stats.perfectCount },
+                { CatchRank.Good,    stats.goodCount  },
+                { CatchRank.Failure, stats.failCount  } 
+            };
+        }
+
+        public Dictionary<CatchRank, int> GetTotalCatchRanks()
+        {
+            int perfectCount = 0, goodCount = 0, failCount = 0;
+            foreach (var pair in caughtFish)
+            {
+                perfectCount += pair.Value.perfectCount;
+                goodCount += pair.Value.goodCount;
+                failCount += pair.Value.failCount;
+            }
+
+            return new Dictionary<CatchRank, int>
+            {
+                { CatchRank.Perfect, perfectCount },
+                { CatchRank.Good,    goodCount    },
+                { CatchRank.Failure, failCount    }
+            };
+        }
+
+        public void ResetCounts()
+        {
+            caughtFish = new Dictionary<FishType, Osmond.FishStats>(); 
         }
     }
 }

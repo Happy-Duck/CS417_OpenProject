@@ -6,11 +6,12 @@ public class Coins : XRSimpleInteractable
 {
     public int value;
     public Dubloons dubloons;
+    public int tips;
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
         base.OnSelectEntered(args);
-        dubloons.Add(value);
+        dubloons.Add(value, tips);
         Destroy(gameObject);
     }
 }
