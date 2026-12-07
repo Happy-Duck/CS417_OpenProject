@@ -1527,6 +1527,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 268708671}
     - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: boatYaw
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
       propertyPath: shipSpeed
       value: 
       objectReference: {fileID: 11400000, guid: 99108ae7af627654e93f2dfaf573d04b, type: 2}
@@ -1534,6 +1538,18 @@ PrefabInstance:
       propertyPath: helmStation
       value: 
       objectReference: {fileID: 1905627736}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: boatPosition.x
+      value: -3.499959
+      objectReference: {fileID: 0}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: boatPosition.y
+      value: 10.253694
+      objectReference: {fileID: 0}
+    - target: {fileID: 4125454364973162002, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
+      propertyPath: boatPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4362580247029986622, guid: 40c534b05339b2e4ea9fdbdb5ac44a7f, type: 3}
       propertyPath: m_Name
       value: Rishi Exploration

@@ -636,6 +636,10 @@ MonoBehaviour:
   autopilot: {fileID: 0}
   shipSpeed: {fileID: 0}
   groundReach: 1.5
+  boat: {fileID: 3243842983061017079, guid: 6cc61214336c4a34d8435ba8ef934f56, type: 3}
+  boatPosition: {x: -1.6, y: 5.8, z: -12.5}
+  boatYaw: 90
+  rowReach: 120
 --- !u!114 &5101900879896216882
 MonoBehaviour:
   m_ObjectHideFlags: 0
