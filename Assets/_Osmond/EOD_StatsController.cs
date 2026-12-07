@@ -56,7 +56,7 @@ public class EOD_StatsController : MonoBehaviour
     {
         for (int i = 0; i < rowsToFill.Length; i++)
         {
-            Osmond.StatToDisplay displayInfo = new Osmond.StatToDisplay;
+            Osmond.StatToDisplay displayInfo = new Osmond.StatToDisplay();
             switch (i)
             {
                 case 0:

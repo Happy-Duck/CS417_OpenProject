@@ -2000,6 +2000,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CatchBucket
       objectReference: {fileID: 0}
+    - target: {fileID: 8452245622050992500, guid: 7c27c3d282dcf1d4e9630f45d717eb15, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2085,14 +2089,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1814007183908482005, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2235210058024084580}
   m_SourcePrefab: {fileID: 100100000, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
 --- !u!114 &787519690492605539 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8832616808239933070, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
   m_PrefabInstance: {fileID: 8105941448788464365}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 7589325275481635128}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4222a861dccd6214ea83deb08284384f, type: 3}
@@ -2103,7 +2110,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7336929339858707264, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
   m_PrefabInstance: {fileID: 8105941448788464365}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 7589325275481635128}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5b2930150276425c82ff4a0de7431631, type: 3}
@@ -2114,6 +2121,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2490811876000512905, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
   m_PrefabInstance: {fileID: 8105941448788464365}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7589325275481635128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1814007183908482005, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
+  m_PrefabInstance: {fileID: 8105941448788464365}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2235210058024084580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7589325275481635128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7dbdbadcee2854eb743ea728c9ed7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialPopup
+  title: 'Getting Started: Fishing'
+  message: 
+  pages:
+  - 'To get Started with fishing, First you need to grab the rod, and then grab bait
+    from your tackle box!
+
+
+    Once you have done that, attach the bait to the hook
+    at the end of the rod and to cast, swing your arm and then press the trigger
+    to release!'
+  - To catch a fish wait for a fish to get interest(having your hook near the fish
+    helps) and once the fish attaches start reeling before you run out of time. Once
+    you catch the fish, grab it off the hook and place it in the bucket.
+  id: 2141
+  triggerMode: 0
+  showDistance: 8
+  requireConfirm: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.4, z: 0}
+  characterSize: 0.008
+  onlyWhenPlaced: 0
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.82, b: 0.2, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 32
+    nextLabel: Next
+    confirmLabel: Got it
+  onConfirmed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &7888533997639308035 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2091822163937247726, guid: e7429e52852fd044e8dc30ff64ab0b30, type: 3}
