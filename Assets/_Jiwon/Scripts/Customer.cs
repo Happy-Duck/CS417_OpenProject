@@ -12,6 +12,7 @@ public class Customer : MonoBehaviour
     public float waitPostOrder;
     public float tip;
     public Mood mood;
+    public Mood startingMood; // to check if their mood got worse
     public int irritation;
     public string order;
     public int price; // cost of the plate they ordered
@@ -25,6 +26,22 @@ public class Customer : MonoBehaviour
     private bool seated;
     private bool served;
     private Alyssa.Plate servedPlate;
+    private Alyssa.Plate checkedPlate; 
+    private Alyssa.DishData checkedDish;
+
+    private static string[] wrongOrderLines =
+    {
+        "This isn't what I ordered! I ordered {0}!",
+        "I think I ordered {0}, not this...",
+        "Hey... Um... I think this is the wrong order.... Sorry...",
+        "I'm allergic to this! I ordered {0}!",
+        "Ew, what is this?",
+        "I think this is for someone else. I ordered {0}.",
+        "Can you use your brain? I didn't order this!",
+        "Bro, you're trolling me right? I didn't get this!",
+        "Is this for me? Are you sure? I ordered {0}!",
+        "Did the chef fall asleep? I asked for {0}!",
+    };
 
     private void Awake()
     {
@@ -41,33 +58,61 @@ public class Customer : MonoBehaviour
     private void Update()
     {
         // once seated, wait for a finished plate in the socket in front of them
-        if (!seated || served || !seat.socket.hasSelection) return;
+        if (!seated || served) return;
+        if (!seat.socket.hasSelection)
+        {
+            checkedPlate = null;
+            return;
+        }
 
         Alyssa.Plate plate = seat.socket.firstInteractableSelected.transform.GetComponent<Alyssa.Plate>();
 
-        // Dish is only set once the plate is complete
-        if (plate.Dish == null || !plate.Dish.name.StartsWith(order)) return;
+        if (plate == checkedPlate && plate.Dish == checkedDish) return;
+        checkedPlate = plate;
+        checkedDish = plate.Dish;
 
-        // right food: remove the bubble, stop the patience timers, and leave in 1.5 seconds
+        // set once the plate is complete
+        if (plate.Dish == null)
+        {
+            Complain("Hey! This isn't a full plate!");
+            return;
+        }
+        if (!plate.Dish.name.StartsWith(order))
+        {
+            string line = wrongOrderLines[Random.Range(0, wrongOrderLines.Length)];
+            Complain(string.Format(line, order));
+            return;
+        }
+
         served = true;
         servedPlate = plate;
         orderBubble.Dismiss();
+        PlaySound(spawner.happySound);
+        seat.socket.GetComponent<Alyssa.ParticleBurst>().Play();
         CancelInvoke();
         Invoke(nameof(Leave), 1.5f);
     }
 
     private void Leave()
     {
-        Destroy(servedPlate.gameObject); // the food pieces are children of the plate, so they go too
+        Destroy(servedPlate.gameObject); 
         seat.isTaken = false;
         spawner.served++;
 
-        // leave the payment where the food was: one coin if it's 5 or less, otherwise a stack
-        int payment = price + Mathf.Max(0, (int)tip - irritation);
-        Coins prefab = payment <= 5 ? spawner.singleCoin : spawner.coinStack;
+        int tipAmount = Mathf.Max(0, (int)tip - irritation);
+        int combo = spawner.AddToCombo(mood == startingMood);
+        int payment = price + tipAmount + combo;
+
+        string dish = order.Substring(order.LastIndexOf(' ') + 1);
+        string breakdown = "+" + price + " " + dish;
+        if (tipAmount > 0) breakdown += "\n+" + tipAmount + " Tip";
+        if (combo > 0) breakdown += "\n+" + combo + " Combo";
+
+        Coins prefab = payment <= 8 ? spawner.singleCoin : spawner.coinStack;
         Transform spot = seat.socket.attachTransform;
         Coins coins = Instantiate(prefab, spot.position, spot.rotation, spot);
         coins.value = payment;
+        coins.breakdown = breakdown;
         coins.dubloons = spawner.dubloons;
 
         Destroy(gameObject);
@@ -120,7 +165,14 @@ public class Customer : MonoBehaviour
         transform.rotation = seat.rotation;
 
         ShowOrderBubble();
+        PlaySound(spawner.orderSound);
         seated = true;
+
+        if (!spawner.tutorialShown)
+        {
+            spawner.tutorialShown = true;
+            ShowTutorial();
+        }
 
         // seated: start counting down waitPostOrder once per second
         InvokeRepeating(nameof(TickWaitPostOrder), 1f, 1f);
@@ -144,7 +196,38 @@ public class Customer : MonoBehaviour
         if (irritation >= 5) mood = Mood.Bad;
         else if (irritation >= 3) mood = Mood.Neutral;
 
-        if (BubbleColor() != oldColor) ShowOrderBubble(); // redraw it in the new color
+        if (BubbleColor() == oldColor) return;
+        ShowOrderBubble(); // redraw it in the new color
+
+        if (irritation >= 6) PlaySound(spawner.angrySound);
+        else if (mood == Mood.Bad) PlaySound(spawner.annoyedSound);
+        else PlaySound(spawner.neutralSound);
+    }
+
+    // order tutorial first, then the serving one once it's confirmed
+    private void ShowTutorial()
+    {
+        Vector3 side = Vector3.ProjectOnPlane(Camera.main.transform.right, Vector3.up).normalized * -0.9f;
+        Alyssa.TutorialPanel.Create("Tutorial", new[] { "Read the order." }, transform, bubbleOffset + side,
+            true, 0f, 0.008f, new Alyssa.TutorialPanel.PanelStyle(), confirmed =>
+                Alyssa.TutorialPanel.Create("Tutorial", new[] { "Place the correct item in front of the customer." }, seat.socket.transform,
+                    new Vector3(0f, 0.4f, 0f), true, 0f, 0.008f, new Alyssa.TutorialPanel.PanelStyle(), null));
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (clip) AudioSource.PlayClipAtPoint(clip, transform.position);
+    }
+
+    // show a complaint in place of the order bubble, then bring the order back
+    private void Complain(string message)
+    {
+        if (orderBubble) orderBubble.Dismiss(true);
+        orderBubble = Alyssa.TutorialPanel.Create("Complaint", new[] { message }, transform, bubbleOffset,
+            false, 0f, 0.008f, Alyssa.TutorialPanel.PanelStyle.Warning(), null);
+
+        CancelInvoke(nameof(ShowOrderBubble));
+        Invoke(nameof(ShowOrderBubble), 3f);
     }
 
     private void ShowOrderBubble()

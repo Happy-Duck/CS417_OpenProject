@@ -10,7 +10,7 @@ public class QueuedCustomer
     public float tip;
     public Mood startingMood;
     public int irritation;
-    public string order;        // e.g. "Salmon Sashimi", empty if they want nothing that's available
+    public string order;        
     public int orderKind = -1;  // 0 = nigiri, 1 = sashimi, 2 = roll, -1 = nothing
     public int orderFish;       // fish index, same as in FoodTracker
 
@@ -103,6 +103,13 @@ public class CustomerSpawner : MonoBehaviour
     public Coins singleCoin;
     public Coins coinStack;
 
+    // customer sounds
+    public AudioClip orderSound;
+    public AudioClip happySound;
+    public AudioClip neutralSound;
+    public AudioClip annoyedSound;
+    public AudioClip angrySound;
+
     // cost of a plate in dubloons. index: 0 = nigiri, 1 = sashimi, 2 = rolls
     public int[] prices = { 8, 5, 10 };
 
@@ -116,11 +123,22 @@ public class CustomerSpawner : MonoBehaviour
     public int served;
     public int left;
 
+    // every 3 serves in a row where the mood didn't get worse adds 1 to the streak
+    public int comboServes;
+    public int comboStreak;
+    public int maxComboStreak = 5;
+    public int comboBonus = 2; // extra dubloons per streak
+
+    public bool tutorialShown; 
+
+    public Transform bellPopupSpot;
+    private Alyssa.TutorialPanel bellError;
+
     private void Start()
     {
         bell.Rung += OnBellRung;
 
-        int startingCustomers = Random.Range(1, 4); // 1 to 3
+        int startingCustomers = Random.Range(1, 5); // 1 to 3
         for (int i = 0; i < startingCustomers; i++) AddToQueue();
 
         Invoke(nameof(SpawnLoop), Random.Range(minSpawnInterval, maxSpawnInterval));
@@ -174,12 +192,14 @@ public class CustomerSpawner : MonoBehaviour
     {
         if (queue.Count == 0) // if no customers in line
         {
+            ShowBellError("No customers to call");
             return;
         }
 
         CustomerSeat seat = System.Array.Find(seats, s => !s.isTaken);
         if (seat == null) // if no seats avail
         {
+            ShowBellError("No seats to sit customers");
             return;
         }
 
@@ -205,6 +225,7 @@ public class CustomerSpawner : MonoBehaviour
         customer.waitPostOrder = next.waitPostOrder;
         customer.tip = next.tip;
         customer.mood = next.startingMood;
+        customer.startingMood = next.startingMood;
         customer.irritation = next.irritation;
         customer.order = next.order;
         customer.price = prices[next.orderKind];
@@ -212,8 +233,30 @@ public class CustomerSpawner : MonoBehaviour
         customer.GoToSeat(routeToKitchen, seat);
     }
 
+    // called when a customer is served; returns the combo bonus in dubloons
+    public int AddToCombo(bool moodKept)
+    {
+        if (!moodKept)
+        {
+            comboServes = 0;
+            comboStreak = 0;
+            return 0;
+        }
+
+        comboServes++;
+        if (comboServes % 3 == 0) comboStreak = Mathf.Min(comboStreak + 1, maxComboStreak);
+        return comboStreak * comboBonus;
+    }
+
+    private void ShowBellError(string message)
+    {
+        if (bellError) bellError.Dismiss(true);
+        bellError = Alyssa.TutorialPanel.Create("Error", new[] { message }, bellPopupSpot, new Vector3(0f, 0.3f, 0f),
+            false, 2.5f, 0.008f, Alyssa.TutorialPanel.PanelStyle.Warning(), null);
+    }
+
     private void PlaySound(AudioClip clip)
     {
-        if (clip) AudioSource.PlayClipAtPoint(clip, spawnPoint.position);
+        if (clip) AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
     }
 }
