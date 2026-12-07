@@ -9,10 +9,16 @@ namespace _Sharyq {
     {
         [SerializeField] private string achievementName;
         [SerializeField] private List<GameObject> objects;
-        private AchievementsManager am = AchievementsManager.Instance;
+        private AchievementsManager am;
 
         private void Start()
         {
+            am = AchievementsManager.Instance;
+            if (am == null)
+            {
+                Debug.LogError("AchievementsManager.Instance is null. Is it in the scene and active?", this);
+                return;
+            }
             am.onAchieved.AddListener(CheckIfComplete);
         }
 

@@ -30,11 +30,13 @@ namespace _Sharyq
         private Coroutine harvestRoutine;
         private readonly List<Collider> solidColliders = new List<Collider>();
         private readonly List<LayerMask> originalExcludes = new List<LayerMask>();
-        private AchievementsManager am = AchievementsManager.Instance;
+        private AchievementsManager am;
         private bool filledBucketFirstTime = true;
 
         private void Awake()
         {
+            am = AchievementsManager.Instance;
+
             if (grab == null) grab = GetComponent<XRGrabInteractable>();
             if (grab == null)
             {

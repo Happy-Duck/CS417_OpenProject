@@ -22,7 +22,7 @@ namespace _Sharyq
         [SerializeField] private Resource secret;
         
         private readonly Dictionary<string, Resource> byName = new();
-        private AchievementsManager am = AchievementsManager.Instance;
+        private AchievementsManager am;
 
         //Achievements
         private bool diversePortfolio = false;
@@ -43,6 +43,7 @@ namespace _Sharyq
 
         private void Start()
         {
+            am = AchievementsManager.Instance;
             bait.Value = 10;
 
             salmon.Value = 0;
@@ -57,16 +58,17 @@ namespace _Sharyq
         }
 
         private void Update()
-        {;
+        {
             if (!diversePortfolio && salmon.Value > 0 && tuna.Value > 0 && flounder.Value > 0)
             {
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");
             }
-            if (!mrKrabs || crab.Value > 0 || shrimp.Value > 0 || scallop.Value > 0)
+
+            if (!mrKrabs && (crab.Value > 0 || shrimp.Value > 0 || scallop.Value > 0))
             {
                 mrKrabs = true;
-                am.CompleteAchievement("Diverse Portfolio");
+                am.CompleteAchievement("Mr Krabs");
             }
         }
         

@@ -20,20 +20,17 @@ namespace _Sharyq {
         private void OnDisable()
         {
             if (hook)
-            {
-                hook.OnCatchRanked += ChangeFishCaught;
-            }
+                hook.OnCatchRanked -= ChangeFishCaught;
         }
 
         private void ChangeFishCaught(FishResource fihh, CatchRank catchRank, float time)
         {
-            caughtFish.Add(fihh.GetResource(), 1);
+            string key = fihh.GetResource();
+            caughtFish.TryGetValue(key, out int count);
+            caughtFish[key] = count + 1;
         }
 
-        private int GetFishAmount(string fishType)
-        {
-            return caughtFish[fishType];
-        }
+        private int GetFishAmount(string fishType) => caughtFish.TryGetValue(fishType, out int n) ? n : 0;
 
         private int GetTotalFish()
         {

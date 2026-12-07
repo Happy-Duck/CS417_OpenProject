@@ -48,7 +48,7 @@ namespace _Sharyq
         private float baseYaw;
         private float referenceRodYaw;
         private float steerOffset;
-        private AchievementsManager am = AchievementsManager.Instance;
+        private AchievementsManager am;
 
         //achievements
         private bool firstCatch = true;
@@ -63,6 +63,7 @@ namespace _Sharyq
 
         private void Awake()
         {
+            am = AchievementsManager.Instance;
             rb = GetComponent<Rigidbody>();
             if (rodStats == null && rodTip != null) rodStats = rodTip.GetComponentInParent<RodStats>();
             interactor = GetComponent<BaitInteractor>();
