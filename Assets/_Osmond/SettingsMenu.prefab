@@ -404,6 +404,9 @@ MonoBehaviour:
   defaultTextScale: 1
   minTextScale: 0.85
   maxTextScale: 1.4
+  readableFontAsset: {fileID: 0}
+  readableFallbackFont: {fileID: 12800000, guid: f7f59107347f9b845a220cabf36953b7, type: 3}
+  applyReadableFontToAllTMPText: 1
   defaultHighContrastMode: 0
   defaultSimplifiedTextMode: 0
   onMasterVolumeChanged:

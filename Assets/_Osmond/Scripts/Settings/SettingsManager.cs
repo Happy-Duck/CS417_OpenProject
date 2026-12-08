@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -44,6 +46,13 @@ namespace Osmond.Settings
         [SerializeField] private float minTextScale = 0.85f;
         [SerializeField] private float maxTextScale = 1.4f;
 
+        [Header("Readable Font (Simplified Text Mode)")]
+        [Tooltip("Optional pre-built TMP_FontAsset. If empty, one is generated at runtime from Readable Fallback Font.")]
+        [SerializeField] private TMP_FontAsset readableFontAsset;
+        [Tooltip("Source .ttf/.otf Font used when Readable Font Asset is not assigned (e.g. Atkinson Hyperlegible).")]
+        [SerializeField] private Font readableFallbackFont;
+        [SerializeField] private bool applyReadableFontToAllTMPText = true;
+
         [Header("Accessibility Toggles")]
         [SerializeField] private bool defaultHighContrastMode = false;
         [SerializeField] private bool defaultSimplifiedTextMode = false;
@@ -72,6 +81,8 @@ namespace Osmond.Settings
         public float MinTextScale => minTextScale;
         public float MaxTextScale => maxTextScale;
 
+        private readonly Dictionary<TMP_Text, TMP_FontAsset> originalFonts = new Dictionary<TMP_Text, TMP_FontAsset>();
+        private TMP_FontAsset runtimeReadableFontAsset;
         private float baseCameraYOffset;
         private bool hasCapturedBaseHeight;
 
@@ -96,13 +107,19 @@ namespace Osmond.Settings
 
         private void Start()
         {
-            // Re-apply height once after XROrigin.Start() completes camera initialization.
             ResolveXROrigin();
             ApplyHeightOffset();
+            ApplySimplifiedTextFont();
         }
 
         private void OnDestroy()
         {
+            if (runtimeReadableFontAsset != null)
+            {
+                Destroy(runtimeReadableFontAsset);
+                runtimeReadableFontAsset = null;
+            }
+
             if (Instance == this)
             {
                 Instance = null;
@@ -163,10 +180,34 @@ namespace Osmond.Settings
             if (SimplifiedTextMode == enabled) return;
 
             SimplifiedTextMode = enabled;
+            ApplySimplifiedTextFont();
             SaveBool(PrefSimplifiedText, SimplifiedTextMode);
 
             SimplifiedTextChanged?.Invoke(SimplifiedTextMode);
             onSimplifiedTextChanged?.Invoke(SimplifiedTextMode);
+        }
+
+        public void ApplyFontTo(TMP_Text tmp)
+        {
+            if (tmp == null) return;
+
+            if (!originalFonts.ContainsKey(tmp))
+            {
+                originalFonts[tmp] = tmp.font;
+            }
+
+            if (SimplifiedTextMode)
+            {
+                TMP_FontAsset targetFont = GetReadableFontAsset();
+                if (targetFont != null)
+                {
+                    tmp.font = targetFont;
+                }
+            }
+            else if (originalFonts.TryGetValue(tmp, out TMP_FontAsset originalFont) && originalFont != null)
+            {
+                tmp.font = originalFont;
+            }
         }
 
         public void ResetToDefaults()
@@ -220,6 +261,7 @@ namespace Osmond.Settings
         {
             ApplyMasterVolume();
             ApplyHeightOffset();
+            ApplySimplifiedTextFont();
         }
 
         private void NotifyAll()
@@ -253,6 +295,34 @@ namespace Osmond.Settings
             }
         }
 
+        private TMP_FontAsset GetReadableFontAsset()
+        {
+            if (readableFontAsset != null)
+            {
+                return readableFontAsset;
+            }
+
+            if (runtimeReadableFontAsset == null && readableFallbackFont != null)
+            {
+                runtimeReadableFontAsset = TMP_FontAsset.CreateFontAsset(readableFallbackFont);
+            }
+
+            return runtimeReadableFontAsset;
+        }
+
+        private void ApplySimplifiedTextFont()
+        {
+            if (!applyReadableFontToAllTMPText) return;
+
+            if (SimplifiedTextMode && GetReadableFontAsset() == null) return;
+
+            TMP_Text[] allTexts = FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (TMP_Text tmp in allTexts)
+            {
+                ApplyFontTo(tmp);
+            }
+        }
+
         private void ResolveXROrigin()
         {
             if (xrOrigin == null)
@@ -274,8 +344,6 @@ namespace Osmond.Settings
 
             if (xrOrigin.CurrentTrackingOriginMode == TrackingOriginModeFlags.Floor)
             {
-                // In Floor mode, XROrigin ignores CameraYOffset and resets CameraFloorOffsetObject to 0,
-                // so apply the player's comfort offset directly to CameraFloorOffsetObject.
                 if (xrOrigin.CameraFloorOffsetObject != null)
                 {
                     Transform offsetTransform = xrOrigin.CameraFloorOffsetObject.transform;

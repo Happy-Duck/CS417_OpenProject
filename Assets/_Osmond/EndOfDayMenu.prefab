@@ -4202,5 +4202,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d402466ad1de84a9d2c4dd51b0ec63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Osmond.Settings.SimplifiableText
-  standardText: Doubloons Earned
-  simplifiedText: Money Earned
