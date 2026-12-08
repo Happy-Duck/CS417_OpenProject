@@ -66,6 +66,12 @@ namespace _Sharyq
             grab.selectExited.AddListener(OnReleased);
         }
 
+        void Start()
+        {
+            if (resources == null)
+                resources = FindFirstObjectByType<FishingResources>();
+        }
+
         private void OnGrabbed(SelectEnterEventArgs args)
         {
             SetHeld(true);

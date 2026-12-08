@@ -819,11 +819,11 @@ MonoBehaviour:
   fullSoundEffect: {fileID: 8300000, guid: 3a11011dd66f03148b1e4909cf94a7b0, type: 3}
   fullVolume: 0.5
   levelUpSoundEffect: {fileID: 8300000, guid: 131fed9977041c646958b8d663b9a107, type: 3}
-  levelUpVolume: 0.6
+  levelUpVolume: 0.209
   maxLevel: 5
   maxStorableFish: 10
   harvestRate: 2
-  fishToLevelUp: 140000003200000064000000c8000000
+  fishToLevelUp: 050000000a0000000f00000014000000
   fillDisplay: {fileID: 5877026966118868722}
   grab: {fileID: 2368847223609365196}
 --- !u!1 &4471897035528405875

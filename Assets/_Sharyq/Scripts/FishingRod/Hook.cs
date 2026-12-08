@@ -22,6 +22,10 @@ namespace _Sharyq
         [SerializeField] private Transform rodTip;
         [SerializeField] private RopeBuilder rope;
         [SerializeField] private RodStats rodStats;
+        [Header("Alternate Rod")]
+        [SerializeField] private RopeBuilder altRope;
+        [SerializeField] private RodStats altRodStats;
+        [SerializeField] private Transform altRodTip;
 
         [Header("Water")]
         [SerializeField] private bool inWater;
@@ -103,6 +107,34 @@ namespace _Sharyq
             }
 
             LockToSurface();
+        }
+
+        public void SetNewRod()
+        {
+            if (altRope == null && altRodTip == null && altRodStats == null) return;
+
+            if (inWater)
+            {
+                baseYaw += steerOffset;
+                steerOffset = 0f;
+            }
+
+            (rope, altRope) = (altRope, rope);
+            (rodTip, altRodTip) = (altRodTip, rodTip);
+            (rodStats, altRodStats) = (altRodStats, rodStats);
+
+            if (rodStats == null && rodTip != null)
+                rodStats = rodTip.GetComponentInParent<RodStats>();
+
+            referenceRodYaw = TryGetRodYaw(out float rodYaw) ? rodYaw : 0f;
+
+            if (inWater && rope != null)
+            {
+                float h = Mathf.Max(0f, rope.AnchorPosition.y - waterLevel);
+                float len = rope.CurrentLength;
+                float maxHoriz = Mathf.Sqrt(Mathf.Max(0f, len * len - h * h));
+                lockedDistance = Mathf.Min(lockedDistance, maxHoriz);
+            }
         }
 
         private void PlaySfx(AudioClip clip, float pitchVariance = 0.08f)
@@ -195,7 +227,7 @@ namespace _Sharyq
                     if (firstSecretCatch && rank != CatchRank.Failure && catchResource.GetResource() == "Secret")
                     {
                         firstSecretCatch = false;
-                        am.CompleteAchievement("Should I feed this to the customers");
+                        am.CompleteAchievement("Thats not a fish?");
                     }
                 }
 

@@ -10,7 +10,7 @@ namespace _Sharyq
         [Header("Rod Objects")]
         [SerializeField] private Rigidbody anchor;
         [SerializeField] private Transform anchorPoint;
-        [SerializeField] private Rigidbody hook;
+        public Rigidbody hook;
 
         [Header("Rope Settings")]
         [SerializeField] private int segments = 8;
@@ -41,11 +41,13 @@ namespace _Sharyq
 
         private Rigidbody[] bodies;
         private ConfigurableJoint[] joints;
+        private ConfigurableJoint hookJoint;
         private ConfigurableJoint capJoint;
         private LineRenderer lineRenderer;
         private XRGrabInteractable rodGrab;
         private Hook hookScript;
         private bool isHeld;
+        private bool destroyed;
         private float currentLength;
         private Vector3? pendingCast;
 
@@ -75,9 +77,35 @@ namespace _Sharyq
             if (rodGrab != null) rodGrab.selectExited.RemoveListener(OnRodDropped);
         }
 
+        private void OnDestroy()
+        {
+            DestroyRope();
+        }
+
         private void OnRodDropped(SelectExitEventArgs args)
         {
             if (hookScript != null) hookScript.DiscardCatch();
+        }
+
+        /// <summary>Removes everything this rope owns: joints on the hook, all segments, and the line.</summary>
+        public void DestroyRope()
+        {
+            if (destroyed) return;
+            destroyed = true;
+
+            if (hookJoint != null) Destroy(hookJoint);
+            if (capJoint != null) Destroy(capJoint);
+
+            if (bodies != null)
+            {
+                foreach (var b in bodies)
+                    if (b != null) Destroy(b.gameObject);
+            }
+
+            bodies = null;
+            joints = null;
+
+            if (lineRenderer != null) lineRenderer.enabled = false;
         }
 
         private void Start()
@@ -138,11 +166,11 @@ namespace _Sharyq
             hook.linearVelocity = Vector3.zero;
             hook.angularVelocity = Vector3.zero;
 
-            var hj = hook.gameObject.AddComponent<ConfigurableJoint>();
-            hj.connectedBody = prev;
-            hj.xMotion = hj.yMotion = hj.zMotion = ConfigurableJointMotion.Locked;
-            hj.angularXMotion = hj.angularYMotion = hj.angularZMotion = ConfigurableJointMotion.Free;
-            hj.enablePreprocessing = false;
+            hookJoint = hook.gameObject.AddComponent<ConfigurableJoint>();
+            hookJoint.connectedBody = prev;
+            hookJoint.xMotion = hookJoint.yMotion = hookJoint.zMotion = ConfigurableJointMotion.Locked;
+            hookJoint.angularXMotion = hookJoint.angularYMotion = hookJoint.angularZMotion = ConfigurableJointMotion.Free;
+            hookJoint.enablePreprocessing = false;
 
             // hard cap on total line len
             AddLengthCap();
@@ -222,6 +250,8 @@ namespace _Sharyq
 
         private void FixedUpdate()
         {
+            if (bodies == null) return;
+
             if (isHeld)
             {
                 LayoutHeld();
@@ -243,6 +273,7 @@ namespace _Sharyq
         // Called by Hook when it lands in the water
         public void SettleOnWater(float level)
         {
+            if (bodies == null) return;
             if (isHeld || settled) return;
             settled = true;
             waterLevel = level;
@@ -304,6 +335,7 @@ namespace _Sharyq
 
         public void SetHeld(bool held)
         {
+            if (bodies == null) return;
             isHeld = held;
 
             if (held)
@@ -340,7 +372,7 @@ namespace _Sharyq
 
         public void Cast(Vector3 velocity)
         {
-            if (!isHeld) return;
+            if (bodies == null || !isHeld) return;
 
             if (hookScript != null) hookScript.DiscardCatch();
 
@@ -363,7 +395,7 @@ namespace _Sharyq
 
         public void ReelTo(float length)
         {
-            if (isHeld) return;
+            if (bodies == null || isHeld) return;
             length = Mathf.Max(heldLength, length);
             reelLimit = Mathf.Min(length, castLength);
             SetRopeLength(length);

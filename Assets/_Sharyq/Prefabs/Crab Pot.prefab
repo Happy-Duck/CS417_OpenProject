@@ -500,7 +500,7 @@ MonoBehaviour:
   maxLevel: 3
   maxStorableFish: 10
   harvestRate: 2
-  fishToLevelUp: 140000003200000064000000c8000000
+  fishToLevelUp: 050000000a0000000f00000014000000
   fillDisplay: {fileID: 1940464450788638953}
   grab: {fileID: 5959874308680015482}
   waterLevel: -6
