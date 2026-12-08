@@ -35,7 +35,7 @@ namespace Shared
 
             // Face the camera.
             transform.rotation = Quaternion.LookRotation(
-                target.position - transform.position
+                transform.position - target.position
             );
         }
     }

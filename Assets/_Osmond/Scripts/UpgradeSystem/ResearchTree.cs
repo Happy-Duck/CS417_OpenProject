@@ -3,7 +3,8 @@ using Shared;
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections.Generic;
-using UnityEditor.ShaderKeywordFilter;
+using System;
+using TMPro;
 
 public class ResearchTree : MonoBehaviour
 {
@@ -14,10 +15,28 @@ public class ResearchTree : MonoBehaviour
     private Dubloons dubloons;
 
     public UnityEvent OnUpgradeUnlocked;
+    public UnityEvent<SO_Upgrade> OnUpgradeNodeUnlocked;
+
+    [SerializeField]
+    private TMP_Text dubloonText;
+
+    [SerializeField]
+    private TMP_Text researchProgressText;
+
+    void Awake()
+    {
+        if (dubloons == null)
+            dubloons = FindAnyObjectByType<Dubloons>(FindObjectsInactive.Include);
+    }
 
     void Start()
     {
         ResetUpgrades();
+    }
+
+    void OnEnable()
+    {
+        UpdateMenuUI();
     }
 
     public bool IsUnlocked(SO_Upgrade upgrade)
@@ -36,12 +55,12 @@ public class ResearchTree : MonoBehaviour
 
     public bool CanUnlockNode(SO_Upgrade upgrade)
     {
-        return !IsUnlocked(upgrade) && ArePrerequisitesMet(upgrade) && dubloons.dubloons >= upgrade.DubloonCost;
+        return dubloons != null && !IsUnlocked(upgrade) && ArePrerequisitesMet(upgrade) && dubloons.dubloons >= upgrade.DubloonCost;
     }
 
-    public void TryUnlockNode(SO_Upgrade upgrade)
+    public bool TryUnlockNode(SO_Upgrade upgrade)
     {
-        if (!CanUnlockNode(upgrade)) return;
+        if (!CanUnlockNode(upgrade)) return false;
 
         dubloons.dubloons -= upgrade.DubloonCost;
         upgrade.IsUnlocked = true;
@@ -61,6 +80,11 @@ public class ResearchTree : MonoBehaviour
         }
 
         OnUpgradeUnlocked.Invoke();
+        OnUpgradeNodeUnlocked?.Invoke(upgrade);
+
+        UpdateMenuUI();
+
+        return true;
     }
 
     public void ResetUpgrades()
@@ -77,6 +101,32 @@ public class ResearchTree : MonoBehaviour
             }
         }
 
-        OnUpgradeUnlocked?.Invoke();
+        OnUpgradeUnlocked.Invoke();
+        UpdateMenuUI();
+    }
+    
+    private float CountUnlockedUpgrades()
+    {
+        if (upgradeList == null || upgradeList.Count == 0) return 0f;
+
+        int count = 0;
+        foreach (SO_Upgrade upgrade in upgradeList)
+        {
+            if (IsUnlocked(upgrade))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private void UpdateMenuUI()
+    {
+        if (dubloonText != null && dubloons != null)
+            dubloonText.text = "Dubloons: " + dubloons.dubloons;
+
+        if (researchProgressText != null)   
+            researchProgressText.text = CountUnlockedUpgrades().ToString() + "/" + upgradeList.Count.ToString() + " Unlocked";
     }
 }

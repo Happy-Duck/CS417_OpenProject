@@ -7,6 +7,7 @@ using UnityEngine.Rendering.PostProcessing;
 using _Sharyq;
 using System;
 using TMPro;
+using UnityEngine.Events;
 
 
 namespace Osmond
@@ -41,6 +42,9 @@ namespace Osmond
 
 public class EOD_StatsController : MonoBehaviour
 {
+    public UnityEvent FinishedShowingGrade;
+    public event Func<StatRow, Action, bool> OnStatRowFinished;
+
     [Header("Boxes to fill w/ Text")]
     [SerializeField]
     private TMP_Text gradeBox;
@@ -75,6 +79,7 @@ public class EOD_StatsController : MonoBehaviour
     ///       catches would need to be entered as stats = [{5, Color=Green}, {2, Color=Yellow}, {Color=Red}]
     /// </summary>
     private int currentBox = 0;
+    private bool waitingForTutorial = false;
 
     [Header("Thresholds for S Rank")]
     [SerializeField]
@@ -135,6 +140,9 @@ public class EOD_StatsController : MonoBehaviour
         StartNextStatTicking();
     }
 
+    /// <summary>
+    /// Populates statistic rows with current daily totals and display colors.
+    /// </summary>
     private void PopulateRows()
     {
         foreach (StatRow row in rowsToFill)
@@ -155,6 +163,7 @@ public class EOD_StatsController : MonoBehaviour
                     break;
 
                 case StatType.CatchQuality:
+                    // Ignores unranked items since I don't really think it's fair to 
                     Dictionary<CatchRank, int> catchRanks = countCatches.GetTotalCatchRanks();
                     (CatchRank rank, Color color)[] rankDisplayOrder =
                     {
@@ -202,16 +211,39 @@ public class EOD_StatsController : MonoBehaviour
 
     public void StartNextStatTicking()
     {
+        if (waitingForTutorial) return;
+
+        if (currentBox > 0 && OnStatRowFinished != null)
+        {
+            StatRow finishedRow = rowsToFill[currentBox - 1];
+            if (OnStatRowFinished.Invoke(finishedRow, ContinueAfterTutorial))
+            {
+                waitingForTutorial = true;
+                return;
+            }
+        }
+
+        AdvanceToNextRow();
+    }
+
+    private void ContinueAfterTutorial()
+    {
+        waitingForTutorial = false;
+        AdvanceToNextRow();
+    }
+
+    private void AdvanceToNextRow()
+    {
         if (currentBox >= rowsToFill.Length)
         {
             CalcScore();
+            FinishedShowingGrade.Invoke();
             return;
         }
 
         int boxTickTarget = currentBox;
         currentBox++;
         rowsToFill[boxTickTarget].statDisplay.StartStatTicking(rowsToFill[boxTickTarget].stats);
-
     }
 
     private void CalcScore()

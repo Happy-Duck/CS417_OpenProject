@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class UpgradeNodeUI : MonoBehaviour
@@ -23,6 +24,18 @@ public class UpgradeNodeUI : MonoBehaviour
 
     [SerializeField]
     private TMP_Text upgradeText;
+
+    [SerializeField]
+    private TMP_Text costText;
+
+    [SerializeField]
+    private ParticleSystem unlockParticles;
+
+    [SerializeField]
+    private AudioSource successAudioSource;
+
+    [SerializeField]
+    private AudioSource failAudioSource;
 
     [Header("State Colors")]
     [SerializeField]
@@ -73,7 +86,17 @@ public class UpgradeNodeUI : MonoBehaviour
     {
         if (researchTree == null || upgradeData == null) return;
 
-        researchTree.TryUnlockNode(upgradeData);
+        bool success = researchTree.TryUnlockNode(upgradeData);
+
+        if (success)
+        {
+            if (successAudioSource != null) successAudioSource.Play();
+            if (unlockParticles != null) unlockParticles.Play();
+        }
+        else
+        {
+            if (failAudioSource != null) failAudioSource.Play();
+        }
     }
 
     public void RefreshUI()
@@ -91,30 +114,35 @@ public class UpgradeNodeUI : MonoBehaviour
         bool canInteract;
         Color targetColor;
         string statusLine;
+        string costLine;
 
         if (researchTree.IsUnlocked(upgradeData))
         {
             canInteract = false;
             targetColor = unlockedColor;
             statusLine = "Unlocked";
+            costLine = "Unlocked";
         }
         else if (!researchTree.ArePrerequisitesMet(upgradeData))
         {
             canInteract = false;
             targetColor = lockedColor;
             statusLine = "Locked";
+            costLine = $"{upgradeData.DubloonCost} Dubloons";
         }
         else if (researchTree.CanUnlockNode(upgradeData))
         {
             canInteract = true;
             targetColor = availableColor;
             statusLine = $"{upgradeData.DubloonCost} Dubloons";
+            costLine = $"{upgradeData.DubloonCost} Dubloons";
         }
         else
         {
             canInteract = false;
             targetColor = tooExpensiveColor;
             statusLine = $"{upgradeData.DubloonCost} Dubloons";
+            costLine = $"{upgradeData.DubloonCost} Dubloons";
         }
 
         if (upgradeButton != null)
@@ -123,11 +151,18 @@ public class UpgradeNodeUI : MonoBehaviour
         if (stateBackground != null)
             stateBackground.color = targetColor;
 
+        if (costText != null)
+            costText.text = costLine;
+
         if (upgradeText != null)
         {
             upgradeText.gameObject.SetActive(!hasIcon);
             if (!hasIcon)
-                upgradeText.text = $"{upgradeData.DisplayName}\n{statusLine}";
+            {
+                upgradeText.text = costText != null
+                    ? upgradeData.DisplayName
+                    : $"{upgradeData.DisplayName}\n{statusLine}";
+            }
         }
     }
 }
