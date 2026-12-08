@@ -22,8 +22,13 @@ namespace _Sharyq
 
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
+        [SerializeField] protected Stat storageCapacityStat;
         [SerializeField] protected int maxStorableFish = 10;
         [SerializeField] private float harvestRate = 2f;
+
+        protected int MaxStorableFish => storageCapacityStat != null
+            ? Mathf.Max(1, Mathf.RoundToInt(storageCapacityStat.Value))
+            : maxStorableFish;
 
         [Header("References")]
         [SerializeField] protected GameObject fillDisplay;
@@ -89,9 +94,23 @@ namespace _Sharyq
             if (body != null && !body.isKinematic) body.angularVelocity = Vector3.zero;
         }
 
+        protected virtual void OnEnable()
+        {
+            if (storageCapacityStat != null)
+                storageCapacityStat.OnStatChanged += HandleStorageCapacityChanged;
+        }
+
         protected virtual void OnDisable()
         {
+            if (storageCapacityStat != null)
+                storageCapacityStat.OnStatChanged -= HandleStorageCapacityChanged;
+
             harvestRoutine = null;
+        }
+
+        private void HandleStorageCapacityChanged(float _)
+        {
+            onFillChanged?.Invoke(storedFish / (float)MaxStorableFish);
         }
 
         protected virtual void OnDestroy()
@@ -137,11 +156,11 @@ namespace _Sharyq
             if (soundEffect)
                 AudioSource.PlayClipAtPoint(soundEffect, transform.position);
 
-            OnFishCaught?.Invoke(storedFish / (float)maxStorableFish);
+            OnFishCaught?.Invoke(storedFish / (float)MaxStorableFish);
         }
 
         protected virtual bool CanCatchFish()
-            => hasBeenPlaced && !isHeld && GetTotalFish() < maxStorableFish;
+            => hasBeenPlaced && !isHeld && GetTotalFish() < MaxStorableFish;
 
         private void CreateMaxTime()
         {
@@ -201,7 +220,7 @@ namespace _Sharyq
             while (!isHeld && storedFish > 0)
             {
                 storedFish--;
-                onFillChanged?.Invoke(storedFish / (float)maxStorableFish);
+                onFillChanged?.Invoke(storedFish / (float)MaxStorableFish);
                 yield return wait;
             }
 

@@ -446,6 +446,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.RodStats
   perfectTimeScale: 1
   failTimeScale: 1
+  rodTierStat: {fileID: 11400000, guid: 05dfc23ce5f698e43bc9f360afdefa82, type: 2}
+  perfectTierMultipliers:
+  - 1
+  - 1.5
+  - 2
+  failTierMultipliers:
+  - 1
+  - 1.5
+  - 2
 --- !u!114 &7728162605650568626
 MonoBehaviour:
   m_ObjectHideFlags: 0

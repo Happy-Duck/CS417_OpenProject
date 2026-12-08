@@ -799,6 +799,7 @@ MonoBehaviour:
   timeVariance: 3
   minTimeBetweenSpawns: 1
   maxLevel: 5
+  storageCapacityStat: {fileID: 11400000, guid: b6870a39aa1e2684baf307d1c2602d8b, type: 2}
   maxStorableFish: 10
   harvestRate: 2
   fillDisplay: {fileID: 5877026966118868722}
