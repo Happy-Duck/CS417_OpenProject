@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a222f857bbe2b44981144a1d3bcf1e0, type: 3}
+  m_Name: FihhStorage3
+  m_EditorClassIdentifier: Assembly-CSharp::SO_Upgrade
+  UpgradeId: 9
+  DisplayName: Fish Storage 3
+  Description: Store WAY more fish per bucket
+  Icon: {fileID: 0}
+  DubloonCost: 1000
+  UpgradeEffects:
+  - targetStat: {fileID: 11400000, guid: b6870a39aa1e2684baf307d1c2602d8b, type: 2}
+    statModifierType: 0
+    amount: 40
+  Prerequisites:
+  - {fileID: 11400000, guid: 0b182f9814ab1c34db11d0e64c7de851, type: 2}
+  - {fileID: 11400000, guid: 32b7d63c088508341991c5534dafaefd, type: 2}
