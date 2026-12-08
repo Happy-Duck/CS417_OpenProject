@@ -1,0 +1,47 @@
+Audio sources
+
+CC0 (public domain), from OpenGameArt.org:
+- Break 1, Break 2, Hit 1, Hit 2, Glass Break, Fall: "75 CC0 breaking / falling / hit sfx" (opengameart.org/content/75-cc0-breaking-falling-hit-sfx)
+- Coin, Bottle, Wood, Cloth, Chest Open, Interface, Swing: "RPG Sound Pack" by artisticdude (opengameart.org/content/rpg-sound-pack)
+- Unlock: "Positive Sound" (opengameart.org/content/positive-sound)
+- Achievement: "Achievement" (opengameart.org/content/achievement)
+
+Pixabay Content License (free to use), from pixabay.com:
+- Gunshot: dragon-studio gunshot 511311
+- Pop: dragon-studio pop 402324
+- Coins: alexzavesa clinking coins 7 468427
+- Gear/Map Grab: litupsubway paper grab 1 616938
+
+Minecraft 26.2 sounds, (c) Mojang Studios. Not CC0: used with Rishi's OK for this class project (round 3):
+- Combat/Pistol Dry Fire: random/wood_click
+- Villagers/Villager Hurt: mob/villager/hit1
+- Villagers/Villager Death: mob/villager/death
+- Villagers/Villager Alert: mob/villager/idle1
+- Animals/Chicken Cluck: mob/chicken/say1
+- Animals/Chicken Hurt: mob/chicken/hurt2
+- Animals/Chicken Death: mob/chicken/hurt1
+- Animals/Egg Plop: mob/chicken/plop
+- Animals/Cow Moo: mob/cow/say3
+- Animals/Cow Hurt: mob/cow/hurt2
+- Animals/Cow Death: mob/cow/hurt3
+- Animals/Pig Oink: mob/pig/say1
+- Animals/Pig Hurt: mob/pig/say3
+- Animals/Pig Death: mob/pig/death
+- Props/Coconut Thud: damage/fallsmall
+- Props/Crop Pull: block/hanging_roots/break1 (made louder: +12.6 dB)
+- Props/Bush Pick: block/sweet_berry_bush/break1
+- Props/Regrow Pop: random/pop
+- Props/Dig Sand: dig/sand1 (made louder: +15.6 dB)
+- Props/Loot Spill: item/bundle/drop_contents2
+- Gear/Holster Return: item/armor/equip_generic1
+- Gear/Blacklight Reveal: block/enchantment_table/enchant1
+- Gear/Spyglass Zoom: item/spyglass/use (made louder: +14.6 dB)
+- Footsteps/Villager Step 1-6: step/grass1-6 (made louder: +7.5 to +13.1 dB)
+- Props/Seaweed Pull: step/wet_grass1 (made louder: +15.0 dB)
+- Props/Driftwood Pry: mob/zombie/woodbreak
+- Props/Loot Splash: liquid/splash
+- Combat/Scrounge Clink: item/armor/equip_chain1
+
+Real Materials vol.0 demo sounds, from Rishi's MP1b project (probably a Unity Asset Store pack; no licence file on disk):
+- Ambience/Ocean Waves: RM Waves background
+- Ambience/Island Breeze: RM Breeze in trees

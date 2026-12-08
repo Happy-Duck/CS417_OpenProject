@@ -236,9 +236,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc91cda3a6e6eac4a95d5259995dbe0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shared.AchievementNotif
-  canvasGroup: {fileID: 0}
-  nameText: {fileID: 0}
-  descriptionText: {fileID: 0}
+  canvasGroup: {fileID: 571218516840068579}
+  nameText: {fileID: 558693710144936768}
+  descriptionText: {fileID: 1842937477590852484}
   fadeDuration: 0.45
   holdDuration: 3.5
   gapBetweenNotifs: 0.25
