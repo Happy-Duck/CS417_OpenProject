@@ -1,4 +1,5 @@
 using _Sharyq;
+using Dylan;
 using Osmond;
 using Shared;
 using UnityEngine;
@@ -18,6 +19,27 @@ public class DayNightManager : MonoBehaviour
     [SerializeField]
     private CookingEvents cookingEvents;
 
+    [SerializeField]
+    private BucketBuddy bucketBuddy;
+
+    [SerializeField]
+    private Material dayBox;
+
+    [SerializeField]
+    private Material nightBox;
+
+    [SerializeField]
+    private SummaryScreenManager summaryScreenManager;
+
+    [SerializeField]
+    private ShipControl shipControl;
+
+    [SerializeField]
+    private SteeringController steeringController;
+
+    [SerializeField]
+    private ShipAutopilot shipAutopilot;
+
     private void Start()
     {
         cookingEvents.OnCompleted.AddListener(IncrementDishes);
@@ -30,30 +52,49 @@ public class DayNightManager : MonoBehaviour
         CompletedDishes++;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /// <summary>
+    /// Sets the skybox to daytime, undocks the ship, and enables bucket buddy
+    /// </summary>
     public void StartDay()
     {
-        return;
+        if (summaryScreenManager != null) summaryScreenManager.gameObject.SetActive(false);
+        if (bucketBuddy != null) bucketBuddy.enabled = true;
+        steeringController.enabled = true;
+
+        RenderSettings.skybox = dayBox;
+        DynamicGI.UpdateEnvironment();
+        ResetDailyStats();
     }
+
+    /// <summary>
+    /// Ship should be docked by now
+    /// For now, only disable bucket buddy's passive collection
+    /// </summary>
 
     public void EndDay()
     {
-        return;
+        if (bucketBuddy != null) bucketBuddy.enabled = false;
+
+        shipAutopilot.CancelAutopilot();
+        steeringController.enabled = false;
     }
 
     /// <summary>
-    /// Begins the cooking and serving portion of the game
+    /// Skybox turns to nighttime
     /// </summary>
     public void StartNight()
     {
-        return;
+        RenderSettings.skybox = nightBox;
+        DynamicGI.UpdateEnvironment();
     }
 
     /// <summary>
-    /// Ends the cooking segment, begins End-of-Day Summary Screen showing.
+    /// Begins End-of-Day Summary Screen showing.
     /// </summary>
     public void EndNight()
     {
+        if (summaryScreenManager != null) summaryScreenManager.gameObject.SetActive(true);
+        
         return;
     }
 

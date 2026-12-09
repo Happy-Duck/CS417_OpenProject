@@ -212,6 +212,13 @@ MonoBehaviour:
   countCatches: {fileID: 1469771410}
   customerSpawner: {fileID: 103257236}
   cookingEvents: {fileID: 0}
+  bucketBuddy: {fileID: 0}
+  dayBox: {fileID: 0}
+  nightBox: {fileID: 0}
+  summaryScreenManager: {fileID: 0}
+  shipControl: {fileID: 0}
+  steeringController: {fileID: 0}
+  shipAutopilot: {fileID: 0}
   CompletedDishes: 20
 --- !u!4 &271462423
 Transform:
@@ -486,7 +493,7 @@ MonoBehaviour:
   - Welcome to the Upgrade Menu! Here, you spend the doubloons earned during the
     day to buy upgrades.
   - More advanced upgrades require previous, weaker upgrades.
-  menuIntroOffset: {x: 0, y: 0.4, z: 0}
+  menuIntroOffset: {x: -1.23, y: 3.5, z: 1.65}
   rodPromptTitle: First Upgrade
   rodPromptMessage: Select and buy the Intermediate Fishing Rod upgrade to enhance
     your fishing rod!
@@ -929,6 +936,10 @@ PrefabInstance:
     - target: {fileID: 3430187003757743658, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: m_Name
       value: Osmond Stuff
+      objectReference: {fileID: 0}
+    - target: {fileID: 3430187003757743658, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4557030729067041713, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: m_text
