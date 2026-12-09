@@ -27,10 +27,68 @@ namespace Rishi {
 		[Tooltip("Never put the prop on ground steeper than this (degrees): try the nearby spots, else leave the slot empty. 0 = any.")]
 		public float maxSlope = 30f;
 
+		private Collider waitingGround;
+		private bool fillWhenActive;
+
 		// rng comes from the island seed so the same seed always builds the same island
 		public GameObject Fill(System.Random rng, Collider ground) {
 			if (rng.NextDouble() < chanceEmpty) return null;
+			// nothing open here yet (the pen's cow and pig before "livestock"): fill it when one unlocks
+			if (!AnyOpen()) {
+				if (HasLockedOption()) {
+					waitingGround = ground;
+					Unlocks.Unlocked += HandleUnlocked;
+				}
+				return null;
+			}
+			return Place(rng, ground);
+		}
 
+		void OnEnable() {
+			if (!fillWhenActive) return;
+			fillWhenActive = false;
+			LateFill();
+		}
+
+		void OnDestroy() {
+			Unlocks.Unlocked -= HandleUnlocked;
+		}
+
+		private void HandleUnlocked(string id) {
+			if (this == null) return;
+			bool mine = false;
+			foreach (SlotOption option in options) {
+				if (option.prefab != null && option.unlockId == id) mine = true;
+			}
+			if (!mine) return;
+			Unlocks.Unlocked -= HandleUnlocked;
+			// far islands park their props: wait until this one is switched back on, so the prop settles on real bounds
+			if (isActiveAndEnabled) LateFill();
+			else fillWhenActive = true;
+		}
+
+		private void LateFill() {
+			// its own rng from where the slot is, so the island's other rolls stay as they were
+			Vector3 p = transform.position;
+			int seed = WorldGenerator.Hash(Mathf.RoundToInt(p.x * 10f), Mathf.RoundToInt(p.z * 10f));
+			Place(new System.Random(seed), waitingGround);
+		}
+
+		private bool AnyOpen() {
+			foreach (SlotOption option in options) {
+				if (option.prefab != null && option.weight > 0f && Unlocks.IsUnlocked(option.unlockId)) return true;
+			}
+			return false;
+		}
+
+		private bool HasLockedOption() {
+			foreach (SlotOption option in options) {
+				if (option.prefab != null && !Unlocks.IsUnlocked(option.unlockId)) return true;
+			}
+			return false;
+		}
+
+		private GameObject Place(System.Random rng, Collider ground) {
 			List<SlotOption> allowed = new List<SlotOption>();
 			float total = 0f;
 			foreach (SlotOption option in options) {

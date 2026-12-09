@@ -1273,7 +1273,7 @@ MonoBehaviour:
   animator: {fileID: 7299669076991395110}
   gait: {fileID: 0}
   speedParam: Speed
-  despawnDelay: 4
+  despawnDelay: 0.6
   deathSound: {fileID: 8300000, guid: c9c079d5625f15f4783f67d01df94041, type: 3}
   onDied:
     m_PersistentCalls:

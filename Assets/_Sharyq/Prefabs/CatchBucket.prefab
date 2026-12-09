@@ -233,6 +233,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   resources: {fileID: 0}
+  storageCapacityStat: {fileID: 11400000, guid: b6870a39aa1e2684baf307d1c2602d8b, type: 2}
   maxAmount: 10
   harvestRate: 2
   soundEffect: {fileID: 8300000, guid: 8c045afdc64c429458f8654a9027c4ce, type: 3}

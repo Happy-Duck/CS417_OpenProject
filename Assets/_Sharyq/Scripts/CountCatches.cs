@@ -82,5 +82,16 @@ namespace _Sharyq {
         {
             caughtFish = new Dictionary<FishType, Osmond.FishStats>(); 
         }
+
+        [ContextMenu("Add 50 Fish")]
+        private void AddFish()
+        {
+            if (!caughtFish.TryGetValue(FishType.Salmon, out Osmond.FishStats stats))
+            {
+                stats = new Osmond.FishStats();
+                stats.perfectCount = 50;
+                caughtFish[FishType.Salmon] = stats;
+            }
+        }
     }
 }

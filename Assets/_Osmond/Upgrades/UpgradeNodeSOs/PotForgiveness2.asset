@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a222f857bbe2b44981144a1d3bcf1e0, type: 3}
+  m_Name: PotForgiveness2
+  m_EditorClassIdentifier: Assembly-CSharp::SO_Upgrade
+  UpgradeId: 6
+  DisplayName: Pot Burn Reduction 2
+  Description: Makes it even harder to burn food in the pot!
+  Icon: {fileID: 0}
+  DubloonCost: 750
+  UpgradeEffects:
+  - targetStat: {fileID: 11400000, guid: ff8c5a09b6f260245b5efc9943a1d6aa, type: 2}
+    statModifierType: 0
+    amount: 2
+  Prerequisites:
+  - {fileID: 11400000, guid: e1a2e78342b10f84793183025bb3b5bc, type: 2}
+  - {fileID: 11400000, guid: 377f9fdf525e0a1468a92f70a384fd49, type: 2}

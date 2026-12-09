@@ -821,6 +821,7 @@ MonoBehaviour:
   levelUpSoundEffect: {fileID: 8300000, guid: 131fed9977041c646958b8d663b9a107, type: 3}
   levelUpVolume: 0.209
   maxLevel: 5
+  storageCapacityStat: {fileID: 11400000, guid: b6870a39aa1e2684baf307d1c2602d8b, type: 2}
   maxStorableFish: 10
   harvestRate: 2
   fishToLevelUp: 050000000a0000000f00000014000000
