@@ -17,6 +17,14 @@ namespace _Sharyq
         [SerializeField, Range(0f, 1f)] private float hungerLevel = 0.5f;
         [SerializeField, Range(0f, 15f)] private float smellRange = 8f;
 
+        [Header("Effects")]
+        [SerializeField] private ParticleSystem catchTrail;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource swimSource;
+        [SerializeField] private AudioClip swimClip;
+        [SerializeField, Range(0f, 1f)] private float swimVolume = 0.6f;
+
         public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
         public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
@@ -44,6 +52,11 @@ namespace _Sharyq
                 grab.selectEntered.AddListener(OnGrabbed);
                 grab.selectExited.AddListener(OnReleased);
             }
+
+            if (catchTrail != null)
+                catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            if (swimSource == null) swimSource = GetComponent<AudioSource>();
         }
 
         private void OnDestroy()
@@ -122,6 +135,11 @@ namespace _Sharyq
             if (!isHooked || isCaught) return;
             isCaught = true;
 
+            if (catchTrail != null)
+                catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+
+            StopSwimSound();
+
             if (fishRb != null)
                 fishRb.isKinematic = true;
 
@@ -157,6 +175,28 @@ namespace _Sharyq
 
             transform.SetParent(hook, true);
             transform.position = hook.position;
+
+            if (catchTrail != null)
+                catchTrail.Play(true);
+
+            PlaySwimSound();
+        }
+
+        private void PlaySwimSound()
+        {
+            if (swimSource == null || swimClip == null) return;
+
+            swimSource.clip = swimClip;
+            swimSource.loop = true;
+            swimSource.volume = swimVolume;
+            swimSource.pitch = 1f + Random.Range(-0.05f, 0.05f);
+            swimSource.Play();
+        }
+
+        private void StopSwimSound()
+        {
+            if (swimSource != null && swimSource.isPlaying)
+                swimSource.Stop();
         }
     }
 }

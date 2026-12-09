@@ -11,18 +11,48 @@ namespace Shared
 
         [SerializeField] private float smoothSpeed = 10f;
 
+        private const float MinSqrDistance = 0.0001f;
+
         public void SetTarget(Transform newTarget)
         {
             target = newTarget;
+            SnapToTarget();
+        }
+
+        private void OnEnable()
+        {
+            SnapToTarget();
+        }
+
+        private bool EnsureTarget()
+        {
+            if (target == null && Camera.main != null)
+                target = Camera.main.transform;
+
+            return target != null;
+        }
+
+        private void SnapToTarget()
+        {
+            if (!EnsureTarget()) return;
+
+            transform.position = target.TransformPoint(offset);
+            FaceTarget();
+        }
+
+        private void FaceTarget()
+        {
+            Vector3 toTarget = target.position - transform.position;
+
+            if (toTarget.sqrMagnitude < MinSqrDistance)
+                return;
+
+            transform.rotation = Quaternion.LookRotation(toTarget);
         }
 
         private void LateUpdate()
         {
-            // Find the camera if it wasn't available when the popup spawned.
-            if (target == null && Camera.main != null)
-                target = Camera.main.transform;
-
-            if (target == null)
+            if (!EnsureTarget())
                 return;
 
             Vector3 targetPosition = target.TransformPoint(offset);
@@ -33,10 +63,7 @@ namespace Shared
                 smoothSpeed * Time.unscaledDeltaTime
             );
 
-            // Face the camera.
-            transform.rotation = Quaternion.LookRotation(
-                transform.position - target.position
-            );
+            FaceTarget();
         }
     }
 }

@@ -36,8 +36,12 @@ namespace Dylan
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void BeginSession() =>
+        private static void BeginSession()
+        {
+            if (FindAnyObjectByType<SailingAchievements>() != null) return;   // already in scene
+            if (FindAnyObjectByType<AchievementsManager>() != null) return;   // scene has its own manager
             Instantiate(Resources.Load<GameObject>("Dylan/Sailing Achievements"));
+        }
 
         internal static void Complete(string name)
         {

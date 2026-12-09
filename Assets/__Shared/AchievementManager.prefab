@@ -46,16 +46,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shared.AchievementsManager
   achievements:
   - name: Every good game has a fishing minigame
-    description: catch your first fish
+    description: 
     requiredAchievementsNames: []
     achieved: 0
   - name: Bass Pro Shop
-    description: get a Perfect Catch on a fish
-    requiredAchievementsNames:
-    - Every good game has a fishing minigame
+    description: get a Perfect Catch on a fish; Unlocked Crabpots
+    requiredAchievementsNames: []
     achieved: 0
   - name: Diverse Portfolio
-    description: catch 1 of every fish
+    description: catch 1 of every fish; Unlocked Bucket Buddy
     requiredAchievementsNames:
     - Every good game has a fishing minigame
     achieved: 0
@@ -75,12 +74,13 @@ MonoBehaviour:
     - Every good game has a fishing minigame
     achieved: 0
   - name: Should I feed this to the customers
-    description: catch the Secret Fish, The Eel!
+    description: catch the Secret Fish, The Eel! Unlocked Better Rod
     requiredAchievementsNames:
     - Every good game has a fishing minigame
     achieved: 0
   - name: Put down the rod bro
-    description: fill the catches bucket to the max, go empty it
+    description: fill the catches bucket to the max, go empty it; Unlocked Ability
+      to buy more buckets
     requiredAchievementsNames:
     - Every good game has a fishing minigame
     achieved: 0

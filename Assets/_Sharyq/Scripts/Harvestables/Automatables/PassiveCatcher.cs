@@ -13,12 +13,20 @@ namespace _Sharyq
         public UnityEvent<float> OnFishCaught;
         public UnityEvent<bool> onHeldChanged;
         public UnityEvent<float> onFillChanged;
+        public UnityEvent<int> OnLevelUp;
 
         [Header("Settings")]
         [SerializeField] protected float timeBetweenSpawns = 15f;
         [SerializeField] protected float timeVariance = 3f;
         [SerializeField] protected float minTimeBetweenSpawns = 1f;
+
+        [Header("Audio")]
         [SerializeField] private AudioClip soundEffect;
+        [SerializeField, Range(0f, 1f)] private float catchVolume = 0.4f;
+        [SerializeField] private AudioClip fullSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float fullVolume = 0.5f;
+        [SerializeField] private AudioClip levelUpSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float levelUpVolume = 0.6f;
 
         [Header("Traits")]
         [SerializeField] protected int maxLevel = 5;
@@ -26,6 +34,10 @@ namespace _Sharyq
         [SerializeField] protected int maxStorableFish = 10;
         [SerializeField] private float harvestRate = 2f;
 
+        [Header("Leveling")]
+        [Tooltip("Element 0 = fish needed to go from level 1 to 2, element 1 = level 2 to 3, etc.")]
+        [SerializeField] private int[] fishToLevelUp = { 20, 50, 100, 200 };
+        
         protected int MaxStorableFish => storageCapacityStat != null
             ? Mathf.Max(1, Mathf.RoundToInt(storageCapacityStat.Value))
             : maxStorableFish;
@@ -47,6 +59,11 @@ namespace _Sharyq
         }
 
         protected int storedFish;
+
+        private int _lifetimeCaught;
+        private int _caughtThisLevel;
+
+        public int LifetimeCaught => _lifetimeCaught;
 
         private FishingResources _fishingResources;
         private float _currentTime;
@@ -153,10 +170,41 @@ namespace _Sharyq
 
             resource.Value += 1;
             storedFish++;
-            if (soundEffect)
-                AudioSource.PlayClipAtPoint(soundEffect, transform.position);
+            RegisterCatch();
+            PlayCatchSound();
 
             OnFishCaught?.Invoke(storedFish / (float)MaxStorableFish);
+        }
+
+        private void PlayCatchSound()
+        {
+            bool nowFull = storedFish >= maxStorableFish && fullSoundEffect != null;
+            AudioClip clip = nowFull ? fullSoundEffect : soundEffect;
+            float volume = nowFull ? fullVolume : catchVolume;
+
+            if (clip != null)
+                AudioSource.PlayClipAtPoint(clip, transform.position, volume);
+        }
+
+        private void RegisterCatch()
+        {
+            _lifetimeCaught++;
+
+            if (level >= maxLevel) return;
+
+            _caughtThisLevel++;
+
+            int index = level - 1; // level 1 -> fishToLevelUp[0]
+            if (index >= fishToLevelUp.Length) return; // no threshold defined
+
+            if (_caughtThisLevel >= fishToLevelUp[index])
+            {
+                _caughtThisLevel = 0;
+                BuddyLevel = level + 1;
+                if (levelUpSoundEffect != null)
+                    AudioSource.PlayClipAtPoint(levelUpSoundEffect, transform.position, levelUpVolume);
+                OnLevelUp?.Invoke(level);
+            }
         }
 
         protected virtual bool CanCatchFish()

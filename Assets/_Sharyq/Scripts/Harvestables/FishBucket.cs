@@ -19,7 +19,12 @@ namespace _Sharyq
         [SerializeField] private Stat storageCapacityStat;
         [SerializeField] private int maxAmount = 10;
         [SerializeField] private float harvestRate = 2f;
+
+        [Header("Audio")]
         [SerializeField] private AudioClip soundEffect;
+        [SerializeField, Range(0f, 1f)] private float depositVolume = 0.4f;
+        [SerializeField] private AudioClip fullSoundEffect;
+        [SerializeField, Range(0f, 1f)] private float fullVolume = 0.5f;
 
         [SerializeField] private GameObject fillDisplay;
         [SerializeField] private XRGrabInteractable grab;
@@ -35,9 +40,13 @@ namespace _Sharyq
         private Coroutine harvestRoutine;
         private readonly List<Collider> solidColliders = new List<Collider>();
         private readonly List<LayerMask> originalExcludes = new List<LayerMask>();
+        private AchievementsManager am;
+        private bool filledBucketFirstTime = true;
 
         private void Awake()
         {
+            am = AchievementsManager.Instance;
+
             if (grab == null) grab = GetComponent<XRGrabInteractable>();
             if (grab == null)
             {
@@ -60,6 +69,12 @@ namespace _Sharyq
 
             grab.selectEntered.AddListener(OnGrabbed);
             grab.selectExited.AddListener(OnReleased);
+        }
+
+        void Start()
+        {
+            if (resources == null)
+                resources = FindFirstObjectByType<FishingResources>();
         }
 
         private void OnGrabbed(SelectEnterEventArgs args)
@@ -128,11 +143,26 @@ namespace _Sharyq
 
             resource.Add(accepted);
             amountInBucket += accepted;
-            if (soundEffect)
-                AudioSource.PlayClipAtPoint(soundEffect, transform.position);
+            if (amountInBucket == maxAmount && filledBucketFirstTime)
+            {
+                filledBucketFirstTime = false;
+                am.CompleteAchievement("Put down the rod bro");
+            }
+
+            PlayDepositSound();
 
             onDeposit.Invoke((float)amountInBucket / capacity);
             Destroy(fish.gameObject);
+        }
+
+        private void PlayDepositSound()
+        {
+            bool nowFull = amountInBucket >= maxAmount && fullSoundEffect != null;
+            AudioClip clip = nowFull ? fullSoundEffect : soundEffect;
+            float volume = nowFull ? fullVolume : depositVolume;
+
+            if (clip != null)
+                AudioSource.PlayClipAtPoint(clip, transform.position, volume);
         }
 
         public void Harvest()

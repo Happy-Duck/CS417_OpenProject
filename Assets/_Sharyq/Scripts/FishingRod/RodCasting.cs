@@ -14,7 +14,7 @@ namespace _Sharyq
         [SerializeField] private float castMultiplier = 6f;
         [SerializeField] private float maxCastSpeed = 40f;
         [SerializeField] private float minSwingSpeed = 0.5f;
-        [SerializeField, Range(0.2f, 0.9f)] private float swingThreshold = 0.5f;      
+        [SerializeField, Range(0.2f, 0.9f)] private float swingThreshold = 0.5f;
 
         [Header("Rope")]
         [SerializeField] private RopeBuilder rope;
@@ -28,6 +28,10 @@ namespace _Sharyq
         [SerializeField] private InputActionReference castActionLeftHandAsset;
         [SerializeField] private InputActionProperty velocityLeftAction;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip castClip;
+        [SerializeField] private Vector2 castPitchRange = new Vector2(0.9f, 1.3f);
 
         [Header("Debug")]
         [SerializeField] private bool useDebugVelocity = false;
@@ -124,6 +128,32 @@ namespace _Sharyq
             if (rope != null) rope.ResetToHeld();
         }
 
+        // Kept so existing UnityEvents still work
+        public void RemoveHookAndDisable() => DestroySelf();
+
+        /// <summary>
+        /// Destroys the rod, its rope (segments, line, joints on the hook) and leaves the hook alive.
+        /// </summary>
+        public void DestroySelf()
+        {
+            DisableCastInteraction();
+            _isCasting = false;
+            _swingSamples.Clear();
+
+            // make sure the hook isn't destroyed along with the rod
+            if (hookObject != null && hookObject.transform.IsChildOf(transform))
+                hookObject.transform.SetParent(null, true);
+
+            if (rope != null)
+            {
+                rope.DestroyRope();
+                if (!rope.transform.IsChildOf(transform))
+                    Destroy(rope.gameObject); // rope lives on a separate object
+            }
+
+            Destroy(gameObject);
+        }
+
         private void EnableCastInteraction()
         {
             if (_handToUse == null) return;
@@ -164,6 +194,15 @@ namespace _Sharyq
             worldVel = Vector3.ClampMagnitude(worldVel * castMultiplier, maxCastSpeed);
 
             Debug.Log($"Casted with Speed: {worldVel.magnitude:F2} u/s ({_swingSamples.Count} samples)");
+
+            float speed = worldVel.magnitude;
+            if (audioSource != null && castClip != null && speed > 0.01f)
+            {
+                float t = Mathf.Clamp01(speed / maxCastSpeed);
+                audioSource.pitch = Mathf.Lerp(castPitchRange.x, castPitchRange.y, t);
+                audioSource.PlayOneShot(castClip, Mathf.Lerp(0.5f, 1f, t));
+            }
+
             rope.Cast(worldVel);
             _swingSamples.Clear();
         }

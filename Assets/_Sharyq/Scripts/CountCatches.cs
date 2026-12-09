@@ -21,9 +21,7 @@ namespace _Sharyq {
         private void OnDisable()
         {
             if (hook)
-            {
                 hook.OnCatchRanked -= ChangeFishCaught;
-            }
         }
 
         private void ChangeFishCaught(FishResource fihh, CatchRank catchRank, float time)
