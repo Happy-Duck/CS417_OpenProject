@@ -71,6 +71,12 @@ namespace _Sharyq
 
         protected bool isHeld;
         protected bool hasBeenPlaced;
+        private bool paused = false;
+        public bool Paused
+        {
+            get => paused;
+            set => paused = value;
+        }
         protected Rigidbody body;
         private Coroutine harvestRoutine;
 
@@ -93,6 +99,11 @@ namespace _Sharyq
         protected virtual void Update()
         {
             if (!CanCatchFish()) return;
+            if (paused)
+            {
+                _currentTime = 0f;
+                return;
+            }
 
             _currentTime += Time.deltaTime;
             if (_currentTime >= _currentTimeMax)
