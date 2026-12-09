@@ -140,6 +140,15 @@ public class EOD_StatsController : MonoBehaviour
         StartNextStatTicking();
     }
 
+    private void OnEnable()
+    {
+        currentBox = 0;
+        waitingForTutorial = false;
+        if (gradeBox != null) gradeBox.text = "";
+        PopulateRows();
+        StartNextStatTicking();
+    }
+
     /// <summary>
     /// Populates statistic rows with current daily totals and display colors.
     /// </summary>
