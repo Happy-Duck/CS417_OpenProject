@@ -103,12 +103,10 @@ namespace _Sharyq
 
         private void Unpause()
         {
-            Debug.Log("There is Motion");
             paused = false;
         }
         private void Pause()
         {   
-            Debug.Log("Game Pause");
             paused = true;
         }
 

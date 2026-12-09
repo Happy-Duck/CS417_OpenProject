@@ -22,7 +22,6 @@ public class TestingDayNight : MonoBehaviour
     private void Start()
     {
         dayNightManager.StartDay();
-        //StartCoroutine(LoopDayNight());
     }
 
     private void Update()
@@ -41,17 +40,5 @@ public class TestingDayNight : MonoBehaviour
             }
             _currentTime = 0f;
         }
-    }
-
-    private IEnumerator LoopDayNight()
-    {
-        if (keepRunning)
-        {
-            yield return new WaitForSeconds(30);
-            Debug.Log("Switching");
-            if (day) dayNightManager.EndDay();
-            else dayNightManager.StartDay();
-            LoopDayNight();
-        }   
     }
 }
