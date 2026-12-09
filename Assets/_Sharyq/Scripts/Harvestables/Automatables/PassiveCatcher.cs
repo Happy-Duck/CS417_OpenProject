@@ -45,6 +45,7 @@ namespace _Sharyq
         [Header("References")]
         [SerializeField] protected GameObject fillDisplay;
         [SerializeField] protected XRGrabInteractable grab;
+        [SerializeField] private bool paused = false;
 
         protected int level = 1;
 
@@ -71,13 +72,8 @@ namespace _Sharyq
 
         protected bool isHeld;
         protected bool hasBeenPlaced;
-        private bool paused = false;
-        public bool Paused
-        {
-            get => paused;
-            set => paused = value;
-        }
         protected Rigidbody body;
+        protected DayNightManager dayNightManager;
         private Coroutine harvestRoutine;
 
         protected abstract string GetRandomFish();
@@ -94,16 +90,36 @@ namespace _Sharyq
             grab.selectExited.AddListener(OnReleased);
         }
 
-        protected virtual void Start() => CreateMaxTime();
+        protected virtual void Start() {
+            dayNightManager = FindObjectOfType<DayNightManager>();
+            if (dayNightManager)
+            {
+                dayNightManager.OnDayStarted.AddListener(Unpause);
+                dayNightManager.OnNightStarted.AddListener(Pause);
+            }
+            else { Debug.Log("No DayNightManager"); } 
+            CreateMaxTime();
+        }
+
+        private void Unpause()
+        {
+            Debug.Log("There is Motion");
+            paused = false;
+        }
+        private void Pause()
+        {   
+            Debug.Log("Game Pause");
+            paused = true;
+        }
 
         protected virtual void Update()
         {
-            if (!CanCatchFish()) return;
             if (paused)
             {
                 _currentTime = 0f;
                 return;
             }
+            if (!CanCatchFish()) return;
 
             _currentTime += Time.deltaTime;
             if (_currentTime >= _currentTimeMax)

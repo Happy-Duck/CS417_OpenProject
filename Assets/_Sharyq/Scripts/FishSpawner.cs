@@ -76,7 +76,7 @@ namespace _Sharyq
             }
             
             var fihh = Instantiate(fihhPrefabs[randomIndex], transform.position + randomPosition, Quaternion.identity).GetComponent<FishNavigation>();
-            Debug.Log("FIHH SPAWNED");
+            //Debug.Log("FIHH SPAWNED");
             fihh.HookObj = hookObj;
             _currentTime = 0f;
             currentFihh++;

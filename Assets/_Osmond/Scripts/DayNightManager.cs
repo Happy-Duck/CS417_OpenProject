@@ -3,9 +3,13 @@ using Dylan;
 using Osmond;
 using Shared;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class DayNightManager : MonoBehaviour
 {
+    public UnityEvent OnDayStarted;
+    public UnityEvent OnNightStarted;
+
     [Tooltip("Used for doubloon and tips")]
     [SerializeField]
     private Dubloons dubloons;
@@ -18,9 +22,6 @@ public class DayNightManager : MonoBehaviour
 
     [SerializeField]
     private CookingEvents cookingEvents;
-
-    [SerializeField]
-    private BucketBuddy bucketBuddy;
 
     [SerializeField]
     private Material dayBox;
@@ -42,6 +43,7 @@ public class DayNightManager : MonoBehaviour
 
     private void Start()
     {
+        if (!cookingEvents) return;
         cookingEvents.OnCompleted.AddListener(IncrementDishes);
     }
 
@@ -53,30 +55,31 @@ public class DayNightManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets the skybox to daytime, undocks the ship, and enables bucket buddy
+    /// Sets the skybox to daytime, undocks the ship
     /// </summary>
     public void StartDay()
     {
         if (summaryScreenManager != null) summaryScreenManager.gameObject.SetActive(false);
-        if (bucketBuddy != null) bucketBuddy.enabled = true;
-        steeringController.enabled = true;
+        if (steeringController)
+            steeringController.enabled = true;
 
         RenderSettings.skybox = dayBox;
         DynamicGI.UpdateEnvironment();
+        OnDayStarted.Invoke();
         ResetDailyStats();
     }
 
     /// <summary>
     /// Ship should be docked by now
-    /// For now, only disable bucket buddy's passive collection
     /// </summary>
 
     public void EndDay()
     {
-        if (bucketBuddy != null) bucketBuddy.enabled = false;
-
-        shipAutopilot.CancelAutopilot();
-        steeringController.enabled = false;
+        if (shipAutopilot)
+            shipAutopilot.CancelAutopilot();
+        if (steeringController)
+            steeringController.enabled = false;
+        OnNightStarted.Invoke();
     }
 
     /// <summary>
