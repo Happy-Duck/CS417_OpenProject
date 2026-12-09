@@ -233,6 +233,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   resources: {fileID: 0}
+  storageCapacityStat: {fileID: 11400000, guid: b6870a39aa1e2684baf307d1c2602d8b, type: 2}
   maxAmount: 10
   harvestRate: 2
   fillDisplay: {fileID: 8452245622050992500}

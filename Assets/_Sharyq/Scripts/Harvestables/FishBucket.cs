@@ -16,6 +16,7 @@ namespace _Sharyq
         public UnityEvent<float> onFillChanged;
 
         [SerializeField] private FishingResources resources;
+        [SerializeField] private Stat storageCapacityStat;
         [SerializeField] private int maxAmount = 10;
         [SerializeField] private float harvestRate = 2f;
         [SerializeField] private AudioClip soundEffect;
@@ -25,6 +26,10 @@ namespace _Sharyq
 
         private int amountInBucket = 0;
         private bool isHeld = false;
+
+        private int MaxAmount => storageCapacityStat != null
+            ? Mathf.Max(1, Mathf.RoundToInt(storageCapacityStat.Value))
+            : maxAmount;
 
         private Rigidbody body;
         private Coroutine harvestRoutine;
@@ -86,6 +91,23 @@ namespace _Sharyq
             }
         }
 
+        private void OnEnable()
+        {
+            if (storageCapacityStat != null)
+                storageCapacityStat.OnStatChanged += HandleStorageCapacityChanged;
+        }
+
+        private void OnDisable()
+        {
+            if (storageCapacityStat != null)
+                storageCapacityStat.OnStatChanged -= HandleStorageCapacityChanged;
+        }
+
+        private void HandleStorageCapacityChanged(float _)
+        {
+            onFillChanged.Invoke((float)amountInBucket / MaxAmount);
+        }
+
         private void LateUpdate()
         {
             Vector3 euler = transform.eulerAngles;
@@ -98,17 +120,18 @@ namespace _Sharyq
         {
             if (isHeld) return;
             if (!other.TryGetComponent(out FishResource fish)) return;
-            if (amountInBucket >= maxAmount) return;
+            int capacity = MaxAmount;
+            if (amountInBucket >= capacity) return;
             if (!resources.TryGet(fish.GetResource(), out Resource resource)) return;
 
-            int accepted = Mathf.Min(fish.GetAmount(), maxAmount - amountInBucket);
+            int accepted = Mathf.Min(fish.GetAmount(), capacity - amountInBucket);
 
             resource.Add(accepted);
             amountInBucket += accepted;
             if (soundEffect)
                 AudioSource.PlayClipAtPoint(soundEffect, transform.position);
 
-            onDeposit.Invoke((float)amountInBucket / maxAmount);
+            onDeposit.Invoke((float)amountInBucket / capacity);
             Destroy(fish.gameObject);
         }
 
@@ -125,7 +148,7 @@ namespace _Sharyq
             while (amountInBucket > 0 && !isHeld)
             {
                 amountInBucket--;
-                onFillChanged.Invoke((float)amountInBucket / maxAmount);
+                onFillChanged.Invoke((float)amountInBucket / MaxAmount);
                 yield return wait;
             }
 
