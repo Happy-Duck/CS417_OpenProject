@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace _Sharyq
@@ -5,16 +6,61 @@ namespace _Sharyq
     public class PortalTeleport : MonoBehaviour
     {
         [SerializeField] private Transform teleportPoint;
+        [Header("Usage")]
+        [SerializeField] private bool limitUses = false;
+        [SerializeField] private int limitUsesValue = 3;
+        [SerializeField] private GameObject portalDisplay;
+        [SerializeField] private TMP_Text text;
+        
+        private int _uses = 0;
+        private Collider _collider;
+        private DayNightManager dayNightManager;
+
+        private void Awake()
+        {
+            _collider = GetComponent<Collider>();
+        }
+
+        private void Start()
+        {
+            dayNightManager = FindObjectOfType<DayNightManager>();
+            if (dayNightManager)
+            {
+                dayNightManager.OnDayStarted.AddListener(OnDay);
+            }
+        }
 
         private void OnTriggerEnter(Collider other)
         {
             if (other.CompareTag("Player"))
+            {
                 Teleport(other.transform);
+            }
         }
 
         private void Teleport(Transform player)
         {
             player.position = teleportPoint.position;
+            _uses++;
+            if (limitUses && _uses >= limitUsesValue)
+            {
+                _collider.enabled = false;
+                portalDisplay.SetActive(false);
+                TextUpdate();
+            }
+        }
+
+        private void TextUpdate()
+        {
+            text.text = $"{_uses}/{limitUsesValue} Uses Left";
+        }
+
+        private void OnDay()
+        {
+            _uses = 0;
+            _collider.enabled = true;
+            portalDisplay.SetActive(true);
+            TextUpdate();
         }
     }
 }
