@@ -949,6 +949,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1852611614288052014, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
   m_PrefabInstance: {fileID: 352913110}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &352913112 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4203620136655762404, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
+  m_PrefabInstance: {fileID: 352913110}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a518c815673534d41bc9e3b6674915de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CountCatches
 --- !u!1001 &354583035
 PrefabInstance:
   m_ObjectHideFlags: 0
