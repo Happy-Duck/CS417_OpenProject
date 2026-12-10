@@ -84,6 +84,7 @@ public class DayNightManager : MonoBehaviour
     private float seaTimer;
     private bool endDayPromptShown;
     private bool endNightPromptShown;
+    private int nightStartFrame = -1;
     private Coroutine endNightRoutine;
     private GameObject endDayInstance;
     private Button endDayButton;
@@ -152,7 +153,7 @@ public class DayNightManager : MonoBehaviour
             return;
         }
 
-        if (phase == Phase.Night && !endNightPromptShown)
+        if (phase == Phase.Night && !endNightPromptShown && Time.frameCount > nightStartFrame + 1)
         {
             if (IsNightServiceFinished())
             {
@@ -201,6 +202,7 @@ public class DayNightManager : MonoBehaviour
     {
         TransitionTo(Phase.Night);
         endNightPromptShown = false;
+        nightStartFrame = Time.frameCount;
         SetSkybox(nightBox);
         if (customerSpawner != null) customerSpawner.nightShift = true;
     }
@@ -252,7 +254,7 @@ public class DayNightManager : MonoBehaviour
         if (phase != Phase.Docked) return;
         if (customerSpawner != null && customerSpawner.nightShift) return;
         if (summaryScreenManager != null && summaryScreenManager.gameObject.activeInHierarchy) return;
-        StartNight();
+        //StartNight();
     }
 
     public void NavigateToPort()
@@ -285,6 +287,7 @@ public class DayNightManager : MonoBehaviour
 
         Debug.LogWarning("[DayNightManager] Cannot force return to port: no reachable port or NavMeshAgent found.", this);
         EndDay();
+        //StartNight();
     }
 
     private PortDiscovery FindNearestPort(bool discoveredOnly)
