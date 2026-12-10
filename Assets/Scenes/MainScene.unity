@@ -139,19 +139,19 @@ MonoBehaviour:
   title: Welcome to Seven Seats!
   message: 
   pages:
-  - 'Aye Aye Captain! Welcome yo your new vessel, and establishment for business!
+  - 'Aye Aye Captain! Welcome to your new vessel, and establishment for business!
 
 
     We
-    cant afford to burn daylight! So lets get started!'
+    can''t afford to burn daylight! So let''s get started!'
   - Here at your helm! this is your command center! its where you guide your ship
     to the Islands you see not so far away!
   - "On your right side is the fishing command center matery! its where you can unfill
-    you fishing gear, as well as get yourself on the front lines of the boat! This
-    part is important for our resource gatherin(We need to feed the customers something
-    afterall)\t"
+    your fishing gear, as well as get yourself on the front lines of the boat! This
+    part is important for our resource gathering (We need to feed the customers something
+    after all)\t"
   - "Once its night time, You should be able to go down to the kitchen(Other end
-    of the Ship, down the stiars) to start cooking Argh!\t"
+    of the Ship, down the stairs) to start cooking Argh!\t"
   id: Game1
   triggerMode: 0
   showDistance: 8
