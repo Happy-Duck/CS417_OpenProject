@@ -1,102 +1,131 @@
-using System;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq
 {
     public class FishNavigation : MonoBehaviour
     {
-        private float Speed { get; set; }
-        
-        private float hungerLevel;
-        public float Hunger
-        {
-            get => hungerLevel;
-            set
-            {
-                if (value < 0f)
-                {
-                    hungerLevel = 0f;
-                }
-                else if (value > 1f)
-                {
-                    hungerLevel = 1f;
-                }
-                else 
-                {
-                    hungerLevel = value;
-                }
-            }
-        }
-        
-        private float smellRange;
-        public float Smell
-        {
-            get => smellRange;
-            set
-            {
-                if (value < 0f)
-                {
-                    smellRange = 0f;
-                }
-                else if (value > 15f)
-                {
-                    smellRange = 15f;
-                }
-                else 
-                {
-                    smellRange = value;
-                }
-            }
-        }
+        [SerializeField] private float speed = 2f;
+        [SerializeField] private float wanderRadius = 8f;
+        [SerializeField] private float wanderPause = 1f;
+        [SerializeField] private float biteDistance = 0.75f;
+        [SerializeField, Range(0f, 1f)] private float hungerLevel = 0.5f;
+        [SerializeField, Range(0f, 15f)] private float smellRange = 8f;
+
+        public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
+        public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
 
         private NavMeshAgent navMeshAgent;
+        private XRGrabInteractable grab;
         private float baitInterest;
+        private float pauseTimer;
+        private bool chasingBait;
+        private bool isHooked;
+        private bool isCaught;
+
+        private bool HookAvailable => HookObj && HookObj.CanFishAttach && !HookObj.Fish;
 
         private void Awake()
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
+            navMeshAgent.speed = speed;
+            grab = GetComponent<XRGrabInteractable>();
+            if (grab != null) grab.enabled = false;
         }
 
         private void Start()
         {
-            Vector3 pos = HookObj.transform.position;
-            TryGetRandomNavMeshPosition(out pos);
-            navMeshAgent.SetDestination(pos);
-        }
-        
-        private bool TryGetRandomNavMeshPosition(out Vector3 position)
-        {
-            Vector3 center = transform.position;
-            Vector3 randomPoint = center + Random.insideUnitSphere * smellRange;
-
-            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, smellRange, NavMesh.AllAreas))
-            {
-                position = hit.position;
-                return true;
-            }
-
-            position = center;
-            return false;
+            if (HookObj == null) HookObj = FindFirstObjectByType<Hook>();
+            Wander();
         }
 
         private void Update()
         {
-            if (Vector3.Distance(HookObj.transform.position, transform.position) < smellRange && !HookObj.Fish)
-                baitInterest += Time.deltaTime * (1 + hungerLevel);
-            else
+            if (isHooked) return;
+
+            bool hookInRange = HookAvailable &&
+                Vector3.Distance(HookObj.transform.position, transform.position) < smellRange;
+
+            baitInterest += Time.deltaTime * (hookInRange ? (1 + hungerLevel) : -hungerLevel);
+            baitInterest = Mathf.Clamp(baitInterest, 0f, 1f);
+
+            if (baitInterest >= 1f && HookAvailable)
             {
-                baitInterest -= Time.deltaTime * hungerLevel;
+                chasingBait = true;
+                Vector3 target = HookObj.transform.position;
+                navMeshAgent.SetDestination(target);
+
+                Vector3 delta = target - transform.position;
+                delta.y = 0f;
+                if (delta.magnitude <= biteDistance)
+                    HookObj.TryBite(this);
+                return;
             }
 
-            if (baitInterest >= 1f)
+            if (chasingBait)
             {
-                navMeshAgent.SetDestination(HookObj.transform.position);
+                chasingBait = false;
+                Wander();
             }
+
+            if (!navMeshAgent.pathPending && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance + 0.1f)
+            {
+                pauseTimer += Time.deltaTime;
+                if (pauseTimer >= wanderPause)
+                {
+                    pauseTimer = 0f;
+                    Wander();
+                }
+            }
+        }
+
+        private bool TryGetRandomNavMeshPosition(float radius, out Vector3 position)
+        {
+            Vector3 randomPoint = transform.position + Random.insideUnitSphere * radius;
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, radius, NavMesh.AllAreas))
+            {
+                position = hit.position;
+                return true;
+            }
+            position = transform.position;
+            return false;
+        }
+
+        private void Wander()
+        {
+            if (TryGetRandomNavMeshPosition(wanderRadius, out Vector3 pos))
+                navMeshAgent.SetDestination(pos);
+        }
+
+        public void OnCaught()
+        {
+            if (!isHooked || isCaught) return;
+            isCaught = true;
+
+            transform.SetParent(null, true);
+
+            if (TryGetComponent(out Rigidbody fishRb))
+                fishRb.isKinematic = false;
+
+            if (grab != null)
+                grab.enabled = true;
+        }
+
+        public void OnHooked(Transform hook)    
+        {
+            isHooked = true;
+            chasingBait = false;
+
+            navMeshAgent.enabled = false;
+            if (TryGetComponent(out Rigidbody fishRb))
+                fishRb.isKinematic = true;
+
+            transform.SetParent(hook, true);
+            transform.position = hook.position;
         }
     }
 }
-
