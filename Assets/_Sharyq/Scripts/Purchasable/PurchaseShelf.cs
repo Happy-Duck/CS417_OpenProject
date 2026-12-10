@@ -7,7 +7,6 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq {
 	public class PurchaseShelf : MonoBehaviour {
-		// passes the name of the resource that was paid and the amount
 		public UnityEvent<string, int> onPurchase;
 		public UnityEvent onReturned;
 
@@ -16,8 +15,8 @@ namespace _Sharyq {
 		[SerializeField] private Transform spawnParent;
 		[SerializeField] private float restockDelay = 1f;
 
-		[SerializeField] private Resource costResource;
 		[SerializeField] private int costAmount = 0;
+		[SerializeField] private Dubloons dubloons;
 
 		[SerializeField] AudioClip paySound;
 		[SerializeField] AudioClip failSound;
@@ -36,6 +35,13 @@ namespace _Sharyq {
 		private Transform ShelfPoint => displayPoint != null ? displayPoint : transform;
 
 		private void Start() {
+			if (dubloons == null) {
+				dubloons = FindFirstObjectByType<Dubloons>();
+				if (dubloons == null && costAmount > 0) {
+					Debug.LogError("PurchaseShelf: no Dubloons found in the scene", this);
+				}
+			}
+
 			Restock();
 		}
 
@@ -79,7 +85,7 @@ namespace _Sharyq {
 			if (priceTag != null) priceTag.Hide();
 			if (paySound != null) AudioSource.PlayClipAtPoint(paySound, transform.position);
 			Invoke(nameof(Restock), restockDelay);
-			onPurchase.Invoke(costResource != null ? costResource.name : "", costAmount);
+			onPurchase.Invoke("Dubloons", costAmount);
 		}
 
 		private IEnumerator ReturnRoutine(Transform item, Rigidbody rb) {
@@ -129,14 +135,17 @@ namespace _Sharyq {
 		}
 
 		private bool TryPay() {
-			if (costResource == null || costAmount <= 0) return true;
-			return costResource.TrySpend(costAmount);
+			if (costAmount <= 0) return true;
+			if (dubloons == null) return false;
+			if (dubloons.dubloons < costAmount) return false;
+
+			dubloons.Subtract(costAmount);
+			return true;
 		}
 
 		private string BuildPriceText() {
-			if (costResource == null || costAmount <= 0) return "Free";
-			if (costResource.name == "Dollar") return "$" + costAmount;
-			return costAmount + " " + costResource.name;
+			if (costAmount <= 0) return "Free";
+			return costAmount + " Dubloons";
 		}
 
 		private void OnDestroy() {

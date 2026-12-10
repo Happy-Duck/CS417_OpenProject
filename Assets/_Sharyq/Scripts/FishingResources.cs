@@ -35,6 +35,9 @@ namespace _Sharyq
         // Achievements
         private bool diversePortfolio = false;
         private bool mrKrabs = false;
+        private float salmonInit;
+        private float tunaInit;
+        private float flounderInit;
 
         private void Awake()
         {
@@ -54,6 +57,11 @@ namespace _Sharyq
             am = AchievementsManager.Instance;
             bait.Value = 10;
 
+            salmonInit = salmon.Value;
+            tunaInit = tuna.Value;
+            flounderInit = flounder.Value;
+            Debug.Log(salmonInit);
+
             //salmon.Value = 10;
             //tuna.Value = 10;
             //flounder.Value = 10;
@@ -67,12 +75,13 @@ namespace _Sharyq
 
         private void Update()
         {
-            if (!diversePortfolio && salmon.Value > 0 && tuna.Value > 0 && flounder.Value > 0)
+            if (!diversePortfolio && salmon.Value > salmonInit && tuna.Value > tunaInit && flounder.Value > flounderInit)
             {
+                Debug.Log("Salmon:" + salmon.Value);
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");
             }
-            if (!diversePortfolio && salmon.Value > 0 && debug)
+            if (!diversePortfolio && salmon.Value > salmon.Value && debug)
             {
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");
