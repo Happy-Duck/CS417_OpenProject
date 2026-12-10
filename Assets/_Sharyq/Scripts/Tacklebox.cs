@@ -11,23 +11,32 @@ namespace _Sharyq
     {
         [SerializeField] private XRGrabInteractable baitPrefab;
         [SerializeField] private Resource baitResource;
+        protected override void OnHoverEntered(HoverEnterEventArgs args)
+        {
+            base.OnHoverEntered(args);
+            Debug.Log("Tacklebox hovered", this);
+        }
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
+            Debug.Log($"Tacklebox selected, tuna={baitResource?.Value}", this);
             StartCoroutine(SpawnAndTransfer(args.interactorObject));
         }
 
         private IEnumerator SpawnAndTransfer(IXRSelectInteractor interactor)
         {
-            if (baitResource == null || !baitResource.TrySpend(1)) yield break;
+            if (baitPrefab == null || baitResource == null || !baitResource.TrySpend(1)) yield break;
 
-            var clone = Instantiate(baitPrefab, transform.position, transform.rotation);
+            Transform attach = interactor.GetAttachTransform(this);
+            var clone = Instantiate(baitPrefab, attach.position, attach.rotation);
 
             yield return null;
 
             interactionManager.SelectExit(interactor, this);
             interactionManager.SelectEnter(interactor, clone);
         }
+
+
     }
 }

@@ -81,7 +81,7 @@ namespace Alyssa
         void Show()
         {
             if (panel != null || seen.Contains(id)) return;
-            if (requireConfirm && TutorialPanel.ModalOpen) return;   // wait for the open one
+            //if (requireConfirm && TutorialPanel.ModalOpen) return;   // wait for the open one
 
             string[] content = (pages != null && pages.Length > 0) ? pages : new[] { message };
 
