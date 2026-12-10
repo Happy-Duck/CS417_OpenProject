@@ -638,6 +638,7 @@ GameObject:
   - component: {fileID: 2840442967634860453}
   - component: {fileID: 1686018301369035184}
   - component: {fileID: 3224596842159835506}
+  - component: {fileID: 4802750494350489938}
   m_Layer: 0
   m_Name: FishingGame
   m_TagString: Untagged
@@ -770,6 +771,21 @@ MonoBehaviour:
   achievementName: Should I feed this to the customers
   objects:
   - {fileID: 8111018791403631126}
+--- !u!114 &4802750494350489938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5636670087899104530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c84a14880f96dd4c978ee5b411a5998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.EnableAfterDay
+  dayToEnableAfter: 1
+  daysPassed: 0
+  gameObject: {fileID: 1982253758986708946}
 --- !u!1 &6494257919967463440
 GameObject:
   m_ObjectHideFlags: 0
