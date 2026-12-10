@@ -250,18 +250,12 @@ namespace Dylan {
                         carriedDish = dish;
                         dish.Carry(transform);
                     }
-                    else SailingAchievements.CompleteInDylanScene(SailingAchievements.DishDefender);
                     break;
                 case SeagullState.Escaping:
                     if (hp <= 0) break;
                     hp--;
                     if (hp > 0) break;
-                    SailingAchievements.CompleteInDylanScene(SailingAchievements.GullDown);
-                    if (carriedDish)
-                    {
-                        carriedDish.Drop();
-                        SailingAchievements.CompleteInDylanScene(SailingAchievements.DishDefender);
-                    }
+                    if (carriedDish) carriedDish.Drop();
                     Destroy(gameObject);
                     break;
             }

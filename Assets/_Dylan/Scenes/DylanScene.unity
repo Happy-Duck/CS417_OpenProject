@@ -3778,7 +3778,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1953810001}
-  - component: {fileID: 1953810012}
   m_Layer: 0
   m_Name: DylanSceneRoot
   m_TagString: Untagged
@@ -3815,7 +3814,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.size
-      value: 30
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.data[8].name
@@ -4041,134 +4040,6 @@ PrefabInstance:
       propertyPath: achievements.Array.data[21].requiredAchievementsNames.Array.size
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[22].name
-      value: Dish Defender
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[22].description
-      value: Protect a dish from a seagull or recover one it stole.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[22].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[22].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[23].name
-      value: Gull Down
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[23].description
-      value: Defeat a fleeing seagull.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[23].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[23].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[24].name
-      value: First Responder
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[24].description
-      value: Put out a fire.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[24].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[24].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[25].name
-      value: Fire, Fire, Fire
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[25].description
-      value: Have at least 10 fires burning at once.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[25].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[25].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[26].name
-      value: Maiden Voyage
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[26].description
-      value: Sail 500 m in one session.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[26].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[26].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[27].name
-      value: Seasoned Skipper
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[27].description
-      value: Sail 2.5 km in one session.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[27].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[27].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[28].name
-      value: Master Mariner
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[28].description
-      value: Sail 5 km in one session.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[28].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[28].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[29].name
-      value: Island Explorer
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[29].description
-      value: Discover every island.
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[29].achieved
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[29].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4186,38 +4057,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
---- !u!114 &1953810011 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-  m_PrefabInstance: {fileID: 1953810010}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f3d108f2d0cc1e42a56b9847fd596b1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Shared.AchievementsManager
---- !u!114 &1953810012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1953810000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1170979aee049aa99abcf98d2edabbf, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Dylan.SailingAchievements
-  manager: {fileID: 1953810011}
-  ship: {fileID: 1127223140}
-  icons:
-    diagram: {fileID: 0}
-    confirmIcon: {fileID: 0}
-    dismissIcon: {fileID: 0}
-    imageMaterial: {fileID: 2100000, guid: 91b3ac17553c4fd387669c728aa6d30f, type: 2}
-    font: {fileID: 11400000, guid: f675742eaf9c20a4f909d78ee7a14fed, type: 2}
-    textMaterial: {fileID: 2100000, guid: c5340088affa7b6418a70a596e608408, type: 2}
 --- !u!1 &1953810020
 GameObject:
   m_ObjectHideFlags: 0
