@@ -651,7 +651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6985519056789590130, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7741711870598905153, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: m_AnchorMax.x
@@ -679,7 +679,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4657230397897385947, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 506653120}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3430187003757743658, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       insertIndex: -1
@@ -716,6 +719,7 @@ MonoBehaviour:
   dubloons: {fileID: 9059765455388592085}
   countCatches: {fileID: 352913112}
   customerSpawner: {fileID: 9059765455388592084}
+  callBell: {fileID: 0}
   cookingEvents: {fileID: 11400000, guid: 5584e3efe6dc423fbed162226b1367cf, type: 2}
   dayBox: {fileID: 2100000, guid: c56e28e54cac24b04ae3dd957d214534, type: 2}
   nightBox: {fileID: 2100000, guid: 51b74d7bad397457d883c5940f7664d8, type: 2}
@@ -723,11 +727,15 @@ MonoBehaviour:
   shipControl: {fileID: 1127223143}
   steeringController: {fileID: 6313982124878968433}
   shipAutopilot: {fileID: 1127223141}
+  shipSpeed: {fileID: 0}
+  helmTeleportPoint: {fileID: 0}
   maxSeaDurationSeconds: 900
   endDayPrefab: {fileID: 820356154678178924, guid: ebac788d2503a9945858c6bad4b25852, type: 3}
   endDayPromptDistance: 2.2
   endDayPromptHeightOffset: -0.1
-  endDayFollowSpeed: 8
+  endNightPrefab: {fileID: 820356154678178924, guid: cb949eead3d59f4429de515a9d73c7e7, type: 3}
+  endNightPromptDistance: 2.2
+  endNightPromptHeightOffset: -0.1
   CompletedDishes: 0
 --- !u!114 &242378699 stripped
 MonoBehaviour:
@@ -1488,6 +1496,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
   m_PrefabInstance: {fileID: 441087506}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &506653119
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 506653120}
+  m_Layer: 0
+  m_Name: HelmTeleportPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &506653120
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 506653119}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0.000003010034}
+  m_LocalPosition: {x: 4.63, y: -1.1, z: -12.64}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 242378696}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!1001 &541183105
 PrefabInstance:
   m_ObjectHideFlags: 0

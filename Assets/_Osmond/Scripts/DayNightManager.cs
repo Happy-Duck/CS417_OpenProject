@@ -59,6 +59,10 @@ public class DayNightManager : MonoBehaviour
     [SerializeField] 
     private Stat shipSpeed;
 
+    [Tooltip("Target transform to teleport the player to when night ends (e.g. 'helm teleport point'). Falls back to finding 'helm teleport point' or ShipLink.Board() if unassigned.")]
+    [SerializeField]
+    private Transform helmTeleportPoint;
+
 
     [Header("Sea Timer & Return-to-Port Prompt")]
     [Tooltip("Seconds out at sea before showing the EndDay return-to-port prompt (900s = 15 minutes).")]
@@ -67,14 +71,24 @@ public class DayNightManager : MonoBehaviour
     [SerializeField] private float endDayPromptDistance = 2.2f;
     [SerializeField] private float endDayPromptHeightOffset = -0.1f;
 
+    [Header("End-of-Night Prompt")]
+    [SerializeField] private GameObject endNightPrefab;
+    [SerializeField] private float endNightPromptDistance = 2.2f;
+    [SerializeField] private float endNightPromptHeightOffset = -0.1f;
+
     public int CompletedDishes = 0;
+
+    private const float NightShiftStartGraceSeconds = 1f;
 
     private Phase phase = Phase.Day;
     private float seaTimer;
     private bool endDayPromptShown;
+    private bool endNightPromptShown;
     private Coroutine endNightRoutine;
     private GameObject endDayInstance;
     private Button endDayButton;
+    private GameObject endNightInstance;
+    private Button endNightButton;
     private NavMeshAgent shipAgent;
 
     private void OnEnable()
@@ -106,6 +120,7 @@ public class DayNightManager : MonoBehaviour
     private void OnDestroy()
     {
         if (endDayButton != null) endDayButton.onClick.RemoveListener(NavigateToPort);
+        if (endNightButton != null) endNightButton.onClick.RemoveListener(EndNight);
     }
 
     private void Update()
@@ -122,14 +137,28 @@ public class DayNightManager : MonoBehaviour
             return;
         }
 
-        if (phase != Phase.Day || endDayPromptShown) return;
         if (summaryScreenManager != null && summaryScreenManager.gameObject.activeInHierarchy) return;
 
-        seaTimer += Time.deltaTime;
-        if (seaTimer >= maxSeaDurationSeconds)
+        if (phase == Phase.Day)
         {
-            endDayPromptShown = true;
-            ShowEndDayPrompt();
+            if (endDayPromptShown) return;
+
+            seaTimer += Time.deltaTime;
+            if (seaTimer >= maxSeaDurationSeconds)
+            {
+                endDayPromptShown = true;
+                ShowEndDayPrompt();
+            }
+            return;
+        }
+
+        if (phase == Phase.Night && !endNightPromptShown)
+        {
+            if (IsNightServiceFinished())
+            {
+                endNightPromptShown = true;
+                ShowEndNightPrompt();
+            }
         }
     }
 
@@ -143,6 +172,7 @@ public class DayNightManager : MonoBehaviour
         TransitionTo(Phase.Day);
         seaTimer = 0f;
         endDayPromptShown = false;
+        endNightPromptShown = false;
 
         if (customerSpawner != null) customerSpawner.nightShift = false;
         if (summaryScreenManager != null) summaryScreenManager.gameObject.SetActive(false);
@@ -170,23 +200,43 @@ public class DayNightManager : MonoBehaviour
     public void StartNight()
     {
         TransitionTo(Phase.Night);
+        endNightPromptShown = false;
         SetSkybox(nightBox);
         if (customerSpawner != null) customerSpawner.nightShift = true;
     }
 
     /// <summary>
-    /// Begins End-of-Day Summary Screen showing.
+    /// Teleports the player to the helm and begins End-of-Day Summary Screen showing.
     /// </summary>
     public void EndNight()
     {
         bool waitShift = customerSpawner != null && customerSpawner.nightShift;
         TransitionTo(Phase.Summary);
+        TeleportToHelm();
         if (customerSpawner != null) customerSpawner.nightShift = false;
 
         if (waitShift && gameObject.activeInHierarchy)
             endNightRoutine = StartCoroutine(ShowSummaryNextFrame());
         else if (summaryScreenManager != null)
             summaryScreenManager.gameObject.SetActive(true);
+    }
+
+    private void TeleportToHelm()
+    {
+        Transform target = helmTeleportPoint;
+        if (target == null)
+        {
+            GameObject found = GameObject.Find("HelmTeleportPoint");
+            if (found != null) target = found.transform;
+        }
+
+        if (target != null)
+        {
+            PlayerRig.TeleportTo(target.position, target.rotation);
+            return;
+        }
+
+        if (ShipLink.Active != null) ShipLink.Active.Board();
     }
 
     private IEnumerator ShowSummaryNextFrame()
@@ -261,10 +311,25 @@ public class DayNightManager : MonoBehaviour
         return !shipAgent.hasPath || (shipAgent.velocity.sqrMagnitude <= 0.0025f && shipAgent.remainingDistance <= shipAgent.stoppingDistance + 0.01f);
     }
 
+    private bool IsNightServiceFinished()
+    {
+        if (customerSpawner == null || !customerSpawner.isActiveAndEnabled || !customerSpawner.nightShift) return false;
+        if (customerSpawner.food == null || customerSpawner.food.HasFood()) return false;
+        if (customerSpawner.queue != null && customerSpawner.queue.Count > 0) return false;
+
+        if (customerSpawner.seats != null)
+        {
+            foreach (CustomerSeat seat in customerSpawner.seats)
+            {
+                if (seat != null && seat.isTaken) return false;
+            }
+        }
+
+        return FindAnyObjectByType<Customer>(FindObjectsInactive.Exclude) == null;
+    }
+
     private void ShowEndDayPrompt()
     {
-        if (endDayPrefab == null) return;
-
         // Toggling off invokes SteeringController.OnDisable(), exiting helm/map and re-enabling XR raycasters.
         if (steeringController != null && steeringController.enabled)
         {
@@ -272,21 +337,45 @@ public class DayNightManager : MonoBehaviour
             steeringController.enabled = true;
         }
 
-        if (endDayInstance == null)
+        ShowPrompt(endDayPrefab, ref endDayInstance, ref endDayButton, NavigateToPort, endDayPromptDistance, endDayPromptHeightOffset);
+    }
+
+    private void ShowEndNightPrompt()
+    {
+        if (endNightPrefab == null)
         {
-            endDayInstance = endDayPrefab.scene.IsValid() ? endDayPrefab : Instantiate(endDayPrefab);
-            endDayButton = endDayInstance.GetComponentInChildren<Button>(true);
-            if (endDayButton != null) endDayButton.onClick.AddListener(NavigateToPort);
+            EndNight();
+            return;
+        }
+
+        ShowPrompt(endNightPrefab, ref endNightInstance, ref endNightButton, EndNight, endNightPromptDistance, endNightPromptHeightOffset);
+    }
+
+    private void ShowPrompt(
+        GameObject prefab,
+        ref GameObject instance,
+        ref Button button,
+        UnityAction onClick,
+        float distance,
+        float heightOffset)
+    {
+        if (prefab == null) return;
+
+        if (instance == null)
+        {
+            instance = prefab.scene.IsValid() ? prefab : Instantiate(prefab);
+            button = instance.GetComponentInChildren<Button>(true);
+            if (button != null) button.onClick.AddListener(onClick);
         }
 
         if (Camera.main != null)
         {
             Transform cam = Camera.main.transform;
-            Transform ui = endDayInstance.transform;
+            Transform ui = instance.transform;
             ui.SetParent(null, false);
-            ui.localScale = endDayPrefab.transform.localScale;
+            ui.localScale = prefab.transform.localScale;
             Vector3 flatFwd = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
-            ui.position = cam.position + (flatFwd.sqrMagnitude > 0.0001f ? flatFwd.normalized : cam.forward) * endDayPromptDistance + Vector3.up * endDayPromptHeightOffset;
+            ui.position = cam.position + (flatFwd.sqrMagnitude > 0.0001f ? flatFwd.normalized : cam.forward) * distance + Vector3.up * heightOffset;
             ui.rotation = Quaternion.LookRotation(ui.position - cam.position, Vector3.up);
 
             Transform ship = ShipLink.Active != null && ShipLink.Active.Ship != null ? ShipLink.Active.Ship
@@ -296,7 +385,7 @@ public class DayNightManager : MonoBehaviour
                 ui.SetParent(ship, true);
         }
 
-        endDayInstance.SetActive(true);
+        instance.SetActive(true);
     }
 
     private void TransitionTo(Phase next)
@@ -308,6 +397,7 @@ public class DayNightManager : MonoBehaviour
             shipAgent.updateRotation = false;
         }
         if (endDayInstance != null) endDayInstance.SetActive(false);
+        if (endNightInstance != null) endNightInstance.SetActive(false);
         phase = next;
     }
 
