@@ -1,7 +1,14 @@
 fileFormatVersion: 2
-guid: 4b56664cc695d9a4e86dd4f5cd7a5474
+guid: 4ac6ff861c73c4e478172ae364ceeb2a
 DefaultImporter:
   externalObjects: {}
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156748
+  packageName: Low Poly Animated People
+  packageVersion: 3.02
+  assetPath: Assets/polyperfect/Low Poly Animated People/README_LowPolyAnimatedPeople.pdf
+  uploadId: 827248
