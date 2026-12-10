@@ -19,6 +19,7 @@ namespace _Sharyq
         private void Awake()
         {
             _collider = GetComponent<Collider>();
+            TextUpdate();
         }
 
         private void Start()
