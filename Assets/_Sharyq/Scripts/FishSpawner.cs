@@ -69,7 +69,7 @@ namespace _Sharyq
 
         private bool CanSpawnFihh()
         {
-            if (currentFihh >= maxFihh) return false;
+            //if (currentFihh >= maxFihh) return false;
             if (!spawnEnabled) return false;
 
             return true;

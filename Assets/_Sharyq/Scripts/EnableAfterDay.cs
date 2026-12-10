@@ -23,7 +23,7 @@ namespace _Sharyq {
 			daysPassed++;
 			if (daysPassed >= dayToEnableAfter)
 			{
-				
+				gameObject.SetActive(true);
 			}
 		}
     }
