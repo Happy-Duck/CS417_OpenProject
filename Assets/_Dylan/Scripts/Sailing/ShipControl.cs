@@ -11,14 +11,12 @@ namespace Dylan
         [SerializeField, Min(0f)] private float turnRate = 30f;
         [SerializeField, Min(0f)] private float fullSpeed = 2f;
 
-        // Added by Osmond for speed upgrade purposes
         [SerializeField] private Stat shipSpeedMult;
 
         private float baseSpeed;
 
         private ShipAutopilot autopilot;
         private NavMeshAgent agent;
-        private Vector3 previousPosition;
 
         void Awake()
         {
@@ -29,24 +27,17 @@ namespace Dylan
 
         void OnEnable()
         {
-            previousPosition = transform.position;
+            ModifyShipTopSpeed(shipSpeedMult.Value);
             shipSpeedMult.OnStatChanged += ModifyShipTopSpeed;
         }
 
-        private void ModifyShipTopSpeed(float obj)
-        {
-            fullSpeed = baseSpeed * shipSpeedMult.Value;
-        }
+        void OnDisable() => shipSpeedMult.OnStatChanged -= ModifyShipTopSpeed;
+
+        private void ModifyShipTopSpeed(float multiplier) => fullSpeed = baseSpeed * multiplier;
 
         void LateUpdate()
         {
             if (!autopilot.IsAutopilot) MoveManually();
-
-            Vector3 position = transform.position;
-            Vector3 movement = position - previousPosition;
-            movement.y = 0f;
-            SailingAchievements.RecordDistance(movement.magnitude);
-            previousPosition = position;
         }
 
         private void MoveManually()

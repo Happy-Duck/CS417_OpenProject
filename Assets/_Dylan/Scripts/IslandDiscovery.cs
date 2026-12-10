@@ -14,11 +14,6 @@ namespace Dylan
 
         private void OnDisable() => sailingEvents.OnPortDiscovered.RemoveListener(DiscoverIsland);
 
-        private void DiscoverIsland(PortDiscovery port)
-        {
-            progress.DiscoverIsland();
-            if (progress.DiscoveredCount == progress.TotalCount)
-                SailingAchievements.Complete(SailingAchievements.IslandExplorer);
-        }
+        private void DiscoverIsland(PortDiscovery port) => progress.DiscoverIsland();
     }
 }
