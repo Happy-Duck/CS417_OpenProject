@@ -31,11 +31,11 @@ namespace _Sharyq
         private int currentFihh = 0;
         private float _currentTime = 0f;
         private float _currentTimeMax = 0f;
-        private float paused = false;
+        private bool paused = false;
 
         private void Start()
         {
-            dayNightManager = FindObjectOfType<DayNightManager>();
+            DayNightManager dayNightManager = FindObjectOfType<DayNightManager>();
             if (dayNightManager)
             {
                 dayNightManager.OnDayStarted.AddListener(Unpause);
