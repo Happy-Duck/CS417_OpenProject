@@ -52,7 +52,7 @@ namespace _Sharyq
         private void Start()
         {
             am = AchievementsManager.Instance;
-            bait.Value = 10;
+            /* bait.Value = 10;
 
             salmon.Value = 0;
             tuna.Value = 0;
@@ -62,7 +62,7 @@ namespace _Sharyq
             shrimp.Value = 0;
             scallop.Value = 0;
             seaweed.Value = 0;
-            secret.Value = 0;
+            secret.Value = 0; */
         }
 
         private void Update()
