@@ -985,6 +985,10 @@ MonoBehaviour:
   endNightPrefab: {fileID: 820356154678178924, guid: cb949eead3d59f4429de515a9d73c7e7, type: 3}
   endNightPromptDistance: 2.2
   endNightPromptHeightOffset: -0.1
+  goToPortControl: {fileID: 208611057}
+  startNightControl: {fileID: 1952719842}
+  endNightControl: {fileID: 2094183318}
+  daysCompleted: {fileID: 11400000, guid: 87140ee41c4d87549b9bd333e43cff03, type: 2}
   CompletedDishes: 0
 --- !u!114 &242378699 stripped
 MonoBehaviour:
@@ -5713,18 +5717,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 242378698}
-        m_TargetAssemblyTypeName: DayNightManager, Assembly-CSharp
-        m_MethodName: EndDay
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 242378698}
         m_TargetAssemblyTypeName: DayNightManager, Assembly-CSharp
         m_MethodName: StartNight

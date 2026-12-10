@@ -76,6 +76,17 @@ public class DayNightManager : MonoBehaviour
     [SerializeField] private float endNightPromptDistance = 2.2f;
     [SerializeField] private float endNightPromptHeightOffset = -0.1f;
 
+    [Header("Phase Buttons (each shown only in its own phase)")]
+    [Tooltip("The 'Go to Port' button: day only.")]
+    [SerializeField] private GameObject goToPortControl;
+    [Tooltip("The 'Start Night' button: docked only.")]
+    [SerializeField] private GameObject startNightControl;
+    [Tooltip("The 'End Night' button: night only.")]
+    [SerializeField] private GameObject endNightControl;
+
+    [Tooltip("Shared stat, +1 each time a night ends.")]
+    [SerializeField] private Stat daysCompleted;
+
     public int CompletedDishes = 0;
 
     private const float NightShiftStartGraceSeconds = 1f;
@@ -116,6 +127,8 @@ public class DayNightManager : MonoBehaviour
         if (shipAutopilot == null) shipAutopilot = FindAnyObjectByType<ShipAutopilot>();
         if (steeringController == null) steeringController = FindAnyObjectByType<SteeringController>(FindObjectsInactive.Include);
         if (cookingEvents != null) cookingEvents.OnCompleted.AddListener(IncrementDishes);
+        if (phase == Phase.Day) SetSkybox(dayBox);
+        RefreshPhaseControls();
     }
 
     private void OnDestroy()
@@ -189,6 +202,7 @@ public class DayNightManager : MonoBehaviour
     /// </summary>
     public void EndDay()
     {
+        if (phase == Phase.Docked || phase == Phase.Night || phase == Phase.Summary) return;
         TransitionTo(Phase.Docked);
         if (shipAutopilot != null) shipAutopilot.CancelAutopilot();
         if (steeringController != null) steeringController.enabled = false;
@@ -200,6 +214,7 @@ public class DayNightManager : MonoBehaviour
     /// </summary>
     public void StartNight()
     {
+        if (phase != Phase.Docked) return;
         TransitionTo(Phase.Night);
         endNightPromptShown = false;
         nightStartFrame = Time.frameCount;
@@ -212,8 +227,10 @@ public class DayNightManager : MonoBehaviour
     /// </summary>
     public void EndNight()
     {
+        if (phase != Phase.Night) return;
         bool waitShift = customerSpawner != null && customerSpawner.nightShift;
         TransitionTo(Phase.Summary);
+        if (daysCompleted != null) daysCompleted.Add(1);
         TeleportToHelm();
         if (customerSpawner != null) customerSpawner.nightShift = false;
 
@@ -259,6 +276,7 @@ public class DayNightManager : MonoBehaviour
 
     public void NavigateToPort()
     {
+        if (phase != Phase.Day) return;
         if (endDayInstance != null) endDayInstance.SetActive(false);
         if (ShipLink.Active != null && !ShipLink.Active.Aboard) ShipLink.Active.Board();
         if (steeringController != null) steeringController.enabled = false;
@@ -402,10 +420,21 @@ public class DayNightManager : MonoBehaviour
         if (endDayInstance != null) endDayInstance.SetActive(false);
         if (endNightInstance != null) endNightInstance.SetActive(false);
         phase = next;
+        // the ship's rowboat is put away while it sails itself home, so going ashore can't strand it at sea
+        if (ShipLink.Active != null) ShipLink.Active.BoatLocked = next == Phase.Returning || next == Phase.FallbackReturning;
+        RefreshPhaseControls();
+    }
+
+    private void RefreshPhaseControls()
+    {
+        if (goToPortControl != null) goToPortControl.SetActive(phase == Phase.Day);
+        if (startNightControl != null) startNightControl.SetActive(phase == Phase.Docked);
+        if (endNightControl != null) endNightControl.SetActive(phase == Phase.Night);
     }
 
     private static void SetSkybox(Material skybox)
     {
+        if (skybox == null) return;
         RenderSettings.skybox = skybox;
         DynamicGI.UpdateEnvironment();
     }
