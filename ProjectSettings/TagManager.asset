@@ -7,6 +7,7 @@ TagManager:
   - Anchor
   - Dish
   - Fire
+  - CrabPotNonSpawnable
   layers:
   - Default
   - TransparentFX
@@ -18,7 +19,7 @@ TagManager:
   - 
   - MiniMap
   - HideInMap
-  - 
+  - Fish
   - 
   - 
   - 

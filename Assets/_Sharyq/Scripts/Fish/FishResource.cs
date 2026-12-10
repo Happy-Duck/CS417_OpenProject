@@ -16,8 +16,7 @@ namespace _Sharyq
         [SerializeField] private bool overrideThresholds;
         [SerializeField] private float perfectTime = 5f;
         [SerializeField] private float goodTime = 10f;
-
-        // Easiest -> hardest anchors. eel/secret is random
+        
         private static readonly Vector2 Easy = new Vector2(6f, 12f); // Salmon
         private static readonly Vector2 Medium = new Vector2(4f, 8f); // Tuna
         private static readonly Vector2 Hard = new Vector2(2.5f, 5f); // Flounder
@@ -30,10 +29,11 @@ namespace _Sharyq
         public float LastCatchTime { get; private set; }
         public CatchRank LastRank { get; private set; }
 
-        /// <summary>
-        /// Only fish that can actually be caught by fishing are ranked.
-        /// Crab, Shrimp, Scallop and Seaweed are not.
-        /// </summary>
+        public bool IsCatching => _catching;
+        public float ActivePerfectTime => _activePerfect;
+        public float ActiveFailTime => _activeGood;
+        public float Elapsed => _catching ? Time.time - _hookedAt : LastCatchTime;
+        
         public bool IsRanked
         {
             get
@@ -57,11 +57,11 @@ namespace _Sharyq
 
             switch (FishType)
             {
-                case FishType.Salmon:
+                case FishType.Salmon:   
                     return Easy;
-                case FishType.Tuna:
+                case FishType.Tuna:     
                     return Medium;
-                case FishType.Flounder:
+                case FishType.Flounder: 
                     return Hard;
                 case FishType.Secret:
                     return Vector2.Lerp(Hard, Easy, Random.value);
@@ -69,14 +69,18 @@ namespace _Sharyq
                     return Medium;
             }
         }
-        
-        public void BeginCatch()
+
+        /// <summary>
+        /// Call when the fish bites. The scales come from the rod and stretch the
+        /// perfect window and the time allowed before the catch fails.
+        /// </summary>
+        public void BeginCatch(float perfectScale = 1f, float failScale = 1f)
         {
             if (!IsRanked) return;
 
             Vector2 t = GetThresholds();
-            _activePerfect = t.x;
-            _activeGood = t.y;
+            _activePerfect = t.x * perfectScale;
+            _activeGood = Mathf.Max(_activePerfect, t.y * failScale);
             _hookedAt = Time.time;
             _catching = true;
         }

@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using Shared;
+using Random = UnityEngine.Random;
 
 namespace _Sharyq
 {
@@ -10,13 +12,20 @@ namespace _Sharyq
     {
         public FishNavigation Fish;
 
-        /// <summary>Fired when a ranked fish is landed
+        /// <summary>Fired when a ranked fish is landed: (fish, rank, seconds taken)</summary>
         public event Action<FishResource, CatchRank, float> OnCatchRanked;
+
+        public event Action<FishResource> OnCatchStarted;
 
         [Header("References")]
         [SerializeField] private Transform player;
         [SerializeField] private Transform rodTip;
         [SerializeField] private RopeBuilder rope;
+        [SerializeField] private RodStats rodStats;
+        [Header("Alternate Rod")]
+        [SerializeField] private RopeBuilder altRope;
+        [SerializeField] private RodStats altRodStats;
+        [SerializeField] private Transform altRodTip;
 
         [Header("Water")]
         [SerializeField] private bool inWater;
@@ -31,15 +40,38 @@ namespace _Sharyq
         [SerializeField] private float maxSteerAngle = 20f;
         [SerializeField] private float steerSmoothing = 6f;
 
+        [Header("Reel")]
+        [SerializeField] private float landDistance = 0.5f;
+
+        [Header("Effects")]
+        [SerializeField] private ParticleSystem splashPrefab;
+        [SerializeField] private ParticleSystem bitePrefab;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioSource uiSource;
+        [SerializeField] private AudioClip splashClip;
+        [SerializeField] private AudioClip baitAttachClip;
+        [SerializeField] private AudioClip biteClip;
+        [SerializeField] private AudioClip successClip;
+        [SerializeField] private AudioClip failClip;
+
         private Rigidbody rb;
         private BaitInteractor interactor;
         private GameObject baitInHook;
         private FishResource catchResource;
+        private GameObject landedFish;
         private float lockedDistance;
 
         private float baseYaw;
         private float referenceRodYaw;
         private float steerOffset;
+        private AchievementsManager am;
+
+        //achievements
+        private bool firstCatch = true;
+        private bool firstPerfectCatch = true;
+        private bool firstSecretCatch = true;
 
         public bool CanFishAttach => baitInHook != null && inWater;
 
@@ -49,7 +81,10 @@ namespace _Sharyq
 
         private void Awake()
         {
+            am = AchievementsManager.Instance;
             rb = GetComponent<Rigidbody>();
+            if (sfxSource == null) sfxSource = GetComponent<AudioSource>();
+            if (rodStats == null && rodTip != null) rodStats = rodTip.GetComponentInParent<RodStats>();
             interactor = GetComponent<BaitInteractor>();
             interactor.selectEntered.AddListener(OnSelectEntered);
             interactor.selectExited.AddListener(OnSelectExited);
@@ -74,9 +109,70 @@ namespace _Sharyq
             LockToSurface();
         }
 
+        public void SetNewRod()
+        {
+            if (altRope == null && altRodTip == null && altRodStats == null) return;
+
+            if (inWater)
+            {
+                baseYaw += steerOffset;
+                steerOffset = 0f;
+            }
+
+            (rope, altRope) = (altRope, rope);
+            (rodTip, altRodTip) = (altRodTip, rodTip);
+            (rodStats, altRodStats) = (altRodStats, rodStats);
+
+            if (rodStats == null && rodTip != null)
+                rodStats = rodTip.GetComponentInParent<RodStats>();
+
+            referenceRodYaw = TryGetRodYaw(out float rodYaw) ? rodYaw : 0f;
+
+            if (inWater && rope != null)
+            {
+                float h = Mathf.Max(0f, rope.AnchorPosition.y - waterLevel);
+                float len = rope.CurrentLength;
+                float maxHoriz = Mathf.Sqrt(Mathf.Max(0f, len * len - h * h));
+                lockedDistance = Mathf.Min(lockedDistance, maxHoriz);
+            }
+        }
+
+        private void PlaySfx(AudioClip clip, float pitchVariance = 0.08f)
+        {
+            if (clip == null || sfxSource == null) return;
+            sfxSource.pitch = 1f + Random.Range(-pitchVariance, pitchVariance);
+            sfxSource.PlayOneShot(clip);
+        }
+
+        private void SpawnSplash()
+        {
+            SpawnEffect(splashPrefab, new Vector3(rb.position.x, waterLevel, rb.position.z));
+        }
+
+        private void SpawnEffect(ParticleSystem prefab, Vector3 pos)
+        {
+            if (prefab == null) return;
+
+            ParticleSystem fx = Instantiate(prefab, pos, Quaternion.identity);
+            fx.Play();
+
+            var main = fx.main;
+            Destroy(fx.gameObject, main.duration + main.startLifetime.constantMax);
+        }
+
+        private void PlayStinger(AudioClip clip)
+        {
+            AudioSource src = uiSource != null ? uiSource : sfxSource;
+            if (clip == null || src == null) return;
+            src.pitch = 1f;
+            src.PlayOneShot(clip);
+        }
+
         private void EnterWater()
         {
             inWater = true;
+            PlaySfx(splashClip);
+            SpawnSplash();
 
             Transform p = Player;
             if (p != null)
@@ -97,6 +193,7 @@ namespace _Sharyq
                 rb.linearVelocity = Vector3.zero;
                 rb.angularVelocity = Vector3.zero;
             }
+            rb.isKinematic = true;
         }
 
         public void LeaveWater()
@@ -114,7 +211,6 @@ namespace _Sharyq
                     CatchRank rank = catchResource.EndCatch();
                     Debug.Log($"{catchResource.GetResource()}: {rank} in {catchResource.LastCatchTime:F1}s");
 
-                    // Invoke before destroying
                     OnCatchRanked?.Invoke(catchResource, rank, catchResource.LastCatchTime);
 
                     if (rank == CatchRank.Failure)
@@ -122,17 +218,66 @@ namespace _Sharyq
                         failed = true;
                         failedFish = catchResource.gameObject;
                     }
+                    else if (rank == CatchRank.Perfect && firstPerfectCatch)
+                    {
+                        firstPerfectCatch = false;
+                        am.CompleteAchievement("Bass Pro Shop");
+                    }
+
+                    if (firstSecretCatch && rank != CatchRank.Failure && catchResource.GetResource() == "Secret")
+                    {
+                        firstSecretCatch = false;
+                        am.CompleteAchievement("Thats not a fish?");
+                    }
                 }
 
                 if (failed)
-                    Destroy(failedFish); 
+                {
+                    PlayStinger(failClip);
+                    Destroy(failedFish);
+                }
                 else
+                {
+                    PlayStinger(successClip);
+                    landedFish = Fish.gameObject;
                     Fish.OnCaught();
+                    if (firstCatch)
+                    {
+                        firstCatch = false;
+                        am.CompleteAchievement("Every good game has a fishing minigame");
+                    }
+                        
+                }
 
                 Fish = null;
             }
 
             catchResource = null;
+        }
+
+        public void DiscardCatch()
+        {
+            if (Fish != null)
+            {
+                GameObject fishObj = Fish.gameObject;
+
+                if (catchResource != null)
+                {
+                    catchResource.EndCatch();
+                    OnCatchRanked?.Invoke(catchResource, CatchRank.Failure, catchResource.LastCatchTime);
+                    PlayStinger(failClip);
+                    fishObj = catchResource.gameObject;
+                }
+
+                Destroy(fishObj);
+                Fish = null;
+                catchResource = null;
+            }
+
+            if (landedFish != null && landedFish.transform.IsChildOf(transform))
+                Destroy(landedFish);
+
+            landedFish = null;
         }
 
         private void LockToSurface()
@@ -141,7 +286,19 @@ namespace _Sharyq
             if (p == null) return;
 
             if (rope != null)
-                lockedDistance = Mathf.Min(lockedDistance, rope.CurrentLength);
+            {
+                float h = Mathf.Max(0f, rope.AnchorPosition.y - waterLevel);
+                float len = rope.CurrentLength;
+                float maxHoriz = Mathf.Sqrt(Mathf.Max(0f, len * len - h * h));
+
+                if (maxHoriz <= landDistance)
+                {
+                    rope.ResetToHeld();
+                    return;
+                }
+
+                lockedDistance = Mathf.Min(lockedDistance, maxHoriz);
+            }
 
             if (TryGetRodYaw(out float rodYaw))
             {
@@ -157,9 +314,14 @@ namespace _Sharyq
             Vector3 pos = p.position + bearing * lockedDistance;
             pos.y = waterLevel;
 
-            rb.position = pos;
-            if (!rb.isKinematic)
-                rb.linearVelocity = Vector3.zero;
+            rb.MovePosition(pos);
+
+            if (rope != null)
+            {
+                Vector3 toRod = rope.AnchorPosition - pos;
+                if (toRod.sqrMagnitude > 0.0001f)
+                    rb.MoveRotation(Quaternion.LookRotation(toRod));
+            }
         }
 
         private bool TryGetRodYaw(out float yaw)
@@ -188,7 +350,10 @@ namespace _Sharyq
         {
             Transform t = args.interactableObject.transform;
             if (t.GetComponent<Bait>() != null)
+            {
                 baitInHook = t.gameObject;
+                PlaySfx(baitAttachClip);
+            }
             else
                 interactor.interactionManager.SelectExit(interactor, args.interactableObject);
         }
@@ -206,13 +371,22 @@ namespace _Sharyq
             ConsumeBait();
             Fish = fish;
             fish.OnHooked(transform);
+            PlaySfx(biteClip, 0f);
+            SpawnEffect(bitePrefab, new Vector3(rb.position.x, waterLevel, rb.position.z));
 
-            // Only ranked fish get a timer; everything else is caught unranked
+            // Only ranked fish get a timer, everything else is caught unranked
             catchResource = fish.GetComponentInParent<FishResource>();
             if (catchResource != null && catchResource.IsRanked)
-                catchResource.BeginCatch();
+            {
+                float perfectScale = rodStats != null ? rodStats.PerfectTimeScale : 1f;
+                float failScale = rodStats != null ? rodStats.FailTimeScale : 1f;
+                catchResource.BeginCatch(perfectScale, failScale);
+                OnCatchStarted?.Invoke(catchResource);
+            }
             else
+            {
                 catchResource = null;
+            }
 
             return true;
         }

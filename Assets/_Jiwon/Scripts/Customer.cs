@@ -11,12 +11,20 @@ public class Customer : MonoBehaviour
     // set by CustomerSpawner when this customer is called in
     public float waitPostOrder;
     public float tip;
-    public string mood;
+    public Mood mood;
     public int irritation;
     public string order;
-    public float sitHipHeight = 0.6f; // hips height above the feet in the sitting animation (at scale 1)
+    public int price; // cost of the plate they ordered
+    public CustomerSpawner spawner;
+    public float sitHipHeight = 0.6f;
+    private Vector3 bubbleOffset = new Vector3(0f, 2f, 0f);
 
     private Animator animator;
+    private Alyssa.TutorialPanel orderBubble;
+    private CustomerSeat seat;
+    private bool seated;
+    private bool served;
+    private Alyssa.Plate servedPlate;
 
     private void Awake()
     {
@@ -26,7 +34,45 @@ public class Customer : MonoBehaviour
 
     public void GoToSeat(Transform[] route, CustomerSeat seat)
     {
+        this.seat = seat;
         StartCoroutine(WalkAndSit(route, seat));
+    }
+
+    private void Update()
+    {
+        // once seated, wait for a finished plate in the socket in front of them
+        if (!seated || served || !seat.socket.hasSelection) return;
+
+        Alyssa.Plate plate = seat.socket.firstInteractableSelected.transform.GetComponent<Alyssa.Plate>();
+
+        // Dish is only set once the plate is complete
+        if (plate.Dish == null || !plate.Dish.name.StartsWith(order)) return;
+
+        // right food: remove the bubble, stop the patience timers, and leave in 1.5 seconds
+        served = true;
+        servedPlate = plate;
+        orderBubble.Dismiss();
+        CancelInvoke();
+        Invoke(nameof(Leave), 1.5f);
+    }
+
+    private void Leave()
+    {
+        Destroy(servedPlate.gameObject); // the food pieces are children of the plate, so they go too
+        seat.isTaken = false;
+        spawner.served++;
+
+        // leave the payment where the food was: one coin if it's 5 or less, otherwise a stack
+        int current_tip = Mathf.Max(0, (int)tip - irritation);
+        int payment = price + current_tip;
+        Coins prefab = payment <= 5 ? spawner.singleCoin : spawner.coinStack;
+        Transform spot = seat.socket.attachTransform;
+        Coins coins = Instantiate(prefab, spot.position, spot.rotation, spot);
+        coins.value = payment;
+        coins.tips = current_tip;
+        coins.dubloons = spawner.dubloons;
+
+        Destroy(gameObject);
     }
 
     private IEnumerator WalkAndSit(Transform[] route, CustomerSeat seat)
@@ -75,6 +121,9 @@ public class Customer : MonoBehaviour
         transform.position = seatPos;
         transform.rotation = seat.rotation;
 
+        ShowOrderBubble();
+        seated = true;
+
         // seated: start counting down waitPostOrder once per second
         InvokeRepeating(nameof(TickWaitPostOrder), 1f, 1f);
     }
@@ -92,9 +141,37 @@ public class Customer : MonoBehaviour
 
     private void AddIrritation()
     {
+        Color oldColor = BubbleColor();
         irritation++;
-        if (irritation >= 5) mood = "bad";
-        else if (irritation >= 3) mood = "neutral";
+        if (irritation >= 5) mood = Mood.Bad;
+        else if (irritation >= 3) mood = Mood.Neutral;
+
+        if (BubbleColor() != oldColor) ShowOrderBubble(); // redraw it in the new color
+    }
+
+    private void ShowOrderBubble()
+    {
+        if (orderBubble) orderBubble.Dismiss(true);
+
+        Alyssa.TutorialPanel.PanelStyle style = new Alyssa.TutorialPanel.PanelStyle();
+        style.accent = BubbleColor(); // border and title color
+
+        orderBubble = Alyssa.TutorialPanel.Create("Order", new[] { order }, transform, bubbleOffset,
+            false, 0f, 0.008f, style, null);
+    }
+
+    // red if very irritated, otherwise green / yellow / orange for good / neutral / bad mood
+    private Color BubbleColor()
+    {
+        if (irritation >= 6) return new Color(0.95f, 0.2f, 0.2f);  // red
+        if (mood == Mood.Good) return new Color(0.35f, 0.9f, 0.5f);    // green
+        if (mood == Mood.Neutral) return new Color(1f, 0.82f, 0.2f);   // yellow
+        return new Color(1f, 0.45f, 0.25f);                            // orange (Mood.Bad)
+    }
+
+    private void OnDestroy()
+    {
+        if (orderBubble) orderBubble.Dismiss(true);
     }
 
     private void TurnTowards(Vector3 direction)

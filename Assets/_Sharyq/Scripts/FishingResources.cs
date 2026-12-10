@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Text;
+using TMPro;
 using UnityEngine;
 using Shared;
 
@@ -20,8 +22,19 @@ namespace _Sharyq
         [SerializeField] private Resource scallop;
         [SerializeField] private Resource seaweed;
         [SerializeField] private Resource secret;
-        
+
         private readonly Dictionary<string, Resource> byName = new();
+        private AchievementsManager am;
+
+        // Debug
+        [Header("Debug")]
+        [SerializeField] private bool debug;
+        [SerializeField] private TMP_Text debugText;
+        private readonly StringBuilder sb = new();
+
+        // Achievements
+        private bool diversePortfolio = false;
+        private bool mrKrabs = false;
 
         private void Awake()
         {
@@ -38,6 +51,7 @@ namespace _Sharyq
 
         private void Start()
         {
+            am = AchievementsManager.Instance;
             bait.Value = 10;
 
             salmon.Value = 0;
@@ -50,7 +64,52 @@ namespace _Sharyq
             seaweed.Value = 0;
             secret.Value = 0;
         }
-        
+
+        private void Update()
+        {
+            if (!diversePortfolio && salmon.Value > 0 && tuna.Value > 0 && flounder.Value > 0)
+            {
+                diversePortfolio = true;
+                am.CompleteAchievement("Diverse Portfolio");
+            }
+            if (!diversePortfolio && salmon.Value > 0 && debug)
+            {
+                diversePortfolio = true;
+                am.CompleteAchievement("Diverse Portfolio");
+            }
+
+            if (!mrKrabs && (crab.Value > 0 || shrimp.Value > 0 || scallop.Value > 0))
+            {
+                mrKrabs = true;
+                am.CompleteAchievement("Mr Krabs");
+            }
+
+            UpdateDebugText();
+        }
+
+        /// <summary>
+        /// Writes every resource count to the debug text field while debug is enabled.
+        /// Hides the field when debug is off.
+        /// </summary>
+        private void UpdateDebugText()
+        {
+            if (debugText == null) return;
+
+            // Keep the text object in sync with the debug toggle
+            if (debugText.gameObject.activeSelf != debug)
+                debugText.gameObject.SetActive(debug);
+
+            if (!debug) return;
+
+            sb.Clear();
+            foreach (var kvp in byName)
+            {
+                float value = kvp.Value != null ? kvp.Value.Value : 0f;
+                sb.Append(kvp.Key).Append(": ").Append(value.ToString("F0")).Append('\n');
+            }
+            debugText.text = sb.ToString();
+        }
+
         /// <summary>
         /// Method that uses a string and returns the appropriate resource
         /// </summary>
