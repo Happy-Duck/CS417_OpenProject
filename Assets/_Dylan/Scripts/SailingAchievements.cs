@@ -47,7 +47,7 @@ namespace Dylan
         {
             var activeManager = FindAnyObjectByType<AchievementsManager>();
             if (activeManager == null) pendingAchievements.Enqueue(name);
-            else activeManager.CompleteAchievement(name);
+            else if (activeManager.TryGetAchievementByName(name, out _)) activeManager.CompleteAchievement(name);
         }
 
         private void Start()
