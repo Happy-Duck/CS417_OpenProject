@@ -972,6 +972,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 441087514}
+    - target: {fileID: 1237994548737351267, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
+      propertyPath: dubloons
+      value: 
+      objectReference: {fileID: 9059765455388592085}
     - target: {fileID: 1852611614288052014, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15
@@ -1016,10 +1020,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3522254548950731274, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
+      propertyPath: dubloons
+      value: 
+      objectReference: {fileID: 9059765455388592085}
     - target: {fileID: 3746028342437115930, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4130026116814176683, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
+      propertyPath: dubloons
+      value: 
+      objectReference: {fileID: 9059765455388592085}
     - target: {fileID: 4201247023862625211, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1032,6 +1044,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6365195567167065160, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
+      propertyPath: dubloons
+      value: 
+      objectReference: {fileID: 9059765455388592085}
     - target: {fileID: 7517084648265928072, guid: 654ffcbf293f50d4184c15691e282155, type: 3}
       propertyPath: xrOrigin
       value: 
