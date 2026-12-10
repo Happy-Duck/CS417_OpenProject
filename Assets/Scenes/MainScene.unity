@@ -6393,7 +6393,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.size
-      value: 30
+      value: 38
       objectReference: {fileID: 0}
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.data[8].name
@@ -6482,6 +6482,38 @@ PrefabInstance:
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.data[29].name
       value: Speed-Racer!
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[30].name
+      value: Dish Defender
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[31].name
+      value: Gull Down
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[32].name
+      value: First Responder
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[33].name
+      value: Fire, Fire, Fire
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[34].name
+      value: Maiden Voyage
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[35].name
+      value: Seasoned Skipper
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[36].name
+      value: Master Mariner
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[37].name
+      value: Island Explorer
       objectReference: {fileID: 0}
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.data[8].achieved
@@ -6626,6 +6658,38 @@ PrefabInstance:
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.data[29].description
       value: Fully upgrade the ship speed
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[30].description
+      value: Protect a dish from a seagull or recover one it stole.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[31].description
+      value: Defeat a fleeing seagull.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[32].description
+      value: Put out a fire.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[33].description
+      value: Have at least 10 fires burning at once.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[34].description
+      value: Sail 500 m in one session.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[35].description
+      value: Sail 2.5 km in one session.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[36].description
+      value: Sail 5 km in one session.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
+      propertyPath: achievements.Array.data[37].description
+      value: Discover every island.
       objectReference: {fileID: 0}
     - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
       propertyPath: achievements.Array.data[8].requiredAchievementsNames.Array.size

@@ -57,7 +57,10 @@ namespace Rishi {
 			a.done = true;
 			if (AchievementsManager.Instance != null) AchievementsManager.Instance.CompleteAchievement(a.name);
 			Achieved?.Invoke(a.name, a.description);
-			RevealCard.Show("Achievement: " + a.name, a.description, RevealCard.Achievement, sound, 4.5f);
+			// a scene with the shared achievement toast (MainScene) already shows it; the card would be a second one
+			bool toasted = AchievementsManager.Instance != null && AchievementsManager.Instance.TryGetAchievementByName(a.name, out _)
+				&& FindAnyObjectByType<AchievementNotif>() != null;
+			if (!toasted) RevealCard.Show("Achievement: " + a.name, a.description, RevealCard.Achievement, sound, 4.5f);
 		}
 
 		// debug / demo
