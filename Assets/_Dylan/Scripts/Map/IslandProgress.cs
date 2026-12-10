@@ -12,8 +12,13 @@ namespace Dylan
 
         internal void Initialize(int totalCount)
         {
-            TotalCount = totalCount;
             DiscoveredCount = 0;
+            SetTotalCount(totalCount);
+        }
+
+        internal void SetTotalCount(int totalCount)
+        {
+            TotalCount = totalCount;
             OnProgressChanged?.Invoke();
         }
 

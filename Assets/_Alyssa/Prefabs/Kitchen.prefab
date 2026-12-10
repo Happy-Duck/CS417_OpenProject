@@ -1571,7 +1571,6 @@ GameObject:
   - component: {fileID: 4977862397603808279}
   - component: {fileID: 8568848353596938168}
   - component: {fileID: 5033772309552933196}
-  - component: {fileID: 7231679630495207928}
   - component: {fileID: 564462598271174857}
   m_Layer: 0
   m_Name: Spoon
@@ -1852,103 +1851,6 @@ MonoBehaviour:
   onDeposited:
     m_PersistentCalls:
       m_Calls: []
---- !u!82 &7231679630495207928
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5803401979258234869}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2fb685d3631809246babb8c10a1c0d1a, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &564462598271174857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2130,6 +2032,7 @@ Transform:
   - {fileID: 120734334490517903}
   - {fileID: 9079951554225254526}
   - {fileID: 8397193642630646692}
+  - {fileID: 5024783377188456899}
   m_Father: {fileID: 6997947133253812169}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6595061473923583089
@@ -2428,7 +2331,7 @@ Transform:
   m_GameObject: {fileID: 8227922122529710316}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.03190789, z: -0, w: 0.99949086}
-  m_LocalPosition: {x: 0.28225458, y: 2.1720002, z: -15.937359}
+  m_LocalPosition: {x: 0.161, y: 2.1720002, z: -17.885}
   m_LocalScale: {x: 1.6929744, y: 1.6929754, z: 1.6929744}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3304,7 +3207,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 117322470, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 615822bc9c924755bb91007d35e8793e, type: 3}
@@ -3830,6 +3734,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3991469115818215453, guid: edf0898b6c2ce204cbef65c9f6cda8ef, type: 3}
   m_PrefabInstance: {fileID: 1222530935768576338}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1372794221247594826
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8073147360086100334}
+    m_Modifications:
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.515442
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.064401865
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -21.247728
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.72867626
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 9.845992e-17
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.6848584
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -1.2772196e-17
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8055581853520411794, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+      propertyPath: m_Name
+      value: DropOffPoint
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+--- !u!4 &5024783377188456899 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6248384709902403721, guid: e9bd9c5ad03c679438def9e1398dd77c, type: 3}
+  m_PrefabInstance: {fileID: 1372794221247594826}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1450423230542472166
 PrefabInstance:
@@ -5078,59 +5044,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5887719796564237920, guid: 3fda54ba827cb36438abc6f0c4efbf01, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7470615735520313920}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3fda54ba827cb36438abc6f0c4efbf01, type: 3}
 --- !u!4 &8397193642630646692 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6556873105347658970, guid: 3fda54ba827cb36438abc6f0c4efbf01, type: 3}
   m_PrefabInstance: {fileID: 3347971648226873214}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &9206205963803775262 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5887719796564237920, guid: 3fda54ba827cb36438abc6f0c4efbf01, type: 3}
-  m_PrefabInstance: {fileID: 3347971648226873214}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7470615735520313920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9206205963803775262}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b7dbdbadcee2854eb743ea728c9ed7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialPopup
-  title: 
-  message: 
-  pages:
-  - To get started place some rice from a spoon onto the box.
-  - Then, while gripping the piece of rice, press the trigger three times to shape
-    the rice for a nigiri.
-  - Finally, place a sliced piece of fish onto the rice to create a nigiri!
-  id: 
-  triggerMode: 0
-  showDistance: 1.5
-  requireConfirm: 1
-  hideAfterSeconds: 6
-  offset: {x: 0, y: 0.4, z: 0}
-  characterSize: 0.008
-  onlyWhenPlaced: 0
-  style:
-    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
-    accent: {r: 1, g: 0.82, b: 0.2, a: 1}
-    textColor: {r: 1, g: 1, b: 1, a: 1}
-    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
-    maxCharsPerLine: 32
-    nextLabel: Next
-    confirmLabel: Got it
-  onConfirmed:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1001 &3394119197172392326
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6755,11 +6675,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3100484975030172354, guid: d974ae50042b36c4a8514dd75b6f548b, type: 3}
-      insertIndex: -1
+      insertIndex: 3
       addedObject: {fileID: 2294084137726377197}
-    - targetCorrespondingSourceObject: {fileID: 3100484975030172354, guid: d974ae50042b36c4a8514dd75b6f548b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2539227806623135944}
   m_SourcePrefab: {fileID: 100100000, guid: d974ae50042b36c4a8514dd75b6f548b, type: 3}
 --- !u!1 &8209806819397432668 stripped
 GameObject:
@@ -6788,42 +6705,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2281181758045951794, guid: 9bcd1c17d1a59a545b49eaaf05adfa4f, type: 3}
---- !u!114 &2539227806623135944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8209806819397432668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b7dbdbadcee2854eb743ea728c9ed7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialPopup
-  title: Nori
-  message: "\n "
-  pages:
-  - Take a Nori from the Box, and place it on the bamboo roll.
-  - 'Nori costs one Seaweed, so you need to collect Seaweed Before using '
-  id: 
-  triggerMode: 0
-  showDistance: 1.5
-  requireConfirm: 1
-  hideAfterSeconds: 6
-  offset: {x: 0, y: 0.4, z: 0}
-  characterSize: 0.008
-  onlyWhenPlaced: 0
-  style:
-    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
-    accent: {r: 1, g: 0.82, b: 0.2, a: 1}
-    textColor: {r: 1, g: 1, b: 1, a: 1}
-    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
-    maxCharsPerLine: 32
-    nextLabel: Next
-    confirmLabel: Got it
-  onConfirmed:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!4 &8837407594985500646 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2327501210643046520, guid: d974ae50042b36c4a8514dd75b6f548b, type: 3}
