@@ -46,6 +46,7 @@ namespace Rishi {
 		[SerializeField] Vector2 fogRange = new Vector2(450f, 2500f);
 
 		private Transform meshTransform;
+		private Material sampledSky;
 		private static readonly int HorizonId = Shader.PropertyToID("_OceanHorizonColor");
 		private static readonly int TimeId = Shader.PropertyToID("_OceanTime");
 		private static readonly int CenterId = Shader.PropertyToID("_OceanCenter");
@@ -69,14 +70,20 @@ namespace Rishi {
 
 		void Start() {
 			if (!Application.isPlaying) return;
-			if (matchSky && SampleSkyHorizon(out Color sky)) horizonColor = sky;
+			MatchSky();
 			if (controlFog) {
 				RenderSettings.fog = true;
 				RenderSettings.fogMode = FogMode.Linear;
-				RenderSettings.fogColor = horizonColor;
 				RenderSettings.fogStartDistance = fogRange.x;
 				RenderSettings.fogEndDistance = fogRange.y;
 			}
+		}
+
+		// the sky can change during play (night swaps the skybox), so the far sea and fog follow it
+		private void MatchSky() {
+			sampledSky = RenderSettings.skybox;
+			if (matchSky && SampleSkyHorizon(out Color sky)) horizonColor = sky;
+			if (controlFog) RenderSettings.fogColor = horizonColor;
 		}
 
 		// Renders only the skybox once, from sea level, in four directions, and averages a band just above
@@ -143,6 +150,7 @@ namespace Rishi {
 
 		void LateUpdate() {
 			if (meshTransform == null) return;
+			if (Application.isPlaying && matchSky && RenderSettings.skybox != sampledSky) MatchSky();
 			Camera cam = Camera.main;
 #if UNITY_EDITOR
 			if (!Application.isPlaying && UnityEditor.SceneView.lastActiveSceneView != null) cam = UnityEditor.SceneView.lastActiveSceneView.camera;
