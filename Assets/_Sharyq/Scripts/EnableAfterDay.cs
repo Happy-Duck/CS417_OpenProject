@@ -1,29 +1,31 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _Sharyq {
     public class EnableAfterDay : MonoBehaviour
     {
         [SerializeField] private int dayToEnableAfter = 0;
         [SerializeField] private int daysPassed = 0;
-        [SerializeField] private GameObject gameObject;
+        [FormerlySerializedAs("gameObject")]
+        [SerializeField] private GameObject target;
         private DayNightManager dayNightManager;
 
         private void Start()
         {
-            dayNightManager = FindObjectOfType<DayNightManager>();
+            dayNightManager = FindAnyObjectByType<DayNightManager>();
             if (dayNightManager)
             {
                 dayNightManager.OnDayStarted.AddListener(OnDay);
-                if (gameObject && daysPassed < dayToEnableAfter) gameObject.SetActive(false);
+                if (target && daysPassed < dayToEnableAfter) target.SetActive(false);
             }
         }
 
         private void OnDay()
 		{
 			daysPassed++;
-			if (daysPassed >= dayToEnableAfter)
+			if (daysPassed >= dayToEnableAfter && target)
 			{
-				
+				target.SetActive(true);
 			}
 		}
     }

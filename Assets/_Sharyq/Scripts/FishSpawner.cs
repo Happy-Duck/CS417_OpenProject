@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 namespace _Sharyq
@@ -28,14 +31,45 @@ namespace _Sharyq
         [SerializeField] 
         private bool spawnEnabled = true;
         
-        private int currentFihh = 0;
+        private readonly List<FishNavigation> spawned = new List<FishNavigation>();
         private float _currentTime = 0f;
         private float _currentTimeMax = 0f;
         private bool paused = false;
 
+        // The fishing game rides the ship. Its NavMeshSurface would re-add the fish NavMesh under the moving ship every
+        // frame, sliding it out from under the fish. Instead the fish NavMesh stays where the pond was when this was
+        // enabled ("pond" space): the fish swim there and are drawn where the fishing game is now.
+        private Transform pond;
+        private Matrix4x4 pondStart;
+        private Quaternion pondStartRotation;
+        private NavMeshDataInstance pondMesh;
+
+        public Vector3 ToWorld(Vector3 pondPosition) => pond.localToWorldMatrix.MultiplyPoint3x4(pondStart.inverse.MultiplyPoint3x4(pondPosition));
+        public Vector3 ToPond(Vector3 worldPosition) => pondStart.MultiplyPoint3x4(pond.worldToLocalMatrix.MultiplyPoint3x4(worldPosition));
+        public Quaternion RotationToWorld => pond.rotation * Quaternion.Inverse(pondStartRotation);
+
+        private void OnEnable()
+        {
+            NavMeshSurface surface = GetComponent<NavMeshSurface>();
+            pond = surface != null ? surface.transform : transform;
+            pondStart = pond.localToWorldMatrix;
+            pondStartRotation = pond.rotation;
+            if (surface != null && surface.navMeshData != null)
+            {
+                surface.enabled = false;
+                pondMesh = NavMesh.AddNavMeshData(surface.navMeshData, pond.position, pond.rotation);
+                pondMesh.owner = this;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (pondMesh.valid) pondMesh.Remove();
+        }
+
         private void Start()
         {
-            DayNightManager dayNightManager = FindObjectOfType<DayNightManager>();
+            DayNightManager dayNightManager = FindAnyObjectByType<DayNightManager>();
             if (dayNightManager)
             {
                 dayNightManager.OnDayStarted.AddListener(Unpause);
@@ -69,7 +103,9 @@ namespace _Sharyq
 
         private bool CanSpawnFihh()
         {
-            if (currentFihh >= maxFihh) return false;
+            // hooked or caught fish make room for new ones
+            spawned.RemoveAll(f => f == null || f.IsHooked);
+            if (spawned.Count >= maxFihh) return false;
             if (!spawnEnabled) return false;
 
             return true;
@@ -96,11 +132,25 @@ namespace _Sharyq
             );
             }
             
-            var fihh = Instantiate(fihhPrefabs[randomIndex], transform.position + randomPosition, Quaternion.identity).GetComponent<FishNavigation>();
+            // onto the fish NavMesh (in pond space), or try again later
+            Vector3 spawnAt = ToPond(transform.position + randomPosition);
+            NavMeshAgent prefabAgent = fihhPrefabs[randomIndex].GetComponent<NavMeshAgent>();
+            if (prefabAgent != null)
+            {
+                var filter = new NavMeshQueryFilter { agentTypeID = prefabAgent.agentTypeID, areaMask = NavMesh.AllAreas };
+                if (!NavMesh.SamplePosition(spawnAt, out NavMeshHit onPond, spawnRange, filter))
+                {
+                    _currentTime = 0f;
+                    return;
+                }
+                spawnAt = onPond.position;
+            }
+            var fihh = Instantiate(fihhPrefabs[randomIndex], spawnAt, Quaternion.identity).GetComponent<FishNavigation>();
             //Debug.Log("FIHH SPAWNED");
             fihh.HookObj = hookObj;
+            fihh.Spawner = this;
+            spawned.Add(fihh);
             _currentTime = 0f;
-            currentFihh++;
             CreateMaxTime();
         }
 

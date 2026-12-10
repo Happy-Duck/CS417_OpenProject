@@ -60,7 +60,6 @@ namespace _Sharyq
             salmonInit = salmon.Value;
             tunaInit = tuna.Value;
             flounderInit = flounder.Value;
-            Debug.Log(salmonInit);
 
             //salmon.Value = 10;
             //tuna.Value = 10;
@@ -77,11 +76,10 @@ namespace _Sharyq
         {
             if (!diversePortfolio && salmon.Value > salmonInit && tuna.Value > tunaInit && flounder.Value > flounderInit)
             {
-                Debug.Log("Salmon:" + salmon.Value);
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");
             }
-            if (!diversePortfolio && salmon.Value > salmon.Value && debug)
+            if (!diversePortfolio && salmon.Value > salmonInit && debug)
             {
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");

@@ -25,7 +25,7 @@ namespace _Sharyq
 
         private void Start()
         {
-            dayNightManager = FindObjectOfType<DayNightManager>();
+            dayNightManager = FindAnyObjectByType<DayNightManager>();
             if (dayNightManager)
             {
                 dayNightManager.OnDayStarted.AddListener(OnDay);
@@ -60,21 +60,21 @@ namespace _Sharyq
             if (limitUses && _uses >= limitUsesValue)
             {
                 _collider.enabled = false;
-                portalDisplay.SetActive(false);
+                if (portalDisplay) portalDisplay.SetActive(false);
             }
             TextUpdate();
         }
 
         private void TextUpdate()
         {
-            text.text = $"{_uses}/{limitUsesValue} Uses Left";
+            if (text) text.text = $"{_uses}/{limitUsesValue} Uses Left";
         }
 
         private void OnDay()
         {
             _uses = 0;
-            _collider.enabled = true;
-            portalDisplay.SetActive(true);
+            if (_collider) _collider.enabled = true;
+            if (portalDisplay) portalDisplay.SetActive(true);
             TextUpdate();
         }
     }
