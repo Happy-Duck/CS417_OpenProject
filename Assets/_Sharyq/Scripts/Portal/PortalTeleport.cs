@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using Unity.XR.CoreUtils;
 
 namespace _Sharyq
 {
@@ -19,6 +20,7 @@ namespace _Sharyq
         private void Awake()
         {
             _collider = GetComponent<Collider>();
+            TextUpdate();
         }
 
         private void Start()
@@ -40,14 +42,27 @@ namespace _Sharyq
 
         private void Teleport(Transform player)
         {
-            player.position = teleportPoint.position;
+            var xrOrigin = player.GetComponentInParent<XROrigin>();
+            if (!xrOrigin) return;
+
+            var controller = xrOrigin.GetComponent<CharacterController>();
+            if (controller) controller.enabled = false;
+
+            xrOrigin.MatchOriginUpCameraForward(teleportPoint.up, teleportPoint.forward);
+
+            var target = teleportPoint.position;
+            target.y += xrOrigin.CameraInOriginSpaceHeight;
+            xrOrigin.MoveCameraToWorldLocation(target);
+
+            if (controller) controller.enabled = true;
+
             _uses++;
             if (limitUses && _uses >= limitUsesValue)
             {
                 _collider.enabled = false;
                 portalDisplay.SetActive(false);
-                TextUpdate();
             }
+            TextUpdate();
         }
 
         private void TextUpdate()
