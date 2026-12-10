@@ -93,6 +93,13 @@ public class Customer : MonoBehaviour
         Invoke(nameof(Leave), 1.5f);
     }
 
+    public void GoHome()
+    {
+        CancelInvoke();
+        if (served) Leave();
+        else Destroy(gameObject);
+    }
+
     private void Leave()
     {
         Destroy(servedPlate.gameObject); 

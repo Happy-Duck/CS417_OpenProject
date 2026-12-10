@@ -1746,6 +1746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dylan.ShipAutopilot
   shipSpeed: {fileID: 11400000, guid: 99108ae7af627654e93f2dfaf573d04b, type: 2}
+  shipSpeedMult: {fileID: 0}
 --- !u!195 &1127223142
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1783,6 +1784,7 @@ MonoBehaviour:
   helm: {fileID: 6313982124878968433}
   turnRate: 30
   fullSpeed: 18
+  shipSpeedMult: {fileID: 0}
 --- !u!1 &1174361436
 GameObject:
   m_ObjectHideFlags: 0
@@ -2390,10 +2392,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8160830257966448950, guid: e07bc5c4898c4b64b840a07d9a84d322, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5968344025879490873, guid: e07bc5c4898c4b64b840a07d9a84d322, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
@@ -2414,6 +2412,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1398909461}
+    - target: {fileID: 8160830257966448950, guid: e07bc5c4898c4b64b840a07d9a84d322, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32017,9 +32019,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1127223140}
     m_Modifications:
+    - target: {fileID: 4410073191531720799, guid: dcadb728488371c4db20e0e6b8eb4405, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.518
+      objectReference: {fileID: 0}
     - target: {fileID: 5716267160602277308, guid: dcadb728488371c4db20e0e6b8eb4405, type: 3}
       propertyPath: m_Name
       value: Customers
+      objectReference: {fileID: 0}
+    - target: {fileID: 7126682686622131127, guid: dcadb728488371c4db20e0e6b8eb4405, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.715
       objectReference: {fileID: 0}
     - target: {fileID: 7456258111700950101, guid: dcadb728488371c4db20e0e6b8eb4405, type: 3}
       propertyPath: m_LocalScale.x

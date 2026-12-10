@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: e9f04e33575be6b469106617a3395d9d
+guid: b39cf736e7b85664e8471a537577f821
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -8,6 +8,7 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
+  fontName: Montserrat
   fontNames:
   - Montserrat
   fallbackFontReferences: []
@@ -15,7 +16,13 @@ TrueTypeFontImporter:
   fontRenderingMode: 0
   ascentCalculationMode: 1
   useLegacyBoundsCalculation: 0
-  shouldRoundAdvanceValue: 1
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 156748
+  packageName: Low Poly Animated People
+  packageVersion: 3.02
+  assetPath: Assets/polyperfect/Low Poly Animated People/- UI/Montserrat-Medium.ttf
+  uploadId: 827248

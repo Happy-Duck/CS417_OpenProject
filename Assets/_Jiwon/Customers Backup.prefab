@@ -938,6 +938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 954c772ebea7d6349a1f12ac7e8093d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodTracker
+  debug: 1
   sashimiTypes: 01000000010000000100000001000000
   nigiriTypes: 00000000000000000000000000000000
   rollTypes: 0000000000000000
@@ -4024,8 +4025,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5716267160602277308}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -225.04837, y: 5.19199, z: -81.05672}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -77.306496, y: -2.6597638, z: 215.19293}
   m_LocalScale: {x: 0.99999976, y: 1, z: 0.99999976}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4047,7 +4048,7 @@ Transform:
   - {fileID: 4401852388944697989}
   - {fileID: 2785008680930297959}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!1 &5789783641887896603
 GameObject:
   m_ObjectHideFlags: 0

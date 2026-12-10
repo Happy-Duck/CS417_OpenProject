@@ -10,23 +10,14 @@ public class FoodButton : MonoBehaviour
 
     public void Press()
     {
-        // dishes are in fish order, so i is also the fish index in the tracker
         for (int i = 0; i < dishes.Length; i++)
         {
             // if spot has a plate on it, skip
             if (HasPlate(spots[i])) continue;
             SpawnPlate(dishes[i], spots[i]);
 
-            if (dishes[i].dish.category == DishCategory.Nigiri)
-            {
-                tracker.nigiriTypes[i]++;
-                tracker.nigiriTotal++;
-            }
-            else if (dishes[i].dish.category == DishCategory.Roll)
-            {
-                tracker.rollTypes[i]++;
-                tracker.rollTotal++;
-            }
+            if (dishes[i].dish.category == DishCategory.Nigiri) tracker.nigiriTypes[i]++;
+            else if (dishes[i].dish.category == DishCategory.Roll) tracker.rollTypes[i]++;
         }
     }
 
