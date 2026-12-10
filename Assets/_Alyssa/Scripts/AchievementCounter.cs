@@ -26,8 +26,6 @@ namespace Alyssa
 
         public void Hit()
         {
-            Debug.Log("FISH HIT EVENT RECEIVED!");
-
             AchievementsManager m = AchievementsManager.Instance;
 
             if (m == null)
@@ -36,30 +34,20 @@ namespace Alyssa
                 return;
             }
 
-            Debug.Log("AchievementsManager found!");
-
             if (string.IsNullOrEmpty(counterId))
             {
                 Debug.LogError("ERROR: Counter ID is empty!");
                 return;
             }
 
-            Debug.Log("Counter ID: " + counterId);
-
             counts.TryGetValue(counterId, out int n);
             n++;
             counts[counterId] = n;
 
-            Debug.Log("Fish count is now: " + n);
-
             foreach (Tier t in tiers)
             {
-                Debug.Log("Checking achievement: " + t.achievementName
-                    + " | Target: " + t.target);
-
                 if (!string.IsNullOrEmpty(t.achievementName) && n >= t.target)
                 {
-                    Debug.Log("Attempting to unlock: " + t.achievementName);
                     m.CompleteAchievement(t.achievementName);
                 }
             }

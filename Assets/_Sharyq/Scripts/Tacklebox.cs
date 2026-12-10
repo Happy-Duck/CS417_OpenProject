@@ -14,13 +14,11 @@ namespace _Sharyq
         protected override void OnHoverEntered(HoverEnterEventArgs args)
         {
             base.OnHoverEntered(args);
-            Debug.Log("Tacklebox hovered", this);
         }
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
-            Debug.Log($"Tacklebox selected, tuna={baitResource?.Value}", this);
             StartCoroutine(SpawnAndTransfer(args.interactorObject));
         }
 
