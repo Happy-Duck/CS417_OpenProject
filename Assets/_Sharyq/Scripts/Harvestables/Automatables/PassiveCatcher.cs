@@ -45,6 +45,7 @@ namespace _Sharyq
         [Header("References")]
         [SerializeField] protected GameObject fillDisplay;
         [SerializeField] protected XRGrabInteractable grab;
+        [SerializeField] private bool paused = false;
 
         protected int level = 1;
 
@@ -72,6 +73,7 @@ namespace _Sharyq
         protected bool isHeld;
         protected bool hasBeenPlaced;
         protected Rigidbody body;
+        protected DayNightManager dayNightManager;
         private Coroutine harvestRoutine;
 
         protected abstract string GetRandomFish();
@@ -88,10 +90,33 @@ namespace _Sharyq
             grab.selectExited.AddListener(OnReleased);
         }
 
-        protected virtual void Start() => CreateMaxTime();
+        protected virtual void Start() {
+            dayNightManager = FindObjectOfType<DayNightManager>();
+            if (dayNightManager)
+            {
+                dayNightManager.OnDayStarted.AddListener(Unpause);
+                dayNightManager.OnNightStarted.AddListener(Pause);
+            }
+            else { Debug.Log("No DayNightManager"); } 
+            CreateMaxTime();
+        }
+
+        private void Unpause()
+        {
+            paused = false;
+        }
+        private void Pause()
+        {   
+            paused = true;
+        }
 
         protected virtual void Update()
         {
+            if (paused)
+            {
+                _currentTime = 0f;
+                return;
+            }
             if (!CanCatchFish()) return;
 
             _currentTime += Time.deltaTime;

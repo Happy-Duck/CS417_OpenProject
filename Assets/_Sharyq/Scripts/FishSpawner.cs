@@ -31,19 +31,40 @@ namespace _Sharyq
         private int currentFihh = 0;
         private float _currentTime = 0f;
         private float _currentTimeMax = 0f;
+        private float paused = false;
 
         private void Start()
         {
+            dayNightManager = FindObjectOfType<DayNightManager>();
+            if (dayNightManager)
+            {
+                dayNightManager.OnDayStarted.AddListener(Unpause);
+                dayNightManager.OnNightStarted.AddListener(Pause);
+            }
+            else { Debug.Log("No DayNightManager"); } 
             CreateMaxTime();
         }
         
         private void Update()
         {
+            if (paused)
+            {
+                _currentTime = 0f;
+                return;
+            }
             if (CanSpawnFihh())
                 _currentTime += Time.deltaTime;
 
             if (_currentTime >= _currentTimeMax)
                 SpawnFihh();
+        }
+        private void Unpause()
+        {
+            paused = false;
+        }
+        private void Pause()
+        {   
+            paused = true;
         }
 
         private bool CanSpawnFihh()
@@ -76,7 +97,7 @@ namespace _Sharyq
             }
             
             var fihh = Instantiate(fihhPrefabs[randomIndex], transform.position + randomPosition, Quaternion.identity).GetComponent<FishNavigation>();
-            Debug.Log("FIHH SPAWNED");
+            //Debug.Log("FIHH SPAWNED");
             fihh.HookObj = hookObj;
             _currentTime = 0f;
             currentFihh++;
