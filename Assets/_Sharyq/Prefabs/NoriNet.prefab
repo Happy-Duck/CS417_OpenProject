@@ -361,12 +361,14 @@ MonoBehaviour:
   levelUpSoundEffect: {fileID: 0}
   levelUpVolume: 0.6
   maxLevel: 1
+  storageCapacityStat: {fileID: 0}
   maxStorableFish: 20
   harvestRate: 2
   fishToLevelUp: 
   fillDisplay: {fileID: 3617499898748705560}
   grab: {fileID: 7938663828259853887}
-  waterLevel: -6
+  paused: 0
+  waterLevel: -8
   settleSpeed: 1.5
   horizontalDamping: 6
   splashPrefab: {fileID: 4856567009875099955, guid: b38c08b0be6ab1f448a1639946ad4ebc, type: 3}
