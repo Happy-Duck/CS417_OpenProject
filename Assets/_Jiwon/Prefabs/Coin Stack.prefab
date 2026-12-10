@@ -130,7 +130,10 @@ MonoBehaviour:
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
   value: 0
+  breakdown: 
+  textPrefab: {fileID: 8881062225212952480, guid: 213f517de17979e4496feae48dbb5d18, type: 3}
   dubloons: {fileID: 0}
+  collectSound: {fileID: 8300000, guid: 34fb03e0fbb739343aa5bbbac2f768bf, type: 3}
 --- !u!1001 &3693181885416218914
 PrefabInstance:
   m_ObjectHideFlags: 0

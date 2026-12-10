@@ -8,6 +8,7 @@ public class ProgressBoard : MonoBehaviour
 
     private void Update()
     {
-        text.text = "Progress Board\n\nServed: " + spawner.served + "\n\nIn Line: " + spawner.queue.Count + "\n\nLeft: " + spawner.left;
+        text.text = "Progress Board\n\nServed: " + spawner.served + "\n\nIn Line: " + spawner.queue.Count + "\n\nLeft: " + spawner.left
+            + "\n\nDubloons: " + spawner.dubloons.dubloons;
     }
 }
