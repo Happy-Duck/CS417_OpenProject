@@ -1,0 +1,494 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae114896ddd36d0478cb945431963ac5, type: 3}
+  m_Name: Island Decor
+  m_EditorClassIdentifier: Assembly-CSharp::Rishi.DecorSetSO
+  items:
+  - name: Palm
+    mesh: {fileID: 4300000, guid: 64635305420dc6c41962bbe2d8d99119, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 0
+    density: 0.55
+    noiseChannel: 0
+    noiseThreshold: 0.54
+    scale: {x: 0.9, y: 1.35}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.1
+    baseLift: 0
+    spacing: 4.5
+    clearance: 4
+    collider: {x: 0.3, y: 5}
+    blob: 1.6
+  - name: Palm Lime
+    mesh: {fileID: 4300000, guid: 8b8b3821960ac6d4d88c000c9a26df48, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 0
+    density: 0.4
+    noiseChannel: 0
+    noiseThreshold: 0.56
+    scale: {x: 0.9, y: 1.3}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.1
+    baseLift: 0
+    spacing: 4.5
+    clearance: 4
+    collider: {x: 0.3, y: 5}
+    blob: 1.6
+  - name: Palm Bent
+    mesh: {fileID: 4300000, guid: cdc4a7b9cd12e384a814b2c30d3883fe, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 1
+    density: 0.25
+    noiseChannel: 1
+    noiseThreshold: 0.4
+    scale: {x: 0.9, y: 1.25}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.12
+    baseLift: 0
+    spacing: 4.5
+    clearance: 4
+    collider: {x: 0.3, y: 4}
+    blob: 1.5
+  - name: Oak
+    mesh: {fileID: 4300000, guid: 33b645df9c0926b48b940d3b28ed145d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 2
+    density: 0.05
+    noiseChannel: 1
+    noiseThreshold: 0.6
+    scale: {x: 0.75, y: 1.1}
+    maxSlope: 24
+    tilt: 0
+    sink: 0.12
+    baseLift: 0
+    spacing: 7
+    clearance: 5
+    collider: {x: 0.35, y: 5}
+    blob: 1.8
+  - name: Oak 2
+    mesh: {fileID: 4300000, guid: c3d68ce014cdc7f41bc2e08f05179aef, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 2
+    density: 0.04
+    noiseChannel: 1
+    noiseThreshold: 0.6
+    scale: {x: 0.75, y: 1.1}
+    maxSlope: 24
+    tilt: 0
+    sink: 0.12
+    baseLift: 0
+    spacing: 7
+    clearance: 5
+    collider: {x: 0.35, y: 5}
+    blob: 1.3
+  - name: Oak Dark
+    mesh: {fileID: 4300000, guid: 7040cf1793704114ea86bc1bdea68019, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 2
+    density: 0.05
+    noiseChannel: 1
+    noiseThreshold: 0.62
+    scale: {x: 0.75, y: 1.1}
+    maxSlope: 24
+    tilt: 0
+    sink: 0.12
+    baseLift: 0
+    spacing: 7
+    clearance: 5
+    collider: {x: 0.35, y: 5}
+    blob: 1.8
+  - name: Oak Dark 2
+    mesh: {fileID: 4300000, guid: 103245255993cb340a69bedfac7c666f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 0
+    surface: 2
+    density: 0.04
+    noiseChannel: 1
+    noiseThreshold: 0.62
+    scale: {x: 0.75, y: 1.1}
+    maxSlope: 24
+    tilt: 0
+    sink: 0.12
+    baseLift: 0
+    spacing: 7
+    clearance: 5
+    collider: {x: 0.35, y: 5}
+    blob: 1.3
+  - name: Bush
+    mesh: {fileID: 4300000, guid: 3f298dae990d02040add1b871baa615f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.45
+    noiseChannel: 1
+    noiseThreshold: 0.47
+    scale: {x: 0.7, y: 1.25}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1.5
+    collider: {x: 0, y: 0}
+    blob: 0.9
+  - name: Bush 2
+    mesh: {fileID: 4300000, guid: 945c80ac1db65eb4597baf338fd580fb, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.35
+    noiseChannel: 1
+    noiseThreshold: 0.47
+    scale: {x: 0.7, y: 1.25}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1.5
+    collider: {x: 0, y: 0}
+    blob: 0.9
+  - name: Bush Lime
+    mesh: {fileID: 4300000, guid: d831f58869dcc2a4380b9ac8fdd7e25f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.25
+    noiseChannel: 1
+    noiseThreshold: 0.5
+    scale: {x: 0.7, y: 1.2}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1.5
+    collider: {x: 0, y: 0}
+    blob: 0.9
+  - name: Bush Lime 2
+    mesh: {fileID: 4300000, guid: 5918a83daed2bb2468d02a28b1c9ae6c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.25
+    noiseChannel: 1
+    noiseThreshold: 0.5
+    scale: {x: 0.7, y: 1.2}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1.5
+    collider: {x: 0, y: 0}
+    blob: 0.9
+  - name: Bush Dark
+    mesh: {fileID: 4300000, guid: 10cadd8d69a138844a38ddf08df3cb9c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.45
+    noiseChannel: 0
+    noiseThreshold: 0.54
+    scale: {x: 0.8, y: 1.3}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1.5
+    collider: {x: 0, y: 0}
+    blob: 1
+  - name: Bush Dark 2
+    mesh: {fileID: 4300000, guid: 0190e539bafea704d8a55f2d7c946158, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.45
+    noiseChannel: 0
+    noiseThreshold: 0.54
+    scale: {x: 0.8, y: 1.3}
+    maxSlope: 30
+    tilt: 0
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1.5
+    collider: {x: 0, y: 0}
+    blob: 1
+  - name: Leaf Plant
+    mesh: {fileID: 4300000, guid: ed5a501d33dcad644aa12bc57c64ed99, type: 2}
+    materials:
+    - {fileID: 2100000, guid: cb3e271ce5e238e42a5022cd8f28d074, type: 2}
+    band: 1
+    surface: 2
+    density: 0.7
+    noiseChannel: 0
+    noiseThreshold: 0.5
+    scale: {x: 0.8, y: 1.3}
+    maxSlope: 30
+    tilt: 15
+    sink: 0.04
+    baseLift: 0
+    spacing: 0
+    clearance: 1.2
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Leaf Plant 2
+    mesh: {fileID: 4300000, guid: e34010a6220f21b4ea7b0a7ae6401bfb, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 2
+    density: 0.08
+    noiseChannel: 1
+    noiseThreshold: 0.55
+    scale: {x: 0.8, y: 1.1}
+    maxSlope: 28
+    tilt: 10
+    sink: 0.04
+    baseLift: 0
+    spacing: 0
+    clearance: 1.2
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Long Grass
+    mesh: {fileID: 4300000, guid: a4f9b283fe161a343a340c740eddfe1d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 0
+    density: 0.6
+    noiseChannel: 2
+    noiseThreshold: 0.5
+    scale: {x: 0.8, y: 1.3}
+    maxSlope: 30
+    tilt: 10
+    sink: 0.03
+    baseLift: 0
+    spacing: 0
+    clearance: 1
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Reeds
+    mesh: {fileID: 4300000, guid: efc1f1bf6b0a3834a82c0527f5885ea0, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 1
+    density: 0.3
+    noiseChannel: 2
+    noiseThreshold: 0.45
+    scale: {x: 0.8, y: 1.2}
+    maxSlope: 30
+    tilt: 10
+    sink: 0.05
+    baseLift: 0
+    spacing: 0
+    clearance: 1
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Rock
+    mesh: {fileID: 4300000, guid: 488e202b17930b74b9471a7e0e5a4362, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 0
+    density: 0.07
+    noiseChannel: 2
+    noiseThreshold: 0.35
+    scale: {x: 0.6, y: 1.7}
+    maxSlope: 45
+    tilt: 25
+    sink: 0.1
+    baseLift: 0
+    spacing: 0
+    clearance: 3
+    collider: {x: 0.6, y: 1.1}
+    blob: 0.8
+  - name: Rock Brown
+    mesh: {fileID: 4300000, guid: 98b174f3ed96c4040b492281865a41a3, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 1
+    density: 0.08
+    noiseChannel: 1
+    noiseThreshold: 0.35
+    scale: {x: 0.6, y: 1.5}
+    maxSlope: 45
+    tilt: 25
+    sink: 0.1
+    baseLift: 0
+    spacing: 0
+    clearance: 3
+    collider: {x: 0.55, y: 1}
+    blob: 0.8
+  - name: Sand Rocks
+    mesh: {fileID: 4300000, guid: 2dc6d06030657164aa901b6e2152cea1, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 60f2970a1e91d2946b0ab78c16cc0d2c, type: 2}
+    band: 1
+    surface: 1
+    density: 0.08
+    noiseChannel: 2
+    noiseThreshold: 0.4
+    scale: {x: 0.45, y: 0.85}
+    maxSlope: 45
+    tilt: 25
+    sink: 0.08
+    baseLift: 0
+    spacing: 0
+    clearance: 2
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Driftwood Log
+    mesh: {fileID: 4300000, guid: a7e700b68356a12488fd34a7357c75ed, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 1
+    surface: 1
+    density: 0.035
+    noiseChannel: 0
+    noiseThreshold: 0.4
+    scale: {x: 0.55, y: 0.85}
+    maxSlope: 28
+    tilt: 20
+    sink: 0.08
+    baseLift: 0
+    spacing: 0
+    clearance: 2
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Grass Clump
+    mesh: {fileID: 4300000, guid: af50c6eaf86a81a46ae71b248f5fac17, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 2
+    surface: 2
+    density: 5
+    noiseChannel: 2
+    noiseThreshold: 0.42
+    scale: {x: 0.8, y: 1.25}
+    maxSlope: 32
+    tilt: 25
+    sink: 0.03
+    baseLift: 0
+    spacing: 0
+    clearance: 0.3
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Grass Clump 2
+    mesh: {fileID: 4300000, guid: cf2055e8a63563e4bb3b14bd5f861721, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 2
+    surface: 2
+    density: 3
+    noiseChannel: 0
+    noiseThreshold: 0.45
+    scale: {x: 0.8, y: 1.25}
+    maxSlope: 32
+    tilt: 25
+    sink: 0.03
+    baseLift: 0
+    spacing: 0
+    clearance: 0.3
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Flower Clump
+    mesh: {fileID: 4300000, guid: 2ead51fe2f65b0c469aa921310b6acf1, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 2
+    surface: 2
+    density: 0.8
+    noiseChannel: 1
+    noiseThreshold: 0.55
+    scale: {x: 0.8, y: 1.2}
+    maxSlope: 30
+    tilt: 20
+    sink: 0.03
+    baseLift: 0
+    spacing: 0
+    clearance: 0.3
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Beach Grass
+    mesh: {fileID: 4300000, guid: 849032903e8c455428db8d3def1149cf, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 2
+    surface: 1
+    density: 0.9
+    noiseChannel: 2
+    noiseThreshold: 0.45
+    scale: {x: 0.8, y: 1.2}
+    maxSlope: 32
+    tilt: 25
+    sink: 0.03
+    baseLift: 0
+    spacing: 0
+    clearance: 0.3
+    collider: {x: 0, y: 0}
+    blob: 0
+  - name: Sticks
+    mesh: {fileID: 4300000, guid: 7074f22011a0e6e4a9dfd4d83e5204eb, type: 2}
+    materials:
+    - {fileID: 2100000, guid: a4ba2d8ab185fa8438c8b5c89cf5c089, type: 2}
+    band: 2
+    surface: 0
+    density: 0.12
+    noiseChannel: 0
+    noiseThreshold: 0.5
+    scale: {x: 0.7, y: 1.1}
+    maxSlope: 30
+    tilt: 30
+    sink: 0.03
+    baseLift: 0
+    spacing: 0
+    clearance: 0.5
+    collider: {x: 0, y: 0}
+    blob: 0
+  surfaceLookup: {fileID: 2800000, guid: 7b0c6666b8d8e7c4d93c42dad8b0520d, type: 3}
+  clumpSize: 38
+  treeDistance: 1500
+  treeThinStart: 500
+  treeFarFraction: 0.5
+  shrubDistance: 320
+  groundDistance: 45
+  blobDistance: 140
+  shrubCell: 96
+  groundCell: 24
+  blobMaterial: {fileID: 2100000, guid: a05a593e088a7ca469545c993a7707da, type: 2}
