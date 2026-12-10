@@ -81,7 +81,7 @@ namespace _Sharyq
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");
             }
-            if (!diversePortfolio && salmon.Value > 0 && debug)
+            if (!diversePortfolio && salmon.Value > salmon.Value && debug)
             {
                 diversePortfolio = true;
                 am.CompleteAchievement("Diverse Portfolio");
