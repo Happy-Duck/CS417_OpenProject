@@ -85,6 +85,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8833602699032399045}
+  - component: {fileID: 1727511380597663205}
   m_Layer: 0
   m_Name: EndDay
   m_TagString: Untagged
@@ -102,12 +103,113 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.0015, y: 0.0015, z: 0.0015}
+  m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1009998132762748516}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1727511380597663205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820356154678178924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d4185ad72e6ce4c96317806bf1551e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Osmond.Settings.SettingsManager
+  persistAcrossScenes: 1
+  saveToPlayerPrefs: 1
+  audioMixer: {fileID: 0}
+  mixerVolumeParameter: MasterVolume
+  defaultMasterVolume: 1
+  xrOrigin: {fileID: 0}
+  defaultHeightOffset: 0
+  minHeightOffset: -0.5
+  maxHeightOffset: 0.5
+  defaultTextScale: 1
+  minTextScale: 0.85
+  maxTextScale: 1.4
+  readableFontAsset: {fileID: 0}
+  readableFallbackFont: {fileID: 12800000, guid: f7f59107347f9b845a220cabf36953b7, type: 3}
+  applyReadableFontToAllTMPText: 1
+  defaultHighContrastMode: 0
+  defaultSimplifiedTextMode: 0
+  onMasterVolumeChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onHeightOffsetChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onTextScaleChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onHighContrastChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onSimplifiedTextChanged:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1495748279441457181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2922539753367094527}
+  - component: {fileID: 2931179863020168984}
+  m_Layer: 0
+  m_Name: SettingsMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2922539753367094527
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495748279441457181}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1009998132762748516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1492, y: 780}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2931179863020168984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1495748279441457181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89f9cb7edeb0d5a448de2c48f90400fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Osmond.Settings.SettingsMenuUI
+  audioSlider: {fileID: 0}
+  audioValueText: {fileID: 0}
+  heightSlider: {fileID: 0}
+  heightValueText: {fileID: 0}
+  textSizeSlider: {fileID: 0}
+  textSizeValueText: {fileID: 0}
+  highContrastToggle: {fileID: 0}
+  simplifiedTextToggle: {fileID: 0}
+  resetDefaultsButton: {fileID: 0}
 --- !u!1 &2447180708306608388
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,8 +304,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
-  m_fontSizeBase: 56
+  m_fontSize: 72
+  m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -284,7 +386,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -150}
-  m_SizeDelta: {x: 520, y: 155}
+  m_SizeDelta: {x: 343.8, y: 154.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3041981231562792494
 CanvasRenderer:
@@ -391,6 +493,7 @@ GameObject:
   - component: {fileID: 1009998132762748516}
   - component: {fileID: 7663588686264851075}
   - component: {fileID: 3058140289286288335}
+  - component: {fileID: 5626900836029648892}
   - component: {fileID: 5243261604554622735}
   m_Layer: 0
   m_Name: Canvas
@@ -412,12 +515,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2867277939476842566}
+  - {fileID: 2922539753367094527}
   - {fileID: 2759399176003823902}
   m_Father: {fileID: 8833602699032399045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 746.75, y: 389.125}
   m_SizeDelta: {x: 1493.5, y: 778.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &7663588686264851075
@@ -467,6 +571,25 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 1
+--- !u!114 &5626900836029648892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4728651160192956281}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
 --- !u!114 &5243261604554622735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,8 +701,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
-  m_fontSizeBase: 56
+  m_fontSize: 72
+  m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

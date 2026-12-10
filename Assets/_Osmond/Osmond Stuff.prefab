@@ -81,10 +81,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: UpgradeMenu
       objectReference: {fileID: 0}
-    - target: {fileID: 8552061853051668007, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
-      propertyPath: m_text
-      value: 0/12 Complete
-      objectReference: {fileID: 0}
     - target: {fileID: 8833602699032399045, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.7

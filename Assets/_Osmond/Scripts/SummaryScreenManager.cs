@@ -12,15 +12,11 @@ public class SummaryScreenManager : MonoBehaviour
     private EOD_StatsController eodStatsController;
 
     [SerializeField]
-    private DayNightManager dayNightManager;
-
-    [SerializeField]
     private bool hideSummaryOnOpen = false;
 
     private void Awake()
     {
         if (eodStatsController == null) eodStatsController = GetComponentInChildren<EOD_StatsController>(true);
-        if (dayNightManager == null) dayNightManager = FindAnyObjectByType<DayNightManager>(FindObjectsInactive.Include);
     }
 
     private void OnEnable()
@@ -47,18 +43,5 @@ public class SummaryScreenManager : MonoBehaviour
     public void ShowNextButton()
     {
         if (NextButton != null) NextButton.SetActive(true);
-    }
-
-    public void EndSummary()
-    {
-        if (UpgradeMenu != null) UpgradeMenu.SetActive(false);
-
-        if (dayNightManager != null)
-        {
-            dayNightManager.StartDay();
-            return;
-        }
-
-        gameObject.SetActive(false);
     }
 }
