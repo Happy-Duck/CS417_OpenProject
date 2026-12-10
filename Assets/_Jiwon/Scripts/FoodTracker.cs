@@ -15,18 +15,17 @@ public class FoodTracker : MonoBehaviour
     public Resource salmon;
     public Resource tuna;
     public Resource flounder;
+    public Resource eel;
 
     public int piecesPerFish = 8;
-    public int[] starterPieces = { 5, 6, 16 };
 
     public int riceLeft;
     public int noriLeft;
-    public int[] piecesLeft = new int[3];
+    private int[] piecesLeft = new int[4];
 
     private int[] pieceCost = { 2, 3, 4 };
     private int[] riceCost = { 2, 0, 1 };
     private int[] noriCost = { 0, 0, 1 };
-    private bool firstNight = true;
 
     public void StartNight()
     {
@@ -35,13 +34,9 @@ public class FoodTracker : MonoBehaviour
         riceLeft = (int)rice.Value;
         noriLeft = (int)nori.Value;
 
-        Resource[] fish = { salmon, tuna, flounder };
+        Resource[] fish = { salmon, tuna, flounder, eel };
         for (int i = 0; i < fish.Length; i++)
-        {
             piecesLeft[i] = (int)fish[i].Value * piecesPerFish;
-            if (firstNight) piecesLeft[i] += starterPieces[i];
-        }
-        firstNight = false;
     }
 
     public void EndNight()
@@ -57,10 +52,9 @@ public class FoodTracker : MonoBehaviour
     public bool CanMake(int kind, int fish)
     {
         if (debug) return fish < Dishes(kind).Length && Dishes(kind)[fish] > 0;
-        if (fish == 3) return false;
 
-        bool flounderRoll = kind == 2 && fish == 2;
-        return !flounderRoll && piecesLeft[fish] >= pieceCost[kind] && riceLeft >= riceCost[kind] && noriLeft >= noriCost[kind];
+        if (kind == 2 && fish > 1) return false;
+        return piecesLeft[fish] >= pieceCost[kind] && riceLeft >= riceCost[kind] && noriLeft >= noriCost[kind];
     }
 
     public bool CanMakeKind(int kind)

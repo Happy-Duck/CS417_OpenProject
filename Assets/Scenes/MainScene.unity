@@ -37040,6 +37040,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8779474479349788911, guid: dcadb728488371c4db20e0e6b8eb4405, type: 3}
+      propertyPath: eel
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a4a1667d02f0034a8d59f7fe5ca9622, type: 2}
+    - target: {fileID: 8779474479349788911, guid: dcadb728488371c4db20e0e6b8eb4405, type: 3}
       propertyPath: nori
       value: 
       objectReference: {fileID: 11400000, guid: e2ab66f468a5e3947a8a3659f8da1a67, type: 2}
