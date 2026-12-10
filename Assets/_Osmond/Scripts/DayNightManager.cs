@@ -72,7 +72,6 @@ public class DayNightManager : MonoBehaviour
     /// <summary>
     /// Ship should be docked by now
     /// </summary>
-
     public void EndDay()
     {
         if (shipAutopilot)
@@ -101,6 +100,14 @@ public class DayNightManager : MonoBehaviour
         return;
     }
 
+    public void NavigateToPort()
+    {
+
+    }
+
+    /// <summary>
+    /// Resets daily stats (shocker)
+    /// </summary>
     public void ResetDailyStats()
     {
         CompletedDishes = 0;
