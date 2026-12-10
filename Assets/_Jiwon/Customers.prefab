@@ -2995,6 +2995,7 @@ MonoBehaviour:
   - {fileID: 651608030195998360}
   food: {fileID: 8779474479349788911}
   dubloons: {fileID: 1751098857382636895}
+  customersServed: {fileID: 11400000, guid: dd3383c21c8cdcd4e90530f0ec792066, type: 2}
   singleCoin: {fileID: 1726210391834827431, guid: df231b9f1609f20488a36125e524c62a, type: 3}
   coinStack: {fileID: 4911480179917954853, guid: 8cd988a597b9736488e84fa541d40774, type: 3}
   orderSound: {fileID: 8300000, guid: 17c89312a147fe745b56fdd7670fb253, type: 3}

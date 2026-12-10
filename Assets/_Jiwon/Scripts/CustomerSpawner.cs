@@ -78,6 +78,8 @@ public class CustomerSpawner : MonoBehaviour
     public CustomerSeat[] seats;
     public FoodTracker food;
     public Dubloons dubloons;
+    [Tooltip("Shared stat, +1 for every customer served.")]
+    public Shared.Stat customersServed;
     public Coins singleCoin;
     public Coins coinStack;
 

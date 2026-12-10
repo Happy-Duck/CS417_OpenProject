@@ -16,11 +16,10 @@ public class Dubloons : MonoBehaviour
         todaysTips += tips;
     }
 
+    // spending doesn't lower what was earned today
     public void Subtract(int amount, int tips = 0)
     {
         dubloons -= amount;
-        todaysDubloons -= amount;
-        todaysTips -= tips;
     }
 
     public void ResetDailyNumbers()
