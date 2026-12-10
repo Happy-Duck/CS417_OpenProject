@@ -865,7 +865,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6985519056789590130, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7436339593538211373, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: m_IsActive
@@ -8998,63 +8998,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1896343467408231091, guid: 70dc7c5cb0b801f4c8b00b12db0de023, type: 3}
---- !u!1001 &2045790094
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5801634041133881837, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_Name
-      value: Crab Pot
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -237.13104
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.69
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -43.41
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6829484743029800418, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2b55a7b1502a92342962c479bb16bd43, type: 3}
 --- !u!1 &2066159893
 GameObject:
   m_ObjectHideFlags: 0
@@ -37665,4 +37608,3 @@ SceneRoots:
   - {fileID: 947003952}
   - {fileID: 381717114}
   - {fileID: 1847015592}
-  - {fileID: 2045790094}
