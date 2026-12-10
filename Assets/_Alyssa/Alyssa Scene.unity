@@ -213,6 +213,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -26.142
       objectReference: {fileID: 0}
+    - target: {fileID: 938787311904388736, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
+      propertyPath: spreadPoint
+      value: 
+      objectReference: {fileID: 1682490271}
     - target: {fileID: 1542265303613447617, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.74
@@ -403,67 +407,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7963525208054456987, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 743410011}
-    - targetCorrespondingSourceObject: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 233920237}
-    - targetCorrespondingSourceObject: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 233920236}
   m_SourcePrefab: {fileID: 100100000, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
 --- !u!4 &233920234 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8397193642630646692, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
   m_PrefabInstance: {fileID: 233920233}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &233920235 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9206205963803775262, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
-  m_PrefabInstance: {fileID: 233920233}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &233920236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233920235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e47000194db0ee9479a436dfb03db982, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RiceTarget
-  spreadRicePrefab: {fileID: 6379304463683129662, guid: 9c0d374c965634b94aa6f135328e6991, type: 3}
-  spreadPoint: {fileID: 1682490271}
-  decayOnRice: {fileID: 0}
-  repeatable: 1
-  clearDistance: 0.12
-  onSpread:
-    m_PersistentCalls:
-      m_Calls: []
-  onRejected:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!65 &233920237
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 233920235}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 4.0000005, y: 0.35136703, z: 4.0000005}
-  m_Center: {x: 0.0015748146, y: 0.17545201, z: -0.0023056867}
 --- !u!1 &557598642 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7687861505913220105, guid: 65a99454abe0c1546972817712fb59a6, type: 3}
