@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,7 +19,7 @@ namespace Dylan
         [SerializeField] private Camera mapCamera;
         [SerializeField] private Transform playerHead;
         [SerializeField] private RectTransform mapViewport;
-        [SerializeField] private PortLabel[] portLabels;
+        [SerializeField] private List<PortLabel> portLabels = new();
         [SerializeField] private CanvasGroup confirmHint;
 
         [Header("Map Camera")]
@@ -54,7 +55,7 @@ namespace Dylan
         private bool stickReady;
 
         internal bool CloseRequested => close.triggered;
-        internal int PortCount => portLabels.Length;
+        internal int PortCount => portLabels.Count;
 
         void Awake()
         {
@@ -68,7 +69,7 @@ namespace Dylan
             confirmLabel = confirmHint.GetComponentInChildren<TMP_Text>(true);
             startingSize = mapCamera.orthographicSize;
 
-            for (int i = 0; i < portLabels.Length; i++)
+            for (int i = 0; i < portLabels.Count; i++)
                 portLabels[i].discovery.AssignId(i + 1);
         }
 
@@ -78,6 +79,19 @@ namespace Dylan
         {
             sailingEvents.OnPortDiscovered.RemoveListener(NotifyPortUnlock);
             if (mapCamera && mapHUD) Close();
+        }
+
+        internal void AddPort(PortDiscovery port)
+        {
+            var label = Instantiate(portLabels[0].label, mapViewport);
+            label.name = $"{port.name} Label";
+            label.gameObject.SetActive(false);
+            label.GetComponent<TMP_Text>().text = port.name;
+            var icon = port.GetComponentInChildren<MapPortIcon>();
+            if (mapCamera.enabled) icon.SetZoom(height / startingHeight);
+
+            portLabels.Add(new PortLabel { discovery = port, icon = icon, label = label });
+            port.AssignId(PortCount);
         }
 
         private void NotifyPortUnlock(PortDiscovery discovery)
@@ -152,7 +166,7 @@ namespace Dylan
 
             float axis = Mathf.Abs(stick.x) >= Mathf.Abs(stick.y) ? stick.x : -stick.y;
             int step = axis > 0f ? 1 : -1;
-            int count = portLabels.Length;
+            int count = portLabels.Count;
             int index = selectedPort < 0 && step < 0 ? 0 : selectedPort;
             for (int i = 0; i < count; i++)
             {
@@ -202,7 +216,7 @@ namespace Dylan
         {
             Rect area = mapViewport.rect;
             Transform activePort = autopilot.ActivePort;
-            for (int i = 0; i < portLabels.Length; i++)
+            for (int i = 0; i < portLabels.Count; i++)
             {
                 var port = portLabels[i];
                 bool discovered = port.discovery.IsDiscovered;
