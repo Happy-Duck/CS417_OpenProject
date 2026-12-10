@@ -73,7 +73,7 @@ MonoBehaviour:
     requiredAchievementsNames:
     - Every good game has a fishing minigame
     achieved: 0
-  - name: Should I feed this to the customers
+  - name: Thats not a fish?
     description: catch the Secret Fish, The Eel! Unlocked Better Rod
     requiredAchievementsNames:
     - Every good game has a fishing minigame
