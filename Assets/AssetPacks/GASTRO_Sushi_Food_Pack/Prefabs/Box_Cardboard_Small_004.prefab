@@ -5,6 +5,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
@@ -52,7 +53,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: b32bb24c42a23174199b1b2c7f6b8287, type: 2}
     - target: {fileID: 919132149155446097, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
@@ -60,4 +61,103 @@ PrefabInstance:
       value: Box_Cardboard_Small_004
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5321732038951537982}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4728083518660989193}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2553924099249289726}
   m_SourcePrefab: {fileID: 100100000, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
+--- !u!1 &5887719796564237920 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 92008171e44f0a24989b6630aa0d5ad5, type: 3}
+  m_PrefabInstance: {fileID: 6734016293658305329}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5321732038951537982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5887719796564237920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7dbdbadcee2854eb743ea728c9ed7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.TutorialPopup
+  title: 
+  message: 
+  pages:
+  - To get started place some rice from a spoon onto the box.
+  - Then, while gripping the piece of rice, press the trigger three times to shape
+    the rice for a nigiri.
+  - Finally, place a sliced piece of fish onto the rice to create a nigiri!
+  id: 
+  triggerMode: 0
+  showDistance: 1.5
+  requireConfirm: 1
+  hideAfterSeconds: 6
+  offset: {x: 0, y: 0.4, z: 0}
+  characterSize: 0.008
+  onlyWhenPlaced: 0
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.82, b: 0.2, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 32
+    nextLabel: Next
+    confirmLabel: Got it
+  onConfirmed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &4728083518660989193
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5887719796564237920}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.0000005, y: 0.35136703, z: 4.0000005}
+  m_Center: {x: 0.0015748146, y: 0.17545201, z: -0.0023056867}
+--- !u!114 &2553924099249289726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5887719796564237920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e47000194db0ee9479a436dfb03db982, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Alyssa.RiceTarget
+  spreadRicePrefab: {fileID: 6379304463683129662, guid: 9c0d374c965634b94aa6f135328e6991, type: 3}
+  spreadPoint: {fileID: 0}
+  decayOnRice: {fileID: 0}
+  repeatable: 1
+  clearDistance: 0.12
+  onSpread:
+    m_PersistentCalls:
+      m_Calls: []
+  onRejected:
+    m_PersistentCalls:
+      m_Calls: []
