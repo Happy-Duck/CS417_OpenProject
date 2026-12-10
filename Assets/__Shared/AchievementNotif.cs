@@ -46,12 +46,12 @@ namespace Shared
 
         private void Start()
         {
+            Debug.Log($"AchievementNotif Start. Manager: {AchievementsManager.Instance}", this);
             if (AchievementsManager.Instance == null)
             {
-                Debug.LogWarning("Achievement Manager not Found");
+                Debug.LogWarning("Achievement Manager not Found", this);
                 return;
             }
-
             AchievementsManager.Instance.onAchieved.AddListener(Enqueue);
         }
 
@@ -63,6 +63,7 @@ namespace Shared
 
         private void Enqueue(string achievementName, string description)
         {
+            Debug.Log($"Notif enqueued: {achievementName}", this);
             _achievementQueue.Enqueue(new NotificationInfo { Name = achievementName, Description = description });
             if (!_isShowing) StartCoroutine(ProcessQueue());
         }

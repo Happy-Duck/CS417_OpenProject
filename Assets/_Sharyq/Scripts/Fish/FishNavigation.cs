@@ -1,7 +1,9 @@
+using System.Collections;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace _Sharyq
@@ -15,12 +17,21 @@ namespace _Sharyq
         [SerializeField, Range(0f, 1f)] private float hungerLevel = 0.5f;
         [SerializeField, Range(0f, 15f)] private float smellRange = 8f;
 
+        [Header("Effects")]
+        [SerializeField] private ParticleSystem catchTrail;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource swimSource;
+        [SerializeField] private AudioClip swimClip;
+        [SerializeField, Range(0f, 1f)] private float swimVolume = 0.6f;
+
         public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
         public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
 
         private NavMeshAgent navMeshAgent;
         private XRGrabInteractable grab;
+        private Rigidbody fishRb;
         private float baitInterest;
         private float pauseTimer;
         private bool chasingBait;
@@ -33,8 +44,26 @@ namespace _Sharyq
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
             navMeshAgent.speed = speed;
+            fishRb = GetComponent<Rigidbody>();
             grab = GetComponent<XRGrabInteractable>();
-            if (grab != null) grab.enabled = false;
+            if (grab != null)
+            {
+                grab.enabled = false;
+                grab.selectEntered.AddListener(OnGrabbed);
+                grab.selectExited.AddListener(OnReleased);
+            }
+
+            if (catchTrail != null)
+                catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            if (swimSource == null) swimSource = GetComponent<AudioSource>();
+        }
+
+        private void OnDestroy()
+        {
+            if (grab == null) return;
+            grab.selectEntered.RemoveListener(OnGrabbed);
+            grab.selectExited.RemoveListener(OnReleased);
         }
 
         private void Start()
@@ -106,26 +135,68 @@ namespace _Sharyq
             if (!isHooked || isCaught) return;
             isCaught = true;
 
-            transform.SetParent(null, true);
+            if (catchTrail != null)
+                catchTrail.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
-            if (TryGetComponent(out Rigidbody fishRb))
-                fishRb.isKinematic = false;
+            StopSwimSound();
+
+            if (fishRb != null)
+                fishRb.isKinematic = true;
 
             if (grab != null)
                 grab.enabled = true;
         }
 
-        public void OnHooked(Transform hook)    
+        private void OnGrabbed(SelectEnterEventArgs args)
+        {
+            transform.SetParent(null, true);
+        }
+
+        private void OnReleased(SelectExitEventArgs args)
+        {
+            StartCoroutine(EnablePhysicsNextFrame());
+        }
+
+        private IEnumerator EnablePhysicsNextFrame()
+        {
+            yield return null;
+            if (fishRb != null && transform.parent == null)
+                fishRb.isKinematic = false;
+        }
+
+        public void OnHooked(Transform hook)
         {
             isHooked = true;
             chasingBait = false;
 
             navMeshAgent.enabled = false;
-            if (TryGetComponent(out Rigidbody fishRb))
+            if (fishRb != null)
                 fishRb.isKinematic = true;
 
             transform.SetParent(hook, true);
             transform.position = hook.position;
+
+            if (catchTrail != null)
+                catchTrail.Play(true);
+
+            PlaySwimSound();
+        }
+
+        private void PlaySwimSound()
+        {
+            if (swimSource == null || swimClip == null) return;
+
+            swimSource.clip = swimClip;
+            swimSource.loop = true;
+            swimSource.volume = swimVolume;
+            swimSource.pitch = 1f + Random.Range(-0.05f, 0.05f);
+            swimSource.Play();
+        }
+
+        private void StopSwimSound()
+        {
+            if (swimSource != null && swimSource.isPlaying)
+                swimSource.Stop();
         }
     }
 }

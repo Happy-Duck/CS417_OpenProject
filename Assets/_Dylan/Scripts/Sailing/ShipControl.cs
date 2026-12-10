@@ -1,3 +1,4 @@
+using Shared;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +11,11 @@ namespace Dylan
         [SerializeField, Min(0f)] private float turnRate = 30f;
         [SerializeField, Min(0f)] private float fullSpeed = 2f;
 
+        // Added by Osmond for speed upgrade purposes
+        [SerializeField] private Stat shipSpeedMult;
+
+        private float baseSpeed;
+
         private ShipAutopilot autopilot;
         private NavMeshAgent agent;
         private Vector3 previousPosition;
@@ -18,9 +24,19 @@ namespace Dylan
         {
             autopilot = GetComponent<ShipAutopilot>();
             agent = GetComponent<NavMeshAgent>();
+            baseSpeed = fullSpeed;
         }
 
-        void OnEnable() => previousPosition = transform.position;
+        void OnEnable()
+        {
+            previousPosition = transform.position;
+            shipSpeedMult.OnStatChanged += ModifyShipTopSpeed;
+        }
+
+        private void ModifyShipTopSpeed(float obj)
+        {
+            fullSpeed = baseSpeed * shipSpeedMult.Value;
+        }
 
         void LateUpdate()
         {

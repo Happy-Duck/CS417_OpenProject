@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a222f857bbe2b44981144a1d3bcf1e0, type: 3}
+  m_Name: PotSpeed2
+  m_EditorClassIdentifier: Assembly-CSharp::SO_Upgrade
+  UpgradeId: 4
+  DisplayName: Pot Cooking Speed II
+  Description: Makes the pot cook even faster!
+  Icon: {fileID: 0}
+  DubloonCost: 500
+  UpgradeEffects:
+  - targetStat: {fileID: 11400000, guid: 5454b360f12b01a4e9fcccd7ab152ab7, type: 2}
+    statModifierType: 0
+    amount: 1.5
+  Prerequisites:
+  - {fileID: 11400000, guid: b78871e6033d8764998a102c3c0cbf0d, type: 2}
+  - {fileID: 11400000, guid: e1a2e78342b10f84793183025bb3b5bc, type: 2}

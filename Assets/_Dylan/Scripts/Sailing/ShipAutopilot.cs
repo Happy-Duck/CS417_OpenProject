@@ -13,6 +13,11 @@ namespace Dylan
         private enum Mode { Manual, Navigating, Braking }
 
         [SerializeField] private Stat shipSpeed;
+        
+        // Added by Osmond for speed upgrade purposes
+        [SerializeField] private Stat shipSpeedMult;
+
+        private float baseAgentSpeed;
 
         private NavMeshAgent agent;
         private Mode mode;
@@ -26,6 +31,17 @@ namespace Dylan
         {
             agent = GetComponent<NavMeshAgent>();
             agent.updateRotation = false;
+            baseAgentSpeed = agent.speed;
+        }
+
+        private void OnEnable()
+        {
+            shipSpeedMult.OnStatChanged += ModifyShipTopSpeed;
+        }
+
+        private void ModifyShipTopSpeed(float obj)
+        {
+            agent.speed = baseAgentSpeed * shipSpeedMult.Value;
         }
 
         internal void SelectPort(PortDiscovery port)

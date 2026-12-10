@@ -10,11 +10,12 @@ public class Coins : XRSimpleInteractable
     public MoneyText textPrefab;
     public Dubloons dubloons;
     public AudioClip collectSound;
+    public int tips;
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
         base.OnSelectEntered(args);
-        dubloons.Add(value);
+        dubloons.Add(value, tips);
         MoneyText text = Instantiate(textPrefab, transform.position + transform.parent.up * 0.15f, Quaternion.identity);
         text.GetComponent<TMPro.TMP_Text>().text = breakdown;
         if (collectSound) AudioSource.PlayClipAtPoint(collectSound, transform.position);

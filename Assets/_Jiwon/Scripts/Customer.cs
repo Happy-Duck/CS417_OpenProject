@@ -113,6 +113,7 @@ public class Customer : MonoBehaviour
         Coins coins = Instantiate(prefab, spot.position, spot.rotation, spot);
         coins.value = payment;
         coins.breakdown = breakdown;
+        coins.tips = tipAmount;
         coins.dubloons = spawner.dubloons;
 
         Destroy(gameObject);
