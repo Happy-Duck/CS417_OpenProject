@@ -145,7 +145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 115fd460d13e5f34d8a3bfe95ed792b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.DisplayResource
-  bait: {fileID: 11400000, guid: f5cd98ed2033f4e48bf0ebbfa643168f, type: 2}
+  bait: {fileID: 0}
   textField: {fileID: 2677049929590572665}
 --- !u!1 &630991750874595386
 GameObject:
