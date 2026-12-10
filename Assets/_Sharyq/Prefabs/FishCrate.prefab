@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5237279776506944786}
   - component: {fileID: 1545829412123775647}
   - component: {fileID: 1954727061433313450}
+  - component: {fileID: 7927707314704664695}
   m_Layer: 0
   m_Name: FishCrate
   m_TagString: Untagged
@@ -132,6 +133,20 @@ MonoBehaviour:
   m_ParentInteractableObject: {fileID: 0}
   baitPrefab: {fileID: 413556964031547746, guid: 49347c2635b5a0241a13c1eb3ecefff0, type: 3}
   baitResource: {fileID: 11400000, guid: f5cd98ed2033f4e48bf0ebbfa643168f, type: 2}
+--- !u!114 &7927707314704664695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 126538877936027880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 115fd460d13e5f34d8a3bfe95ed792b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.DisplayResource
+  bait: {fileID: 11400000, guid: f5cd98ed2033f4e48bf0ebbfa643168f, type: 2}
+  textField: {fileID: 2677049929590572665}
 --- !u!1 &630991750874595386
 GameObject:
   m_ObjectHideFlags: 0
@@ -146,7 +161,6 @@ GameObject:
   - component: {fileID: 3534586364486965214}
   - component: {fileID: 3687982430846060942}
   - component: {fileID: 8348603735122643679}
-  - component: {fileID: 4196095654102779795}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -269,20 +283,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aefc7e0c400c4990806d17ddd4ac520e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shared.Billboard
---- !u!114 &4196095654102779795
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 630991750874595386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 115fd460d13e5f34d8a3bfe95ed792b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.DisplayResource
-  bait: {fileID: 11400000, guid: f5cd98ed2033f4e48bf0ebbfa643168f, type: 2}
-  textField: {fileID: 2677049929590572665}
 --- !u!1 &660533324810446471
 GameObject:
   m_ObjectHideFlags: 0
