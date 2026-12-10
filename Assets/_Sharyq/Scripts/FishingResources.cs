@@ -52,17 +52,17 @@ namespace _Sharyq
         private void Start()
         {
             am = AchievementsManager.Instance;
-            /* bait.Value = 10;
+            bait.Value = 10;
 
-            salmon.Value = 0;
-            tuna.Value = 0;
-            flounder.Value = 0;
-            crab.Value = 0;
+            //salmon.Value = 10;
+            //tuna.Value = 10;
+            //flounder.Value = 10;
+            //crab.Value = 0;
 
-            shrimp.Value = 0;
-            scallop.Value = 0;
-            seaweed.Value = 0;
-            secret.Value = 0; */
+            //shrimp.Value = 0;
+            //scallop.Value = 0;
+            //seaweed.Value = 0;
+            //secret.Value = 0;
         }
 
         private void Update()
