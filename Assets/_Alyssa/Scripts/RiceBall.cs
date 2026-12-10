@@ -103,7 +103,7 @@ namespace Alyssa
 
             // Upright, keeping whichever way it was facing
             Quaternion rot = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
-            Instantiate(match.nigiriPrefab, transform.position, rot);
+            Instantiate(match.nigiriPrefab, transform.position, rot, SceneRoot.Root);
 
             onTopped.Invoke();
             Destroy(item.gameObject);

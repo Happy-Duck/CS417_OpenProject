@@ -31,7 +31,7 @@ namespace Alyssa
                     return false;
                 }
 
-                spawned = Instantiate(spreadRicePrefab, point.position, point.rotation);
+                spawned = Instantiate(spreadRicePrefab, point.position, point.rotation, SceneRoot.Root);
             }
             else
             {

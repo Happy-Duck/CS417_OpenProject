@@ -196,7 +196,7 @@ namespace Alyssa
 
             if (rolledPrefab != null && previewAnchor != null)
             {
-                GameObject done = Instantiate(rolledPrefab, previewAnchor.position, previewAnchor.rotation);
+                GameObject done = Instantiate(rolledPrefab, previewAnchor.position, previewAnchor.rotation, SceneRoot.Root);
                 FinishedRoll fr = done.GetComponent<FinishedRoll>();
                 if (fr != null) fr.Init(builder != null ? builder.Roll : null);
             }
