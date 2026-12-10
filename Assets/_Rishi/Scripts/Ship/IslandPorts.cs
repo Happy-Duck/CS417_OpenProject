@@ -30,6 +30,17 @@ namespace Rishi {
 		private readonly Dictionary<PortDiscovery, IslandRoot> placed = new Dictionary<PortDiscovery, IslandRoot>();
 		private SailingSea sea;
 
+		public event System.Action PlacementUpdated;
+
+		public bool HasPort(IslandRoot island) => placed.ContainsValue(island);
+
+		public bool TryPlacePort(PortDiscovery port, IslandRoot island) {
+			if (!PlaceBerth(port, island)) return false;
+			PlacePier(port, island);
+			placed[port] = island;
+			return true;
+		}
+
 		IEnumerator Start() {
 			if (ports.Count == 0) yield break;
 			while (SailingSea.Active == null || !SailingSea.Active.IsBuilt) yield return null;
@@ -49,13 +60,12 @@ namespace Rishi {
 			for (int i = 0; i < ports.Count; i++) {
 				PortDiscovery port = ports[i];
 				if (port == null) continue;
-				if (i >= nearest.Count || !PlaceBerth(port, nearest[i])) {
+				if (i >= nearest.Count || !TryPlacePort(port, nearest[i])) {
 					Debug.LogWarning("[IslandPorts] no island for " + port.name + ", it stays where it was", port);
 					continue;
 				}
-				PlacePier(port, nearest[i]);
-				placed[port] = nearest[i];
 			}
+			PlacementUpdated?.Invoke();
 			Physics.SyncTransforms();
 		}
 
@@ -66,6 +76,7 @@ namespace Rishi {
 				// the pier moved with the port: lay it out again
 				if (PlaceBerth(pair.Key, pair.Value)) PlacePier(pair.Key, pair.Value);
 			}
+			PlacementUpdated?.Invoke();
 			Physics.SyncTransforms();
 		}
 
