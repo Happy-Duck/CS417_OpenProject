@@ -157,13 +157,25 @@ MonoBehaviour:
   dubloons: {fileID: 1831146778}
   singleCoin: {fileID: 0}
   coinStack: {fileID: 0}
+  orderSound: {fileID: 0}
+  happySound: {fileID: 0}
+  neutralSound: {fileID: 0}
+  annoyedSound: {fileID: 0}
+  angrySound: {fileID: 0}
   prices: 08000000050000000a000000
+  nightShift: 0
   maxQueue: 5
   minSpawnInterval: 10
   maxSpawnInterval: 50
   queue: []
   served: 10
   left: 0
+  comboServes: 0
+  comboStreak: 0
+  maxComboStreak: 5
+  comboBonus: 2
+  tutorialShown: 0
+  bellPopupSpot: {fileID: 0}
 --- !u!4 &103257237
 Transform:
   m_ObjectHideFlags: 0
@@ -297,163 +309,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
---- !u!1001 &1331291394
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.size
-      value: 16
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[8].name
-      value: Here Comes the Money!
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[9].name
-      value: Nothing but 5 Star Reviews
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[10].name
-      value: Fish-Maxxing
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[11].name
-      value: The Rod of Justice
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[12].name
-      value: Guys pockets be like
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[13].name
-      value: I can't come up with a funny forgiveness joke
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[14].name
-      value: I'm speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[15].name
-      value: Speed-Racer!
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[8].description
-      value: Earn over 1000 dubloons in 1 day
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[9].description
-      value: Serve 20+ Customers
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[10].description
-      value: Catch 50+ fish in 1 day
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[11].description
-      value: Fully upgrade the fishing rod
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[12].description
-      value: Fully upgrade bucket storage
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[13].description
-      value: Fully upgrade the pot's forgiveness
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[14].description
-      value: Fully upgrade the pot's speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[15].description
-      value: Fully upgrade the ship speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[8].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[9].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[10].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[11].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[12].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[13].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[14].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[15].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.20812
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.85972
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7582817440349720921, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_Name
-      value: AchievementManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
 --- !u!1 &1469771409
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,6 +763,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bbcab738c03b1eb4eb5a664490d26d81, type: 3}
+--- !u!1001 &742207903945375679
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1604860857649612784, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_Name
+      value: AchievementManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.20812
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.85972
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145297629388625624, guid: 75e83b7c619c8684598591231798d769, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 75e83b7c619c8684598591231798d769, type: 3}
 --- !u!1001 &7776445360435534956
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1000,10 +912,6 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8426668709886026076, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
-      propertyPath: m_text
-      value: 0/12 Complete
-      objectReference: {fileID: 0}
     - target: {fileID: 8551497293175934275, guid: dfafb4f6e42583f4782227ba2d20ad79, type: 3}
       propertyPath: dubloons
       value: 
@@ -1038,5 +946,5 @@ SceneRoots:
   - {fileID: 3000000001}
   - {fileID: 2000000004}
   - {fileID: 2055085584}
-  - {fileID: 1331291394}
+  - {fileID: 742207903945375679}
   - {fileID: 1302126422}
