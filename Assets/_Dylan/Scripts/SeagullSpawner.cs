@@ -9,6 +9,7 @@ namespace Dylan
         [SerializeField] private CookingEvents cookingEvents;
         [SerializeField] private SailingEvents sailingEvents;
         [SerializeField] private SeagullAI seagullPrefab;
+        [SerializeField] private SeagullFlightPath flightPath;
         [SerializeField] private Transform[] spawnPoints;
         [SerializeField, Range(0f, 1f)] private float spawnChance = 0.5f;
         [SerializeField, Min(0f)] private float spawnDelay = 3f;
@@ -23,7 +24,7 @@ namespace Dylan
 
         private void TrySpawn(Transform plate)
         {
-            if (plate.gameObject.scene == gameObject.scene && Random.value < spawnChance)
+            if (Random.value < spawnChance)
                 StartCoroutine(SpawnAfterDelay(plate));
         }
 
@@ -35,7 +36,7 @@ namespace Dylan
             Transform point = spawnPoints[Random.Range(0, spawnPoints.Length)];
             var gull = Instantiate(seagullPrefab, point.position, point.rotation, transform.parent);
             gull.GetComponent<AudioSource>().Play();
-            gull.ChaseDish(plate);
+            gull.ChaseDish(plate, flightPath);
             sailingEvents.OnChaseStarted.Invoke(this);
         }
     }

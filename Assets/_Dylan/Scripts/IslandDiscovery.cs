@@ -18,7 +18,7 @@ namespace Dylan
         {
             progress.DiscoverIsland();
             if (progress.DiscoveredCount == progress.TotalCount)
-                SailingAchievements.Complete(SailingAchievements.IslandExplorer);
+                SailingAchievements.CompleteInDylanScene(SailingAchievements.IslandExplorer);
         }
     }
 }

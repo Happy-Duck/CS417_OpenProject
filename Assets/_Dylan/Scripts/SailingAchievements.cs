@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using Shared;
 using UnityEngine;
 
 namespace Dylan
 {
+    [DefaultExecutionOrder(-90)]
     public class SailingAchievements : MonoBehaviour
     {
         internal const string DishDefender = "Dish Defender";
@@ -20,10 +22,13 @@ namespace Dylan
         };
 
         [SerializeField] private AchievementsManager manager;
+        [SerializeField] private Transform ship;
         [SerializeField] private GraphicalTutorialPanel.IconLayout icons;
 
         private static readonly Queue<string> pendingAchievements = new();
-        private static double sailedDistance;
+        private static SailingAchievements gameplayTracker;
+        private double sailedDistance;
+        private Vector3 previousPosition;
         private readonly Queue<(string Name, string Description)> notifications = new();
         private readonly GraphicalTutorialPanel.PanelStyle style = new();
         private GraphicalTutorialPanel activeNotification;
@@ -32,22 +37,26 @@ namespace Dylan
         private static void ResetSession()
         {
             pendingAchievements.Clear();
-            sailedDistance = 0;
+            gameplayTracker = null;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void BeginSession()
         {
-            if (FindAnyObjectByType<SailingAchievements>() != null) return;   // already in scene
-            if (FindAnyObjectByType<AchievementsManager>() != null) return;   // scene has its own manager
+            if (FindAnyObjectByType<SailingAchievements>() != null || AchievementsManager.Instance != null) return;
             Instantiate(Resources.Load<GameObject>("Dylan/Sailing Achievements"));
         }
 
         internal static void Complete(string name)
         {
-            var activeManager = FindAnyObjectByType<AchievementsManager>();
+            var activeManager = AchievementsManager.Instance;
             if (activeManager == null) pendingAchievements.Enqueue(name);
-            else activeManager.CompleteAchievement(name);
+            else if (activeManager.TryGetAchievementByName(name, out _)) activeManager.CompleteAchievement(name);
+        }
+
+        internal static void CompleteInDylanScene(string name)
+        {
+            if (gameplayTracker != null) gameplayTracker.manager.CompleteAchievement(name);
         }
 
         private void Start()
@@ -56,23 +65,48 @@ namespace Dylan
                 manager.CompleteAchievement(achievement);
         }
 
-        internal static void RecordDistance(float meters)
+        private void RecordDistance()
         {
+            Vector3 position = ship.position;
+            var world = Rishi.WorldGenerator.Instance;
+            Vector3 movement = world != null
+                ? world.WrapDelta(previousPosition, position)
+                : Vector3.ProjectOnPlane(position - previousPosition, Vector3.up);
+            previousPosition = position;
+
             double previous = sailedDistance;
-            sailedDistance += meters;
+            sailedDistance += movement.magnitude;
             foreach (var milestone in milestones)
                 if (previous < milestone.Meters && sailedDistance >= milestone.Meters)
-                    Complete(milestone.Name);
+                    manager.CompleteAchievement(milestone.Name);
         }
 
-        private void OnEnable() => manager.onAchieved.AddListener(QueueNotification);
-        private void OnDisable() => manager.onAchieved.RemoveListener(QueueNotification);
+        private void OnEnable()
+        {
+            manager.onAchieved.AddListener(QueueNotification);
+            if (ship == null) return;
 
-        private void QueueNotification(string name, string description) =>
-            notifications.Enqueue((name, description));
+            previousPosition = ship.position;
+            gameplayTracker = this;
+        }
+
+        private void OnDisable()
+        {
+            manager.onAchieved.RemoveListener(QueueNotification);
+            if (gameplayTracker == this) gameplayTracker = null;
+        }
+
+        private void QueueNotification(string name, string description)
+        {
+            if (name is DishDefender or GullDown or FirstResponder or FireFireFire or IslandExplorer ||
+                Array.Exists(milestones, milestone => milestone.Name == name))
+                notifications.Enqueue((name, description));
+        }
 
         private void LateUpdate()
         {
+            if (ship != null) RecordDistance();
+
             if (activeNotification != null || GraphicalTutorialPanel.ModalOpen ||
                 !notifications.TryPeek(out var notification)) return;
 
