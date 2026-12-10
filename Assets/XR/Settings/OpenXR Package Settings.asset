@@ -762,8 +762,8 @@ MonoBehaviour:
   - {fileID: -4822117467173778537}
   - {fileID: -2851038764231287087}
   - {fileID: -1223046743315535749}
-  - {fileID: -3639268364980491348}
-  - {fileID: -6202778364916034057}
+  - {fileID: 6299577591914079757}
+  - {fileID: 8752770785539300645}
   - {fileID: 857078590033463345}
   - {fileID: 125275272303938442}
   - {fileID: -4079817227919991539}
@@ -774,7 +774,7 @@ MonoBehaviour:
   - {fileID: 3210216845905963969}
   - {fileID: 7299531293462672707}
   - {fileID: -5407094739880572921}
-  - {fileID: -1020759087126924940}
+  - {fileID: 7591195770048067280}
   - {fileID: -6063267904561938467}
   - {fileID: -5887074668583135367}
   - {fileID: 2087837563284069400}
@@ -887,7 +887,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables
+  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -1641,7 +1641,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables
+  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -1733,18 +1733,8 @@ MonoBehaviour:
   features:
   - {fileID: -1596150734602049323}
   - {fileID: 2872616571424136750}
-  - {fileID: 3277618371257822178}
-  - {fileID: -6072517111391343533}
   - {fileID: -4909625198301321960}
-  - {fileID: 3080547740330899873}
-  - {fileID: 2271748941545872956}
-  - {fileID: 9111581199013079019}
   - {fileID: 4096412225718506923}
-  - {fileID: 6025556470784606427}
-  - {fileID: -6953877102311468699}
-  - {fileID: -2783235635054055943}
-  - {fileID: 2535255889714511555}
-  - {fileID: -873685245127682380}
   - {fileID: 2232722995366637419}
   - {fileID: 8823432315909666702}
   - {fileID: -1181286331729230554}
