@@ -10,7 +10,7 @@ public class QueuedCustomer
     public float tip;
     public Mood startingMood;
     public int irritation;
-    public string order;        // e.g. "Salmon Sashimi", empty if they want nothing that's available
+    public string order;        
     public int orderKind = -1;  // 0 = nigiri, 1 = sashimi, 2 = roll, -1 = nothing
     public int orderFish;       // fish index, same as in FoodTracker
 
@@ -47,9 +47,9 @@ public class QueuedCustomer
     public void PickOrder(FoodTracker food)
     {
         float[] chances = type.orderProbabilities;
-        float nigiri = food.nigiriTotal > 0 ? chances[0] : 0f;
-        float sashimi = food.sashimiTotal > 0 ? chances[1] : 0f;
-        float rolls = food.rollTotal > 0 ? chances[2] : 0f;
+        float nigiri = food.CanMakeKind(0) ? chances[0] : 0f;
+        float sashimi = food.CanMakeKind(1) ? chances[1] : 0f;
+        float rolls = food.CanMakeKind(2) ? chances[2] : 0f;
 
         float total = nigiri + sashimi + rolls;
         if (total == 0f) return; // nothing they'd order is left
@@ -59,35 +59,13 @@ public class QueuedCustomer
         else if (pick < nigiri + sashimi) orderKind = 1;
         else orderKind = 2;
 
-        int[] counts = Counts(food, orderKind);
         List<int> available = new List<int>();
-        for (int i = 0; i < counts.Length; i++)
-            if (counts[i] > 0) available.Add(i);
+        for (int i = 0; i < fishNames.Length; i++)
+            if (food.CanMake(orderKind, i)) available.Add(i);
         orderFish = available[Random.Range(0, available.Count)];
 
-        counts[orderFish]--;
-        AddToTotal(food, orderKind, -1);
+        food.Use(orderKind, orderFish);
         order = fishNames[orderFish] + " " + kindNames[orderKind];
-    }
-
-    public void ReturnOrder(FoodTracker food)
-    {
-        Counts(food, orderKind)[orderFish]++;
-        AddToTotal(food, orderKind, 1);
-    }
-
-    private static int[] Counts(FoodTracker food, int kind)
-    {
-        if (kind == 0) return food.nigiriTypes;
-        if (kind == 1) return food.sashimiTypes;
-        return food.rollTypes;
-    }
-
-    private static void AddToTotal(FoodTracker food, int kind, int amount)
-    {
-        if (kind == 0) food.nigiriTotal += amount;
-        else if (kind == 1) food.sashimiTotal += amount;
-        else food.rollTotal += amount;
     }
 }
 
@@ -103,8 +81,18 @@ public class CustomerSpawner : MonoBehaviour
     public Coins singleCoin;
     public Coins coinStack;
 
+    // customer sounds
+    public AudioClip orderSound;
+    public AudioClip happySound;
+    public AudioClip neutralSound;
+    public AudioClip annoyedSound;
+    public AudioClip angrySound;
+
     // cost of a plate in dubloons. index: 0 = nigiri, 1 = sashimi, 2 = rolls
     public int[] prices = { 8, 5, 10 };
+
+    public bool nightShift;
+    private bool wasNightShift;
 
     public int maxQueue = 5;
     public float minSpawnInterval = 10f;
@@ -116,14 +104,51 @@ public class CustomerSpawner : MonoBehaviour
     public int served;
     public int left;
 
+    // every 3 serves in a row where the mood didn't get worse adds 1 to the streak
+    public int comboServes;
+    public int comboStreak;
+    public int maxComboStreak = 5;
+    public int comboBonus = 2; // extra dubloons per streak
+
+    public bool tutorialShown; 
+
+    public Transform bellPopupSpot;
+    private Alyssa.TutorialPanel bellError;
+
     private void Start()
     {
         bell.Rung += OnBellRung;
+    }
 
-        int startingCustomers = Random.Range(1, 4); // 1 to 3
+    private void StartNightShift()
+    {
+        food.StartNight();
+        comboServes = 0;
+        comboStreak = 0;
+
+        int startingCustomers = Random.Range(1, 5); // 1 to 3
         for (int i = 0; i < startingCustomers; i++) AddToQueue();
 
         Invoke(nameof(SpawnLoop), Random.Range(minSpawnInterval, maxSpawnInterval));
+    }
+
+    private void EndNightShift()
+    {
+        CancelInvoke(nameof(SpawnLoop));
+        queue.Clear();
+
+        foreach (Customer customer in FindObjectsByType<Customer>()) customer.GoHome();
+        food.EndNight();
+
+        foreach (CustomerSeat seat in seats)
+        {
+            seat.isTaken = false;
+
+            Coins coins = seat.socket.attachTransform.GetComponentInChildren<Coins>();
+            if (!coins) continue;
+            dubloons.Add(coins.value, coins.tips);
+            Destroy(coins.gameObject);
+        }
     }
 
     private void SpawnLoop()
@@ -134,8 +159,15 @@ public class CustomerSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (nightShift != wasNightShift)
+        {
+            wasNightShift = nightShift;
+            if (nightShift) StartNightShift();
+            else EndNightShift();
+        }
+
         // no food left: everyone in line leaves
-        if (TotalFood() == 0)
+        if (!food.HasFood())
         {
             left += queue.Count;
             queue.Clear();
@@ -153,15 +185,10 @@ public class CustomerSpawner : MonoBehaviour
         }
     }
 
-    private int TotalFood()
-    {
-        return food.sashimiTotal + food.nigiriTotal + food.rollTotal;
-    }
-
     private void AddToQueue()
     {
         // no food left; don't spawn anyone
-        if (TotalFood() == 0) return;
+        if (!food.HasFood()) return;
 
         if (queue.Count >= maxQueue) return;
 
@@ -174,12 +201,14 @@ public class CustomerSpawner : MonoBehaviour
     {
         if (queue.Count == 0) // if no customers in line
         {
+            ShowBellError("No customers to call");
             return;
         }
 
         CustomerSeat seat = System.Array.Find(seats, s => !s.isTaken);
         if (seat == null) // if no seats avail
         {
+            ShowBellError("No seats to sit customers");
             return;
         }
 
@@ -205,6 +234,7 @@ public class CustomerSpawner : MonoBehaviour
         customer.waitPostOrder = next.waitPostOrder;
         customer.tip = next.tip;
         customer.mood = next.startingMood;
+        customer.startingMood = next.startingMood;
         customer.irritation = next.irritation;
         customer.order = next.order;
         customer.price = prices[next.orderKind];
@@ -212,8 +242,30 @@ public class CustomerSpawner : MonoBehaviour
         customer.GoToSeat(routeToKitchen, seat);
     }
 
+    // called when a customer is served; returns the combo bonus in dubloons
+    public int AddToCombo(bool moodKept)
+    {
+        if (!moodKept)
+        {
+            comboServes = 0;
+            comboStreak = 0;
+            return 0;
+        }
+
+        comboServes++;
+        if (comboServes % 3 == 0) comboStreak = Mathf.Min(comboStreak + 1, maxComboStreak);
+        return comboStreak * comboBonus;
+    }
+
+    private void ShowBellError(string message)
+    {
+        if (bellError) bellError.Dismiss(true);
+        bellError = Alyssa.TutorialPanel.Create("Error", new[] { message }, bellPopupSpot, new Vector3(0f, 0.3f, 0f),
+            false, 2.5f, 0.008f, Alyssa.TutorialPanel.PanelStyle.Warning(), null);
+    }
+
     private void PlaySound(AudioClip clip)
     {
-        if (clip) AudioSource.PlayClipAtPoint(clip, spawnPoint.position);
+        if (clip) AudioSource.PlayClipAtPoint(clip, Camera.main.transform.position);
     }
 }

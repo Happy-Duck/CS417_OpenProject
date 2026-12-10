@@ -131,22 +131,30 @@ public class EOD_StatsController : MonoBehaviour
     };
 
 
-    /// <summary>
-    /// 
-    /// </summary>
-    private void Start()
+    private void Awake()
     {
-        PopulateRows();
-        StartNextStatTicking();
+        AddReferences();
     }
 
     private void OnEnable()
     {
+        AddReferences();
         currentBox = 0;
         waitingForTutorial = false;
         if (gradeBox != null) gradeBox.text = "";
         PopulateRows();
         StartNextStatTicking();
+    }
+
+    private void AddReferences()
+    {
+        if (dayNightManager == null) dayNightManager = FindAnyObjectByType<DayNightManager>(FindObjectsInactive.Include);
+
+        if (dubloons == null) dubloons = FindAnyObjectByType<Dubloons>(FindObjectsInactive.Include);
+
+        if (countCatches == null) countCatches = FindAnyObjectByType<CountCatches>(FindObjectsInactive.Include);
+
+        if (customerSpawner == null) customerSpawner = FindAnyObjectByType<CustomerSpawner>(FindObjectsInactive.Include);
     }
 
     /// <summary>
@@ -162,18 +170,20 @@ public class EOD_StatsController : MonoBehaviour
             switch (row.type)
             {
                 case StatType.DoubloonsEarned:
-                    displayInfo.targetNum = dubloons.todaysDubloons;
+                    displayInfo.targetNum = dubloons != null ? dubloons.todaysDubloons : 0;
                     row.stats.Add(displayInfo);
                     break;
 
                 case StatType.FishCaught:
-                    displayInfo.targetNum = countCatches.GetTotalFish();
+                    displayInfo.targetNum = countCatches != null ? countCatches.GetTotalFish() : 0;
                     row.stats.Add(displayInfo);
                     break;
 
                 case StatType.CatchQuality:
                     // Ignores unranked items since I don't really think it's fair to 
-                    Dictionary<CatchRank, int> catchRanks = countCatches.GetTotalCatchRanks();
+                    Dictionary<CatchRank, int> catchRanks = countCatches != null
+                        ? countCatches.GetTotalCatchRanks()
+                        : new Dictionary<CatchRank, int>();
                     (CatchRank rank, Color color)[] rankDisplayOrder =
                     {
                         (CatchRank.Perfect, new Color(0.980f, 0.800f, 0.082f, 1f)),
@@ -192,26 +202,26 @@ public class EOD_StatsController : MonoBehaviour
                 case StatType.DishesPrepared:
 
                     // We track completed dishes in the Day-Night Manager
-                    displayInfo.targetNum = dayNightManager.CompletedDishes;
+                    displayInfo.targetNum = dayNightManager != null ? dayNightManager.CompletedDishes : 0;
                     row.stats.Add(displayInfo);
                     break;
 
                 case StatType.CustomersServedLost:
                     // Add first BLUE text for served customers
                     displayInfo.color = new Color(0.231f, 0.510f, 0.965f, 1f);
-                    displayInfo.targetNum = customerSpawner.served;
+                    displayInfo.targetNum = customerSpawner != null ? customerSpawner.served : 0;
 
                     // Add second GREY text for customers that left
                     Osmond.StatToDisplay displayInfo2 = new Osmond.StatToDisplay();
                     displayInfo2.color = new Color(0.278f, 0.333f, 0.412f, 1f);
-                    displayInfo2.targetNum = customerSpawner.left;
+                    displayInfo2.targetNum = customerSpawner != null ? customerSpawner.left : 0;
 
                     row.stats.Add(displayInfo);
                     row.stats.Add(displayInfo2);
                     break;
 
                 case StatType.TipsEarned:
-                    displayInfo.targetNum = dubloons.todaysTips;
+                    displayInfo.targetNum = dubloons != null ? dubloons.todaysTips : 0;
                     row.stats.Add(displayInfo);
                     break;
             }
