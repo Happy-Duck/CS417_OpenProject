@@ -27,14 +27,48 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.68934, y: 0, z: -2.31545}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1226302754038589659}
-  - {fileID: 5963168957365215269}
   - {fileID: 8703714943443512254}
+  - {fileID: 1641016965317490308}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4657230397897385948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3430187003757743658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e4cd03d7ad7fae41b57e87a2ea33112, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProgressionAchievements
+  researchTree: {fileID: 1440961087973250073}
+  dubloons: {fileID: 0}
+  customerSpawner: {fileID: 0}
+  countCatches: {fileID: 0}
+  upgradeAchievements:
+  - targetUpgrade: {fileID: 11400000, guid: de70e5c52fe25fa418a122f3dbdf358c, type: 2}
+    achievementName: The Rod of Justice
+  - targetUpgrade: {fileID: 11400000, guid: 74dfdc8421e4a0d4397b4b1c432cf948, type: 2}
+    achievementName: Guys pockets be like
+  - targetUpgrade: {fileID: 11400000, guid: 6def6606b16b0944b8fc0e1c66f402b8, type: 2}
+    achievementName: I can't come up with a funny forgiveness joke
+  - targetUpgrade: {fileID: 11400000, guid: 7706d0337df374c4eb762bede5253ed8, type: 2}
+    achievementName: I'm speed
+  - targetUpgrade: {fileID: 11400000, guid: 402ae71ac511a434880c314016919955, type: 2}
+    achievementName: Speed-Racer!
+  dailyMoneyTarget: 1000
+  dailyMoneyAchievement: Here Comes the Money!
+  dailyCustomersTarget: 20
+  dailyCustomersAchievement: Nothing but 5 Star Reviews
+  dailyFishTarget: 50
+  dailyFishAchievement: Fish-Maxxing
+  checkInterval: 0.25
 --- !u!1001 &170728292657637243
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46,6 +80,10 @@ PrefabInstance:
     - target: {fileID: 820356154678178924, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
       propertyPath: m_Name
       value: UpgradeMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8552061853051668007, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
+      propertyPath: m_text
+      value: 0/12 Complete
       objectReference: {fileID: 0}
     - target: {fileID: 8833602699032399045, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -90,179 +128,71 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 820356154678178924, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5413399392277579810}
   m_SourcePrefab: {fileID: 100100000, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
 --- !u!1 &665672831196091159 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 820356154678178924, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
   m_PrefabInstance: {fileID: 170728292657637243}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5413399392277579810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665672831196091159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2ce6f7d54003914a961387b38b12dd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeMenuTutorial
+  researchTree: {fileID: 1440961087973250073}
+  menuAnchor: {fileID: 0}
+  fishingTier1Node: {fileID: 3194425388631079528}
+  fishingTier1Upgrade: {fileID: 11400000, guid: 22ea3b0e9be6bd549901d619700e4044, type: 2}
+  menuIntroTitle: Upgrade Menu
+  menuIntroPages:
+  - Welcome to the Upgrade Menu! Here, you spend the doubloons earned during the
+    day to buy upgrades.
+  - More advanced upgrades require previous, weaker upgrades.
+  menuIntroOffset: {x: -1.23, y: 3.5, z: 1.65}
+  rodPromptTitle: First Upgrade
+  rodPromptMessage: Select and buy the Intermediate Fishing Rod upgrade to enhance
+    your fishing rod!
+  rodPromptOffset: {x: 0, y: 0.25, z: 0}
+  characterSize: 0.008
+  style:
+    background: {r: 0.07, g: 0.09, b: 0.14, a: 0.95}
+    accent: {r: 1, g: 0.82, b: 0.2, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    buttonTextColor: {r: 0.07, g: 0.09, b: 0.14, a: 1}
+    maxCharsPerLine: 38
+    nextLabel: Next
+    confirmLabel: Got it
+--- !u!114 &1440961087973250073 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1270540677905249122, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
+  m_PrefabInstance: {fileID: 170728292657637243}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543b24a956c6e2b4d9362ad097395e43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResearchTree
+--- !u!224 &3194425388631079528 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3317583428663090451, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
+  m_PrefabInstance: {fileID: 170728292657637243}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8703714943443512254 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8833602699032399045, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
   m_PrefabInstance: {fileID: 170728292657637243}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7699081990807576660
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4657230397897385947}
-    m_Modifications:
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.size
-      value: 16
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[8].name
-      value: Here Comes the Money!
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[9].name
-      value: Nothing but 5 Star Reviews
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[10].name
-      value: Fish-Maxxing
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[11].name
-      value: The Rod of Justice
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[12].name
-      value: Guys pockets be like
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[13].name
-      value: I can't come up with a funny forgiveness joke
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[14].name
-      value: I'm speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[15].name
-      value: Speed-Racer!
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[8].description
-      value: Earn over 1000 dubloons in 1 day
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[9].description
-      value: Serve 20+ Customers
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[10].description
-      value: Catch 50+ fish in 1 day
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[11].description
-      value: Fully upgrade the fishing rod
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[12].description
-      value: Fully upgrade bucket storage
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[13].description
-      value: Fully upgrade the pot's forgiveness
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[14].description
-      value: Fully upgrade the pot's speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[15].description
-      value: Fully upgrade the ship speed
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[8].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[9].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[10].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[11].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[12].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[13].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[14].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1655185341461092191, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: achievements.Array.data[15].requiredAchievementsNames.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 9.89746
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.85972
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.31545
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7582817440349720921, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-      propertyPath: m_Name
-      value: AchievementManager
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
---- !u!4 &5963168957365215269 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4042487359933153393, guid: 2e732de1cc0ee064eb7a4d67e915fa5b, type: 3}
-  m_PrefabInstance: {fileID: 7699081990807576660}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7751804373374575646
 PrefabInstance:
@@ -532,11 +462,23 @@ PrefabInstance:
       propertyPath: m_text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2680169665018028275, guid: a622faa975689b3458f773a666d796bf, type: 3}
+      propertyPath: maxTickingDuration
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2998573406024870165, guid: a622faa975689b3458f773a666d796bf, type: 3}
       propertyPath: m_Name
       value: Tite
       objectReference: {fileID: 0}
     - target: {fileID: 3321412323084197094, guid: a622faa975689b3458f773a666d796bf, type: 3}
+      propertyPath: maxTickingDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4260027548336670846, guid: a622faa975689b3458f773a666d796bf, type: 3}
+      propertyPath: maxTickingDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4271867885120433718, guid: a622faa975689b3458f773a666d796bf, type: 3}
       propertyPath: maxTickingDuration
       value: 2
       objectReference: {fileID: 0}
@@ -551,6 +493,14 @@ PrefabInstance:
     - target: {fileID: 4419212362489125230, guid: a622faa975689b3458f773a666d796bf, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5420842799001094833, guid: a622faa975689b3458f773a666d796bf, type: 3}
+      propertyPath: maxTickingDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6101852256957314991, guid: a622faa975689b3458f773a666d796bf, type: 3}
+      propertyPath: m_text
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7289582480230967604, guid: a622faa975689b3458f773a666d796bf, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -703,48 +653,105 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03c169848bfebf74abdc7475a6895bf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EOD_StatDisplay
---- !u!114 &1270540677905249123 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1270540677905249122, guid: 28e9485499dcc0741ac3cd22c68b44b9, type: 3}
-  m_PrefabInstance: {fileID: 170728292657637243}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 543b24a956c6e2b4d9362ad097395e43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResearchTree
---- !u!114 &4657230397897385948
-MonoBehaviour:
+--- !u!1001 &7805110779067333185
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4657230397897385947}
+    m_Modifications:
+    - target: {fileID: 513769947929347840, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 513769947929347840, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 820356154678178924, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_Name
+      value: SettingsMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 879288208131447403, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 879288208131447403, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 879288208131447403, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055686013345799917, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055686013345799917, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055686013345799917, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623888371972202835, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623888371972202835, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -13.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8660257
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.49999967
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -60
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+--- !u!4 &1641016965317490308 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8833602699032399045, guid: e4f6b3c42f74830478c9fbf3ea24c4cb, type: 3}
+  m_PrefabInstance: {fileID: 7805110779067333185}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3430187003757743658}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e4cd03d7ad7fae41b57e87a2ea33112, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProgressionAchievements
-  researchTree: {fileID: 1270540677905249123}
-  dubloons: {fileID: 0}
-  customerSpawner: {fileID: 0}
-  countCatches: {fileID: 0}
-  upgradeAchievements:
-  - targetUpgrade: {fileID: 11400000, guid: de70e5c52fe25fa418a122f3dbdf358c, type: 2}
-    achievementName: The Rod of Justice
-  - targetUpgrade: {fileID: 11400000, guid: 74dfdc8421e4a0d4397b4b1c432cf948, type: 2}
-    achievementName: Guys pockets be like
-  - targetUpgrade: {fileID: 11400000, guid: 6def6606b16b0944b8fc0e1c66f402b8, type: 2}
-    achievementName: I can't come up with a funny forgiveness joke
-  - targetUpgrade: {fileID: 11400000, guid: 7706d0337df374c4eb762bede5253ed8, type: 2}
-    achievementName: I'm speed
-  - targetUpgrade: {fileID: 11400000, guid: 402ae71ac511a434880c314016919955, type: 2}
-    achievementName: Speed-Racer!
-  dailyMoneyTarget: 1000
-  dailyMoneyAchievement: Here Comes the Money!
-  dailyCustomersTarget: 20
-  dailyCustomersAchievement: Nothing but 5 Star Reviews
-  dailyFishTarget: 50
-  dailyFishAchievement: Fish-Maxxing
-  checkInterval: 0.25
