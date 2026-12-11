@@ -253,7 +253,7 @@ MonoBehaviour:
   - prefab: {fileID: 8178458955625946579, guid: 6efcf18c3fbec9a45b860544890eaaaa, type: 3}
     weight: 1
     minCount: 1
-    maxCount: 1
+    maxCount: 2
   weighted:
   - prefab: {fileID: 2166237639714966942, guid: 1c2acd42b58385d4abbf057d6534c6ff, type: 3}
     weight: 1
@@ -261,8 +261,8 @@ MonoBehaviour:
     maxCount: 1
   - prefab: {fileID: 2797773867609862695, guid: 472a8d1b432bc5c4f91106e9d187799a, type: 3}
     weight: 1
-    minCount: 1
-    maxCount: 1
+    minCount: 2
+    maxCount: 2
   - prefab: {fileID: 3598977662591983862, guid: 943a2b74937799e47b63bab2125ad4c0, type: 3}
     weight: 2
     minCount: 1

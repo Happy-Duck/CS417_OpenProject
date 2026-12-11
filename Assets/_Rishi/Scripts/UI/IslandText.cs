@@ -48,11 +48,17 @@ namespace Rishi {
 
 		// Her orange warning, one at a time. "Headline\nAdvice" becomes the title and the body, like her hints.
 		public static TutorialPanel Warn(string message, Vector3 at, float seconds = 3.5f) {
+			return Warn(message, null, at, seconds);
+		}
+
+		// the same, riding along with `follow` (`offset` from it), so one on a sailing ship isn't left behind
+		public static TutorialPanel Warn(string message, Transform follow, Vector3 offset, float seconds = 3.5f) {
 			if (warning != null) warning.Dismiss(true);
 			int cut = message.IndexOf('\n');
 			string title = cut < 0 ? message : message.Substring(0, cut);
 			string body = cut < 0 ? "" : message.Substring(cut + 1);
-			warning = TutorialPanel.Create(title, new[] { body }, null, at, false, seconds, SizeAt(at, BodyDegrees), TutorialPanel.PanelStyle.Warning(), null);
+			Vector3 at = follow != null ? follow.position + offset : offset;
+			warning = TutorialPanel.Create(title, new[] { body }, follow, offset, false, seconds, SizeAt(at, BodyDegrees), TutorialPanel.PanelStyle.Warning(), null);
 			return warning;
 		}
 

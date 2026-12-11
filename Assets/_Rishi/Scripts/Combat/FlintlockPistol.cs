@@ -76,12 +76,12 @@ namespace Rishi {
 
 			if (!Ready) {
 				Click();
-				Hint.Show("pistol_reload", "Still reloading...", muzzle.position + Vector3.up * 0.15f, 1.5f);
+				Hint.Show("pistol_reload", "Still reloading...", muzzle, Vector3.up * 0.15f, 1.5f);
 				return false;
 			}
 			if (ammo != null && !ammo.TrySpend(1f)) {
 				Click();
-				Hint.Show("pistol_empty", "Out of musket balls!\nPry open driftwood.", muzzle.position + Vector3.up * 0.15f);
+				Hint.Show("pistol_empty", "Out of musket balls!\nPry open driftwood.", muzzle, Vector3.up * 0.15f);
 				return false;
 			}
 

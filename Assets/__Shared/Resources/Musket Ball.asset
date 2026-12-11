@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed6d08da54994544cbbd78dc3163c150, type: 3}
   m_Name: Musket Ball
   m_EditorClassIdentifier: Assembly-CSharp::Shared.Resource
-  initialValue: 10
+  initialValue: 20
   minValue: 0
   prefab: {fileID: 8178458955625946579, guid: 6efcf18c3fbec9a45b860544890eaaaa, type: 3}

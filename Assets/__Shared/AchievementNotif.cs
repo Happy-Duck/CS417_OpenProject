@@ -1,27 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
+using Alyssa;
 using UnityEngine;
 
 namespace Shared
 {
     /// <summary>
-    /// Displays a notification whenever AchievementsManager.onAchieved triggers.
+    /// Displays a notification whenever AchievementsManager.onAchieved triggers, as one of the tutorial panels
+    /// (TutorialPanel), riding on this object: BillboardFollow keeps it in front of the player.
     /// setup achievement queue incase stuff triggers in parrallel
     /// </summary>
     public class AchievementNotif : MonoBehaviour
     {
-        [Header("UI")]
+        [Header("Look")]
         [SerializeField]
-        private CanvasGroup canvasGroup;
+        private TutorialPanel.PanelStyle style = new TutorialPanel.PanelStyle();
         [SerializeField]
-        private TMP_Text nameText;
-        [SerializeField]
-        private TMP_Text descriptionText;
+        private float characterSize = 0.009f;
 
         [Header("Timing")]
-        [SerializeField]
-        private float fadeDuration = 0.45f;
         [SerializeField]
         private float holdDuration = 3.5f;
         [SerializeField]
@@ -41,7 +38,6 @@ namespace Shared
         private void Awake()
         {
             _audioSource = GetComponent<AudioSource>();
-            canvasGroup.alpha = 0f;
         }
 
         private void Start()
@@ -73,32 +69,18 @@ namespace Shared
             while (_achievementQueue.Count > 0)
             {
                 NotificationInfo notificationInfo = _achievementQueue.Dequeue();
-                nameText.text = "Unlocked: " + notificationInfo.Name;
-                descriptionText.text = notificationInfo.Description;
 
                 if (_audioSource != null)
                     _audioSource.Play();
 
-                yield return Fade(0f, 1f);
+                TutorialPanel panel = TutorialPanel.Create("Unlocked: " + notificationInfo.Name,
+                    new[] { notificationInfo.Description }, transform, Vector3.zero, false, 0f, characterSize, style, null);
                 yield return new WaitForSecondsRealtime(holdDuration);
-                yield return Fade(1f, 0f);
+                if (panel != null) panel.Dismiss();
                 yield return new WaitForSecondsRealtime(gapBetweenNotifs);
             }
 
             _isShowing = false;
-        }
-
-        private IEnumerator Fade(float alphaFrom, float alphaTo)
-        {
-            float elapsed = 0f;
-            while (elapsed < fadeDuration)
-            {
-                elapsed += Time.unscaledDeltaTime;
-                canvasGroup.alpha = Mathf.Lerp(alphaFrom, alphaTo, Mathf.Clamp01(elapsed / fadeDuration));
-                yield return null;
-            }
-
-            canvasGroup.alpha = alphaTo;
         }
     }
 }

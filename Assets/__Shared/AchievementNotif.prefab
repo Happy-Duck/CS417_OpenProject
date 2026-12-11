@@ -236,10 +236,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc91cda3a6e6eac4a95d5259995dbe0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shared.AchievementNotif
-  canvasGroup: {fileID: 571218516840068579}
-  nameText: {fileID: 558693710144936768}
-  descriptionText: {fileID: 1842937477590852484}
-  fadeDuration: 0.45
   holdDuration: 3.5
   gapBetweenNotifs: 0.25
 --- !u!225 &571218516840068579
@@ -423,7 +419,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8481354533450534334
 RectTransform:
   m_ObjectHideFlags: 0
