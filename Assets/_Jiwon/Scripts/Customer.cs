@@ -102,9 +102,10 @@ public class Customer : MonoBehaviour
 
     private void Leave()
     {
-        Destroy(servedPlate.gameObject); 
+        if (servedPlate != null) Destroy(servedPlate.gameObject);
         seat.isTaken = false;
         spawner.served++;
+        if (spawner.customersServed != null) Shared.StatManager.Add(spawner.customersServed, 1);
 
         int tipAmount = Mathf.Max(0, (int)tip - irritation);
         int combo = spawner.AddToCombo(mood == startingMood);

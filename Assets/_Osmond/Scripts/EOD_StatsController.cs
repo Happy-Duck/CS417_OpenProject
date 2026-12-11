@@ -19,6 +19,8 @@ namespace Osmond
         [Tooltip("Note: For multi-number fields, enter values from left to right. For example, 5 perfect, 2 good, and 3 failed catches would need to be entered as stats = [{5, Color=Yellow}, {2, Color=Blue {Color=Dark Grey}]")]
         public List<StatToDisplay> stats;
         public StatType type;
+        [Tooltip("Optional: the row's title, for rows whose wording changes (Discoveries shows the next goal under it).")]
+        public TMP_Text title;
     } 
 
     [System.Serializable]
@@ -36,7 +38,9 @@ namespace Osmond
         CatchQuality, 
         DishesPrepared, 
         CustomersServedLost,
-        TipsEarned
+        TipsEarned,
+        // Rishi's exploration: discoveries charted / total, with the next goal under the title. Not graded.
+        IslandsCharted
     }
 }
 
@@ -223,6 +227,21 @@ public class EOD_StatsController : MonoBehaviour
                 case StatType.TipsEarned:
                     displayInfo.targetNum = dubloons != null ? dubloons.todaysTips : 0;
                     row.stats.Add(displayInfo);
+                    break;
+
+                case StatType.IslandsCharted:
+                    displayInfo.color = new Color(0.980f, 0.800f, 0.082f, 1f);
+                    displayInfo.targetNum = Rishi.ExplorationSummary.Charted;
+                    Osmond.StatToDisplay total = new Osmond.StatToDisplay();
+                    total.color = new Color(0.278f, 0.333f, 0.412f, 1f);
+                    total.targetNum = Rishi.ExplorationSummary.Total;
+                    row.stats.Add(displayInfo);
+                    row.stats.Add(total);
+                    if (row.title != null)
+                    {
+                        string next = Rishi.ExplorationSummary.NextGoal;
+                        row.title.text = string.IsNullOrEmpty(next) ? "Discoveries" : "Discoveries\n<size=55%>Next: " + next + "</size>";
+                    }
                     break;
             }
         }

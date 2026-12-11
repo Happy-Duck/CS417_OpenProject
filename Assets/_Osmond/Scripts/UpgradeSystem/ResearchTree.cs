@@ -23,6 +23,10 @@ public class ResearchTree : MonoBehaviour
     [SerializeField]
     private TMP_Text researchProgressText;
 
+    [Tooltip("Shared stat, +1 for every upgrade bought.")]
+    [SerializeField]
+    private Stat upgradesPurchased;
+
     void Awake()
     {
         if (dubloons == null)
@@ -64,6 +68,7 @@ public class ResearchTree : MonoBehaviour
 
         dubloons.dubloons -= upgrade.DubloonCost;
         upgrade.IsUnlocked = true;
+        if (upgradesPurchased != null) upgradesPurchased.Add(1);
 
         // Activate effect payload
         foreach (UpgradeModifier upgradeMod in upgrade.UpgradeEffects)

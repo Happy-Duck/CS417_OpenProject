@@ -36,6 +36,15 @@ namespace Rishi {
 		public Transform Ship => ship;
 		public bool CanBoard => ship != null && helmStation != null;
 
+		// While set, the ship's rowboat is put away and can't take you ashore (e.g. while the ship sails itself to port).
+		public bool BoatLocked {
+			get => boatLocked;
+			set {
+				boatLocked = value;
+				if (stowedBoat != null) stowedBoat.gameObject.SetActive(!value);
+			}
+		}
+
 		public bool Aboard {
 			get {
 				XROrigin origin = PlayerRig.Origin;
@@ -49,6 +58,8 @@ namespace Rishi {
 		// what the rig hangs under while riding: wherever it started on the ship, else the ship itself
 		private Transform rideParent;
 		private bool checkLanding;
+		private bool boatLocked;
+		private RowAshore stowedBoat;
 
 		void OnEnable() {
 			Active = this;
@@ -73,7 +84,9 @@ namespace Rishi {
 		// on deck, riding along, at the prefab's own size whatever the ship's scale
 		private void StowBoat() {
 			RowAshore stowed = Instantiate(boat, ship);
+			stowedBoat = stowed;
 			stowed.name = boat.name;
+			if (boatLocked) stowed.gameObject.SetActive(false);
 			Transform t = stowed.transform;
 			t.localPosition = boatPosition;
 			t.localRotation = Quaternion.Euler(0f, boatYaw, 0f);
@@ -107,6 +120,7 @@ namespace Rishi {
 		// Go ashore at the landing of the island whose dry land is nearest the ship, if any is within rowReach.
 		// Landing there steps you off the ship like any teleport ashore.
 		public bool RowAshore() {
+			if (boatLocked) return false;
 			IslandRoot island = IslandInReach();
 			if (island == null || !PlayerRig.TeleportTo(island)) return false;
 			checkLanding = true;

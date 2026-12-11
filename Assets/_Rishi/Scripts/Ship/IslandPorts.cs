@@ -61,7 +61,9 @@ namespace Rishi {
 				PortDiscovery port = ports[i];
 				if (port == null) continue;
 				if (i >= nearest.Count || !TryPlacePort(port, nearest[i])) {
-					Debug.LogWarning("[IslandPorts] no island for " + port.name + ", it stays where it was", port);
+					// hidden, so nothing (the map, the return-to-port autopilot) sends the ship to its authored spot
+					Debug.LogWarning("[IslandPorts] no island for " + port.name + ", it's hidden", port);
+					port.gameObject.SetActive(false);
 					continue;
 				}
 			}

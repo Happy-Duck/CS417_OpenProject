@@ -718,7 +718,7 @@ MonoBehaviour:
   crab: {fileID: 11400000, guid: 693995b90db100348a7d26bc25e2d072, type: 2}
   shrimp: {fileID: 11400000, guid: a81b1decb11a0b242ab787dccdd27c0f, type: 2}
   scallop: {fileID: 11400000, guid: d20fe0ce03074ec45b8cce743fc71cde, type: 2}
-  seaweed: {fileID: 11400000, guid: 5459b09ee7143fb4bb3fc69b6dfff8e5, type: 2}
+  seaweed: {fileID: 11400000, guid: e2ab66f468a5e3947a8a3659f8da1a67, type: 2}
   secret: {fileID: 11400000, guid: 9a4a1667d02f0034a8d59f7fe5ca9622, type: 2}
   debug: 0
   debugText: {fileID: 3360327208875288074}

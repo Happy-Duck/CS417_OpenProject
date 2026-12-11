@@ -342,6 +342,7 @@ MonoBehaviour:
       m_Calls: []
   dubloonText: {fileID: 2671391856518343280}
   researchProgressText: {fileID: 8552061853051668007}
+  upgradesPurchased: {fileID: 11400000, guid: e0bc8ee5babc7d24da4aa66ff7fbd6b8, type: 2}
 --- !u!1 &2241869935486590399
 GameObject:
   m_ObjectHideFlags: 0

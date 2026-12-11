@@ -28,6 +28,9 @@ namespace _Sharyq
         public float Hunger { get => hungerLevel; set => hungerLevel = Mathf.Clamp01(value); }
         public float Smell { get => smellRange; set => smellRange = Mathf.Clamp(value, 0f, 15f); }
         public Hook HookObj { get; set; }
+        // where the fish's NavMesh lies vs where the fishing game is now (it rides the ship); null = no mapping
+        public FishSpawner Spawner { get; set; }
+        public bool IsHooked => isHooked;
 
         private NavMeshAgent navMeshAgent;
         private XRGrabInteractable grab;
@@ -39,6 +42,13 @@ namespace _Sharyq
         private bool isCaught;
 
         private bool HookAvailable => HookObj && HookObj.CanFishAttach && !HookObj.Fish;
+        private bool Mapped => Spawner != null && navMeshAgent != null && navMeshAgent.enabled;
+        // the fish's position on its NavMesh
+        private Vector3 SwimPosition => Mapped ? navMeshAgent.nextPosition : transform.position;
+        private Vector3 ToPond(Vector3 world) => Mapped ? Spawner.ToPond(world) : world;
+        private Quaternion pondRotation = Quaternion.identity;
+        // only this fish's own NavMesh (the sea and the islands have NavMeshes of their own)
+        private NavMeshQueryFilter Filter => new NavMeshQueryFilter { agentTypeID = navMeshAgent.agentTypeID, areaMask = NavMesh.AllAreas };
 
         private void Awake()
         {
@@ -68,7 +78,19 @@ namespace _Sharyq
 
         private void Start()
         {
-            if (HookObj == null) HookObj = FindFirstObjectByType<Hook>();
+            if (HookObj == null) HookObj = FindAnyObjectByType<Hook>();
+            if (Mapped)
+            {
+                // spawned just off the pond: onto its nearest edge, else it can't swim at all
+                if (!navMeshAgent.isOnNavMesh)
+                {
+                    if (NavMesh.SamplePosition(transform.position, out NavMeshHit near, 8f, Filter)) navMeshAgent.Warp(near.position);
+                    else { Destroy(gameObject); return; }
+                }
+                // the agent swims on the NavMesh; LateUpdate draws it where the fishing game is now
+                navMeshAgent.updatePosition = false;
+                navMeshAgent.updateRotation = false;
+            }
             Wander();
         }
 
@@ -77,7 +99,7 @@ namespace _Sharyq
             if (isHooked) return;
 
             bool hookInRange = HookAvailable &&
-                Vector3.Distance(HookObj.transform.position, transform.position) < smellRange;
+                Vector3.Distance(ToPond(HookObj.transform.position), SwimPosition) < smellRange;
 
             baitInterest += Time.deltaTime * (hookInRange ? (1 + hungerLevel) : -hungerLevel);
             baitInterest = Mathf.Clamp(baitInterest, 0f, 1f);
@@ -85,10 +107,10 @@ namespace _Sharyq
             if (baitInterest >= 1f && HookAvailable)
             {
                 chasingBait = true;
-                Vector3 target = HookObj.transform.position;
+                Vector3 target = ToPond(HookObj.transform.position);
                 navMeshAgent.SetDestination(target);
 
-                Vector3 delta = target - transform.position;
+                Vector3 delta = target - SwimPosition;
                 delta.y = 0f;
                 if (delta.magnitude <= biteDistance)
                     HookObj.TryBite(this);
@@ -114,14 +136,23 @@ namespace _Sharyq
 
         private bool TryGetRandomNavMeshPosition(float radius, out Vector3 position)
         {
-            Vector3 randomPoint = transform.position + Random.insideUnitSphere * radius;
-            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, radius, NavMesh.AllAreas))
+            Vector3 randomPoint = SwimPosition + Random.insideUnitSphere * radius;
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, radius, Filter))
             {
                 position = hit.position;
                 return true;
             }
-            position = transform.position;
+            position = SwimPosition;
             return false;
+        }
+
+        private void LateUpdate()
+        {
+            if (isHooked || !Mapped || !navMeshAgent.isOnNavMesh) return;
+            Vector3 velocity = navMeshAgent.velocity;
+            velocity.y = 0f;
+            if (velocity.sqrMagnitude > 0.0001f) pondRotation = Quaternion.LookRotation(velocity);
+            transform.SetPositionAndRotation(Spawner.ToWorld(navMeshAgent.nextPosition), Spawner.RotationToWorld * pondRotation);
         }
 
         private void Wander()

@@ -1955,7 +1955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68d9262f6bdebe84893e839a033c6d31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alyssa.BaitBucket
-  bait: {fileID: 11400000, guid: 6b9f8b45b82eab64582ec75d92582b19, type: 2}
+  bait: {fileID: 11400000, guid: 759ce25c90e1f9149a6c1236504b33fd, type: 2}
   onDeposit:
     m_PersistentCalls:
       m_Calls: []
@@ -2548,7 +2548,7 @@ MonoBehaviour:
     resource: {fileID: 11400000, guid: e2ab66f468a5e3947a8a3659f8da1a67, type: 2}
     lowAt: 0
   - label: Amount of Bait
-    resource: {fileID: 11400000, guid: 6b9f8b45b82eab64582ec75d92582b19, type: 2}
+    resource: {fileID: 11400000, guid: 759ce25c90e1f9149a6c1236504b33fd, type: 2}
     lowAt: 0
   - label: Amount of Salmon
     resource: {fileID: 11400000, guid: fbe1bede79b97b84f9d700df291572cb, type: 2}
