@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using Unity.XR.CoreUtils;
+using Dylan;
 
 namespace _Sharyq
 {
@@ -12,10 +13,13 @@ namespace _Sharyq
         [SerializeField] private int limitUsesValue = 3;
         [SerializeField] private GameObject portalDisplay;
         [SerializeField] private TMP_Text text;
+        [SerializeField] private ShipControl ship;
+        [SerializeField, Min(0f)] private float maxSpeedToUse = 0.1f;
         
         private int _uses = 0;
         private Collider _collider;
         private DayNightManager dayNightManager;
+        private bool _usesExhausted;
 
         private void Awake()
         {
@@ -30,6 +34,16 @@ namespace _Sharyq
             {
                 dayNightManager.OnDayStarted.AddListener(OnDay);
             }
+        }
+
+        private void Update()
+        {
+            if (!ship) return;
+            bool shipStill = ship.Speed <= maxSpeedToUse;
+            bool available = shipStill && !(limitUses && _uses >= limitUsesValue);
+
+            _collider.enabled = available;
+            if (portalDisplay) portalDisplay.SetActive(available);
         }
 
         private void OnTriggerEnter(Collider other)

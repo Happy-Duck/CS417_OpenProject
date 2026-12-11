@@ -13,6 +13,12 @@ namespace Dylan
 
         [SerializeField] private Stat shipSpeedMult;
 
+        public Vector3 Velocity { get; private set; }
+        public float Speed => Velocity.magnitude;
+        public bool IsMoving => Speed > 0.01f;
+
+        private Vector3 lastPosition;
+
         private float baseSpeed;
 
         private ShipAutopilot autopilot;
@@ -23,6 +29,7 @@ namespace Dylan
             autopilot = GetComponent<ShipAutopilot>();
             agent = GetComponent<NavMeshAgent>();
             baseSpeed = fullSpeed;
+            lastPosition = transform.position;
         }
 
         void OnEnable()
@@ -38,6 +45,9 @@ namespace Dylan
         void LateUpdate()
         {
             if (!autopilot.IsAutopilot) MoveManually();
+
+            Velocity = (transform.position - lastPosition) / Time.deltaTime;
+            lastPosition = transform.position;
         }
 
         private void MoveManually()
