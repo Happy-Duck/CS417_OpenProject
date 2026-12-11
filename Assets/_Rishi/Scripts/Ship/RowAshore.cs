@@ -35,7 +35,7 @@ namespace Rishi {
 			// the warning stands where the hover text was
 			if (tip != null) tip.Hide(true);
 			if (!link.RowAshore()) {
-				Hint.Show("row_too_far", tooFar, transform.position + Vector3.up * 1.5f);
+				Hint.Show("row_too_far", tooFar, transform, Vector3.up * 1.5f);
 				Haptics.Pulse(args.interactorObject, Haptics.Light);
 				return;
 			}
