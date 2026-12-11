@@ -130,8 +130,8 @@ MonoBehaviour:
   guaranteed:
   - prefab: {fileID: 591683295551755733, guid: 2c6aabc95245a6541abfee681c31a510, type: 3}
     weight: 1
-    minCount: 2
-    maxCount: 3
+    minCount: 4
+    maxCount: 6
   weighted: []
   rolls: 0
   spawnOffset: {x: 0, y: 0.4, z: 0}

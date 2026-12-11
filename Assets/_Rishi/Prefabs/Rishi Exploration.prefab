@@ -586,7 +586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rishi.AmmoScrounge
   ammo: {fileID: 11400000, guid: fab26d7434b836b43abef1f79aa33dbb, type: 2}
-  floor: 3
+  floor: 10
   message: Scrounged a few musket balls.
   sound: {fileID: 8300000, guid: 1f84a5d74521a8144be80ea4b1c649a5, type: 3}
   messageSeconds: 3
@@ -1075,7 +1075,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Rishi.DriftwoodSpawner
   prefabs:
   - {fileID: 8792556342424053895, guid: 847ec336e05ecba42994938235cd9b84, type: 3}
-  interval: {x: 15, y: 40}
+  interval: {x: 8, y: 20}
   distance: {x: 18, y: 45}
   maxAlive: 4
   driftSpeed: 0.5

@@ -230,11 +230,11 @@ MonoBehaviour:
     weight: 1
     minCount: 2
     maxCount: 4
-  weighted:
   - prefab: {fileID: 8178458955625946579, guid: 6efcf18c3fbec9a45b860544890eaaaa, type: 3}
     weight: 1
     minCount: 1
     maxCount: 1
+  weighted:
   - prefab: {fileID: 3598977662591983862, guid: 943a2b74937799e47b63bab2125ad4c0, type: 3}
     weight: 2
     minCount: 1

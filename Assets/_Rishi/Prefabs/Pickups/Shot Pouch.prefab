@@ -227,7 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rishi.ResourcePickup
   resource: {fileID: 11400000, guid: fab26d7434b836b43abef1f79aa33dbb, type: 2}
-  amount: 3
+  amount: 5
   stolen: 0
   collectSound: {fileID: 8300000, guid: a7c1959d1c22b93459962fe006f4d5e3, type: 3}
   collectEffect: {fileID: 4864509182062898425, guid: eafd976b323afb1468177ce7d28f73ee, type: 3}

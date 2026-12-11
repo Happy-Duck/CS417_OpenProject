@@ -186,7 +186,7 @@ MonoBehaviour:
   plotSize: {x: 2, y: 2}
   columns: 3
   rows: 3
-  regrowPerSecond: 1.5
+  regrowPerSecond: 3
   regrowSound: {fileID: 0}
 --- !u!114 &5714306482118006926
 MonoBehaviour:
@@ -223,21 +223,21 @@ MonoBehaviour:
   guaranteed:
   - prefab: {fileID: 4131429119425011201, guid: da7b8c100175a824d9521b56789ae3b9, type: 3}
     weight: 1
-    minCount: 2
-    maxCount: 3
+    minCount: 4
+    maxCount: 6
   weighted:
   - prefab: {fileID: 3170386999800282727, guid: 116283498e5e36c45b3251d4f5a7fa00, type: 3}
     weight: 1
-    minCount: 1
-    maxCount: 1
+    minCount: 2
+    maxCount: 2
   - prefab: {fileID: 6206503044974001424, guid: 3869cb0dbaa889647b81824a9ab6bf16, type: 3}
     weight: 1
-    minCount: 1
-    maxCount: 1
+    minCount: 2
+    maxCount: 2
   - prefab: {fileID: 4852480493670494892, guid: dc8e93c2a14c94047892d8dc06ad25b0, type: 3}
     weight: 1
-    minCount: 1
-    maxCount: 2
+    minCount: 2
+    maxCount: 4
   - prefab: {fileID: 3598977662591983862, guid: 943a2b74937799e47b63bab2125ad4c0, type: 3}
     weight: 1
     minCount: 1

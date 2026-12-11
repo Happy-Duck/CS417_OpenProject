@@ -223,7 +223,7 @@ MonoBehaviour:
   plotSize: {x: 2, y: 2}
   columns: 3
   rows: 3
-  regrowPerSecond: 5
+  regrowPerSecond: 10
   regrowSound: {fileID: 8300000, guid: 559e4962e6e595545a8ae6d63fd2460c, type: 3}
   pickSound: {fileID: 8300000, guid: 99af64b14f8f24a47869bee7de2fbf5b, type: 3}
 --- !u!114 &8056988456597332100
@@ -261,8 +261,8 @@ MonoBehaviour:
   guaranteed:
   - prefab: {fileID: 6921412690372542518, guid: 8f44444ced9bbe540a3a19dd94e6d4c8, type: 3}
     weight: 1
-    minCount: 2
-    maxCount: 3
+    minCount: 4
+    maxCount: 6
   weighted: []
   rolls: 0
   spawnOffset: {x: 0, y: 0.4, z: 0}

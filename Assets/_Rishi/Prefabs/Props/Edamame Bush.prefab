@@ -179,7 +179,7 @@ MonoBehaviour:
   plotSize: {x: 2, y: 2}
   columns: 3
   rows: 3
-  regrowPerSecond: 4
+  regrowPerSecond: 8
   regrowSound: {fileID: 8300000, guid: 559e4962e6e595545a8ae6d63fd2460c, type: 3}
   pickSound: {fileID: 8300000, guid: 4b122f4c51a9f5342ba4da8635311a35, type: 3}
 --- !u!114 &8301851196706391906
