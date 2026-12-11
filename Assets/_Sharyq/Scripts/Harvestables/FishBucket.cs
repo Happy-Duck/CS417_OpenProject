@@ -29,6 +29,12 @@ namespace _Sharyq
         [SerializeField] private GameObject fillDisplay;
         [SerializeField] private XRGrabInteractable grab;
 
+        [Header("Floating")]
+        [SerializeField] private float waterLevel = -6f;
+        [SerializeField] private float floatSpeed = 1.5f;
+        [SerializeField] private float horizontalDamping = 6f;
+
+
         private int amountInBucket = 0;
         private bool isHeld = false;
 
@@ -85,6 +91,22 @@ namespace _Sharyq
         private void OnReleased(SelectExitEventArgs args)
         {
             SetHeld(grab.isSelected);
+        }
+
+        private void FixedUpdate()
+        {
+            if (isHeld || body == null || body.isKinematic) return;
+
+            bool inWater = body.position.y <= waterLevel + 0.01f;
+            body.useGravity = !inWater;
+            if (!inWater) return;
+
+            // Bob up to the surface, drift to a stop
+            Vector3 v = body.linearVelocity;
+            v.y = Mathf.Clamp((waterLevel - body.position.y) * floatSpeed, -floatSpeed, floatSpeed);
+            Vector3 horizontal = Vector3.MoveTowards(new Vector3(v.x, 0f, v.z), Vector3.zero, horizontalDamping * Time.fixedDeltaTime);
+            body.linearVelocity = new Vector3(horizontal.x, v.y, horizontal.z);
+            body.angularVelocity = Vector3.zero;
         }
 
         private void SetHeld(bool held)

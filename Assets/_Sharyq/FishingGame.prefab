@@ -189,6 +189,7 @@ MonoBehaviour:
   resource: {fileID: 11400000, guid: 4633bc9235720524ca23a1c2ae7e690d, type: 2}
   amount: 100
   revealObj: {fileID: 9200607331955654436}
+  dubloons: {fileID: 0}
 --- !u!114 &7165503634736275718
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -809,7 +810,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Sharyq.EnableAfterDay
   dayToEnableAfter: 1
   daysPassed: 0
-  gameObject: {fileID: 1982253758986708946}
+  target: {fileID: 1982253758986708946}
 --- !u!1 &6494257919967463440
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,7 +908,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Buy Upgraded Rod
+  m_text: Buy for 100 Dubloons
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2646,6 +2647,10 @@ PrefabInstance:
       propertyPath: resources
       value: 
       objectReference: {fileID: 3477712450807915433}
+    - target: {fileID: 719798319660755661, guid: 7c27c3d282dcf1d4e9630f45d717eb15, type: 3}
+      propertyPath: waterLevel
+      value: -7
+      objectReference: {fileID: 0}
     - target: {fileID: 1406653646222960472, guid: 7c27c3d282dcf1d4e9630f45d717eb15, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.15
